@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-14T12:36:25.913Z",
+  "origin": "http://127.0.0.1:4012",
+  "checks": [
+    "unauthenticated and cross-tenant access denied",
+    "real sandbox catalog and team seeded",
+    "invalid quantity and Sales price override denied",
+    "create and persisted cost/tax calculation",
+    "Sales cost permission removes nested costs",
+    "Sales cannot change company settings",
+    "public quote omits cost and internal files",
+    "storage file access scoped to version/public permission",
+    "persisted public PDF download",
+    "sandbox never sends external email",
+    "V1 private from drafts, read-only and stale revision rejected",
+    "explicit review with no implicit acceptance",
+    "concurrent acceptance and replay leave one versioned receipt",
+    "revision vs acceptance serializes under the quote lock 400/201",
+    "revision acceptance project audit and persistence"
+  ]
+}

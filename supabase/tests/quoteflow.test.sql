@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path=public,extensions;
-select plan(41);
+select plan(47);
 create temporary table qf_fixture(org uuid,actor uuid,manager uuid,other_actor uuid,quote uuid,v1 uuid,v2 uuid,input jsonb);
 do $$ declare s jsonb; org uuid; a uuid; m uuid; result jsonb; input jsonb;
 begin
@@ -41,12 +41,19 @@ select is((select version from quoteflow_versions where id=v2),2,'new revision i
 select throws_ok(format('select public.quoteflow_mutate(%L,%L,''version'',%L,%L)',org,actor,quote,input),'PT409','QUOTEFLOW_VERSION_CONFLICT','stale version returns non-retryable conflict') from qf_fixture;
 select is((select total from quoteflow_versions where id=v1),124324.2::numeric,'V1 price is retained') from qf_fixture;
 select throws_ok(format('update public.quoteflow_versions set total=1 where id=%L',v1),'23514','QUOTEFLOW_VERSION_IMMUTABLE','database prevents overwriting old quote') from qf_fixture;
-select throws_ok('select public.quoteflow_public_action(repeat(''c'',64),''read'')','P0002','QUOTEFLOW_LINK_UNAVAILABLE','old share is revoked on new version');
+select is(public.quoteflow_public_action(repeat('c',64),'read')->>'status','superseded','V1 is read only');
+select ok(public.quoteflow_public_action(repeat('c',64),'view')->>'latest_version_id' is null,'draft V2 is private');
+select throws_ok(format('select public.quoteflow_public_action(repeat(''c'',64),''accepted'',%L)',jsonb_build_object('version_id',v1,'customer_name','Client')),'PT409','QUOTEFLOW_LINK_REPLACED','stale V1 rejected') from qf_fixture;
 select public.quoteflow_mutate(org,actor,'submit',quote,jsonb_build_object('version_id',v2)) from qf_fixture;
 select public.quoteflow_mutate(org,manager,'approve',quote,jsonb_build_object('version_id',v2)) from qf_fixture;
 select public.quoteflow_mutate(org,actor,'share',quote,jsonb_build_object('version_id',v2,'token_hash',repeat('d',64))) from qf_fixture;
+select is(public.quoteflow_public_action(repeat('c',64),'view')->>'latest_version_id',v2::text,'published V2 is discoverable') from qf_fixture;
+select public.quoteflow_public_action(repeat('c',64),'latest',jsonb_build_object('version_id',v2,'token_hash',repeat('9',64))) from qf_fixture;
+select is(public.quoteflow_public_action(repeat('9',64),'read')->>'version_id',v2::text,'review link is scoped to V2') from qf_fixture;
+select is((select count(*) from quoteflow_responses where quote_id=quote and kind='accepted'),0::bigint,'opening latest does not accept') from qf_fixture;
 select public.quoteflow_public_action(repeat('d',64),'accepted',jsonb_build_object('version_id',v2,'customer_name','王先生')) from qf_fixture;
 select is((select accepted_version_id from quoteflow_quotes where id=quote),v2,'acceptance bound to exact V2') from qf_fixture;
+select throws_ok(format('select public.quoteflow_public_action(repeat(''d'',64),''accepted'',%L)',jsonb_build_object('version_id',v1,'customer_name','Client')),'PT409','QUOTEFLOW_VERSION_CONFLICT','idempotency never accepts the wrong version') from qf_fixture;
 select public.quoteflow_public_action(repeat('d',64),'accepted',jsonb_build_object('version_id',v2,'customer_name','王先生')) from qf_fixture;
 select is((select count(*)::integer from quoteflow_responses where quote_id=quote and kind='accepted'),1,'repeated acceptance is idempotent') from qf_fixture;
 select public.quoteflow_mutate(org,actor,'project',quote,jsonb_build_object('version_id',v2)) from qf_fixture;

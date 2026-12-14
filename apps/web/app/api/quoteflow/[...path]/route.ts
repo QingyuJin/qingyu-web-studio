@@ -6,7 +6,7 @@ import { createHmac } from "node:crypto";
 import { isIP } from "node:net";
 
 const tokenCookie = "quoteflow_demo_token";
-const allowed = /^(?:quoteflow\/(?:demo\/(?:sandboxes|session)|session|public\/[A-Za-z0-9_-]{43}(?:\/(?:view|respond|pdf|files\/[0-9a-f-]{36}))?)|organizations\/[0-9a-f-]{36}\/quoteflow(?:\/[a-z0-9-]+)*)$/;
+const allowed = /^(?:quoteflow\/(?:demo\/(?:sandboxes|session)|session|public\/[A-Za-z0-9_-]{43}(?:\/(?:view|latest|respond|pdf|files\/[0-9a-f-]{36}))?)|organizations\/[0-9a-f-]{36}\/quoteflow(?:\/[a-z0-9-]+)*)$/;
 async function proxy(request: NextRequest, path: string[]) {
   const route = path.join("/");
   if (!allowed.test(route)) return NextResponse.json({ error: { message: "找不到這個操作。" } }, { status: 404 });
@@ -20,6 +20,10 @@ async function proxy(request: NextRequest, path: string[]) {
     headers.set("x-quoteflow-signature", createHmac("sha256", process.env.QUOTEFLOW_PROXY_SECRET).update(`${timestamp}:${ip}`).digest("hex"));
   }
   const role = request.headers.get("x-quoteflow-role");
+  if (route.endsWith("/line/webhook")) {
+    const signature = request.headers.get("x-line-signature");
+    if (signature) headers.set("x-line-signature", signature);
+  }
   if (role && ["sales", "manager", "admin"].includes(role)) headers.set("x-quoteflow-role", role);
   const demo = request.cookies.get(tokenCookie)?.value;
   if (demo && route !== "quoteflow/session" && request.headers.get("x-quoteflow-mode") !== "authenticated") headers.set("x-quoteflow-demo-token", demo);

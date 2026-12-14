@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import {existsSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs';
-const origin=process.env.QUOTEFLOW_TEST_API ?? 'http://localhost:4012';
-const output='outputs/quoteflow';mkdirSync(output,{recursive:true});
+import {writeFileSync,mkdirSync} from 'node:fs';
+const origin='http://127.0.0.1:4012';
+const output='node_modules/.portfolio';mkdirSync(output,{recursive:true});
 const checks=[];
 const pass=(name)=>{checks.push(name);console.log(`PASS ${name}`);};
 async function call(path,{token,role='sales',body,status=200,raw=false}={}){
@@ -9,10 +9,9 @@ async function call(path,{token,role='sales',body,status=200,raw=false}={}){
   if(r.status!==status)throw new Error(`${path.replace(/public\/[^/]+/,'public/[redacted]')}: expected ${status}, got ${r.status} ${(await r.text()).slice(0,200)}`);
   return raw?Buffer.from(await r.arrayBuffer()):r.json();
 }
-const sessionFile=`${output}/http-sessions.local`;
-let sessions=existsSync(sessionFile)?JSON.parse(readFileSync(sessionFile,'utf8')):null;
-if(!sessions || sessions.origin!==origin){sessions={origin,first:await call('quoteflow/demo/sandboxes',{body:{},status:201}),second:await call('quoteflow/demo/sandboxes',{body:{},status:201})};writeFileSync(sessionFile,JSON.stringify(sessions));}
-const {first,second}=sessions,token=first.token;
+const sandbox=()=>call('quoteflow/demo/sandboxes',{body:{},status:201});
+const [first,second]=await Promise.all([sandbox(),sandbox()]);
+const token=first.token;
 const base=`organizations/${first.organization_id}/quoteflow`;
 await call(`${base}/snapshot`,{status:401});
 await call(`organizations/${second.organization_id}/quoteflow/snapshot`,{token,status:403});pass('unauthenticated and cross-tenant access denied');
@@ -43,10 +42,46 @@ await call(`${quote}/deliver`,{token,body:{...version,channel:'email',recipient:
 await call(`${publicBase}/view`,{body:{},status:201});
 await call(`${publicBase}/respond`,{body:{...version,kind:'revision_requested',customer_name:'王先生',message:'馬桶先拿掉。'},status:201});
 const revised=await call(`${quote}/versions`,{token,body:{...body,base_version_id:created.version_id,items:body.items.filter(i=>i.catalog_id!==data.catalog.find(c=>c.sku==='BATH-006').id)},status:201});
-await call(publicBase,{status:404});await call(`${quote}/versions`,{token,body:{...body,base_version_id:created.version_id},status:409});pass('old link revoked and stale revision rejected');
+const archived=await call(publicBase);
+assert.equal(archived.status,'superseded'); assert.equal(archived.snapshot.total,135135);
+assert.equal(archived.latest_version_id,null);
+assert.doesNotMatch(JSON.stringify(archived),/"(?:unit_cost|total_cost|cost|margin|margin_percent)"/);
+await call(`${publicBase}/respond`,{body:{...version,kind:'accepted',customer_name:'王先生'},status:409});
+await call(`${quote}/versions`,{token,body:{...body,base_version_id:created.version_id},status:409});pass('V1 private from drafts, read-only and stale revision rejected');
 const share2=await call(`${quote}/share`,{token,body:{version_id:revised.version_id},status:201});const public2=`quoteflow/public/${share2.url.split('/').pop()}`;
-await call(`${public2}/respond`,{body:{version_id:revised.version_id,kind:'accepted',customer_name:'王先生'},status:201});
+const stale=await call(publicBase);
+assert.equal(stale.latest_version_id,revised.version_id);
+const latest=await call(publicBase+'/latest',{body:{version_id:stale.latest_version_id},status:201});
+const review='quoteflow/public/'+latest.url.split('/').pop();
+assert.equal((await call(review)).version,2);
+assert.notEqual((await call(quote,{token})).quote.status,'accepted');
+pass('explicit review with no implicit acceptance');
+const accept={version_id:revised.version_id,kind:'accepted',customer_name:'王先生'};
+await call(publicBase+'/respond',{body:accept,status:409});
+await Promise.all([review,public2,review].map(path=>call(path+'/respond',{body:accept,status:201})));
+const receipts=(await call(quote,{token})).responses.filter(r=>r.kind==='accepted');
+assert.equal(receipts.length,1);
+assert.equal(receipts[0].customer_name,accept.customer_name);
+assert.equal(receipts[0].version_id,revised.version_id);
+assert.ok(Date.parse(receipts[0].created_at));
+assert.ok((await call(review)).accepted_at);
+pass('concurrent acceptance and replay leave one versioned receipt');
+await call(quote,{token:second.token,status:403});
+const race=await call(base+'/quotes',{token,body,status:201});
+const racePath=base+'/quotes/'+race.id;
+const link=await call(racePath+'/share',{token,body:{version_id:race.version_id},status:201});
+const reply='quoteflow/public/'+link.url.split('/').pop()+'/respond';
+const pair=await Promise.all([
+  fetch(origin+'/'+racePath+'/versions',{method:'POST',headers:{'content-type':'application/json','x-quoteflow-demo-token':token,'x-quoteflow-role':'sales'},body:JSON.stringify({...body,base_version_id:race.version_id})}),
+  fetch(origin+'/'+reply,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...accept,version_id:race.version_id})})
+]);
+const status=pair.map(r=>r.status);
+assert.equal(status.filter(x=>x===201).length,1);
+const check=await call(racePath,{token});
+if(status[0]===201){assert.equal(status[1],409);assert.equal(check.responses.length,0);assert.equal(check.versions.length,2)}
+else {assert.equal(status[0],400);assert.equal(check.versions.length,1);assert.equal(check.quote.accepted_version_id,race.version_id)}
+pass('revision vs acceptance serializes under the quote lock '+status.join('/'));
 await call(`${quote}/project`,{token,body:{version_id:revised.version_id},status:201});
 const final=await call(quote,{token});assert.equal(final.quote.status,'accepted');assert.equal(final.versions.length,2);assert.equal(final.versions[0].total,122010);assert.equal(final.versions[1].total,135135);assert.equal(final.projects.length,1);assert.ok(final.audit.length>=8);pass('revision acceptance project audit and persistence');
-writeFileSync(`${output}/http-verification.json`,JSON.stringify({at:new Date().toISOString(),origin,organization_id:first.organization_id,quote_id:created.id,checks},null,2));
+writeFileSync('docs/quoteflow-http.json',JSON.stringify({at:new Date().toISOString(),origin,checks},null,2));
 console.log(`${checks.length} HTTP acceptance checks passed.`);

@@ -1,0 +1,22 @@
+[
+  {
+    "width": 1360,
+    "v1": 135135,
+    "readOnly": true,
+    "v2": 122010,
+    "explicitConfirmation": true,
+    "reloadedReceiptCount": 1,
+    "errors": [],
+    "resetChecked": false
+  },
+  {
+    "width": 390,
+    "v1": 135135,
+    "readOnly": true,
+    "v2": 122010,
+    "explicitConfirmation": true,
+    "reloadedReceiptCount": 1,
+    "errors": [],
+    "resetChecked": true
+  }
+]

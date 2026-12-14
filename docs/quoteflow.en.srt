@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:04,000
+QuoteFlow  /  What happens when a buyer opens an old quote?
+
+2
+00:00:04,000 --> 00:00:10,000
+Sales creates a bathroom renovation quote in an isolated workspace.
+
+3
+00:00:10,000 --> 00:00:16,000
+The server prices the items and tax. Sales shares v1 for NT$135,135.
+
+4
+00:00:16,000 --> 00:00:23,000
+The buyer drops one item. Sales saves the change as a new version.
+
+5
+00:00:23,000 --> 00:00:29,000
+Sales publishes v2 for NT$122,010. The original link still opens v1.
+
+6
+00:00:29,000 --> 00:00:36,000
+The old snapshot is read-only. Opening the latest version is a separate choice.
+
+7
+00:00:36,000 --> 00:00:42,000
+The buyer reviews v2. No internal costs appear in the customer view.
+
+8
+00:00:42,000 --> 00:00:48,000
+Alex confirms v2 explicitly. A row lock protects the version check and write.
+
+9
+00:00:48,000 --> 00:00:53,000
+The confirmation survives a reload. Sales can now check the receipt.
+
+10
+00:00:53,000 --> 00:01:00,000
+One receipt records the entered name, version and time. No email was sent.

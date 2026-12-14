@@ -1,4 +1,4 @@
-import { randomBytes, randomUUID } from "node:crypto";
+import { createHmac, randomBytes, randomUUID } from "node:crypto";
 import { BadRequestException, ConflictException, ForbiddenException, Inject, Injectable, NotFoundException, ServiceUnavailableException, UnauthorizedException } from "@nestjs/common";
 import type { ApiEnvironment } from "@qingyu/config/api";
 import { z } from "zod";
@@ -127,6 +127,16 @@ export class QuoteFlowService {
     // failure over a possibly successful provider send or fabricate a sent state.
     await this.repository.mutate(access, "delivery_finish", quoteId, { delivery_id: delivery.delivery_id, status: "sent", provider_message_id: providerId });
     return { sent: true };
+  }
+  async latest(token: string, versionId: string, ip: string) {
+    await this.repository.rateLimit("latest", ip, 60);
+    // A repeat click resolves to the same capability without persisting plaintext.
+    const next = createHmac("sha256", token).update("review:" + versionId).digest("base64url");
+    await this.repository.rpc("quoteflow_public_action", {
+      token_digest: QuoteFlowRepository.hash(token), operation: "latest",
+      payload: { version_id: versionId, token_hash: QuoteFlowRepository.hash(next) },
+    });
+    return { url: "/q/" + next };
   }
   async publicQuote(token: string, operation: "view" | "read", ip: string) {
     await this.repository.rateLimit("public-ip", ip, 180);

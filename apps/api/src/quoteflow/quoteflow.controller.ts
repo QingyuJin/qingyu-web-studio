@@ -27,6 +27,9 @@ export class QuoteFlowSessionController {
 @Controller("quoteflow/public/:token")
 export class QuoteFlowPublicController {
   constructor(private readonly service: QuoteFlowService) {}
+  @Post("latest") latest(@Param("token", tokenPipe) token: string, @Body(new ZodValuePipe(versionActionSchema)) body: z.infer<typeof versionActionSchema>, @Req() request: Request) {
+    return this.service.latest(token, body.version_id, this.service.clientIp(request));
+  }
   @Get() get(@Param("token", tokenPipe) token: string, @Req() request: Request) { return this.service.publicQuote(token, "read", this.service.clientIp(request)); }
   @Post("view") view(@Param("token", tokenPipe) token: string, @Req() request: Request) { return this.service.publicQuote(token, "view", this.service.clientIp(request)); }
   @Post("respond") respond(@Param("token", tokenPipe) token: string, @Body(new ZodValuePipe(responseSchema)) input: z.infer<typeof responseSchema>, @Req() request: Request) { return this.service.respond(token, input, this.service.clientIp(request), request.header("user-agent") ?? "", request.requestId); }

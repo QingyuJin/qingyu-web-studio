@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuoteFlow · Qingyu Web</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#153e32;font:22px/1.4 Arial,sans-serif}
+main{padding:50px 60px;max-width:1200px;margin:auto}
+header,footer,section{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header,footer{font-size:17px;letter-spacing:.04em}header{padding-bottom:24px;border-bottom:1px solid #b5c6b9}
+h1{font:normal 68px/1.02 Georgia,serif;letter-spacing:-.04em;margin:34px 0 20px}
+p{margin:0 0 24px;color:#385749}
+section{align-items:stretch;gap:0;margin:30px 0;background:#184737;color:white;border-radius:16px}
+article{padding:23px 30px;flex:1}article+article{border-left:1px solid #5c7e71}
+small{font-size:16px;letter-spacing:.06em;color:#d5dfb5}
+strong{display:block;font-size:26px;margin-top:7px}
+footer{border-top:1px solid #b5c6b9;padding-top:20px;font-size:16px}
+@media(max-width:760px){main{padding:25px}header,section,footer{flex-direction:column;align-items:start}h1{font-size:40px}article+article{border:0}}
+</style>
+<main>
+  <header><b>QINGYU WEB　/　QUOTEFLOW</b><span>Self-directed project · Next.js · NestJS · PostgreSQL</span></header>
+  <h1>Which price did the buyer accept?</h1>
+  <p>Sales revised a quote after the buyer removed an item. The old link still had to show the original price without letting anyone approve it.</p>
+  <section>
+    <article><small>01　ORIGINAL · READ ONLY</small><strong>v1　NT$135,135</strong></article>
+    <article><small>02　EXPLICIT REVIEW</small><strong>v2　NT$122,010</strong></article>
+    <article><small>03　SALES RECEIPT</small><strong>Name · v2 · timestamp</strong></article>
+  </section>
+  <p>The API checks the version and records acceptance under one database lock. Concurrent confirmations produced one receipt. A second workspace could not access the quote.</p>
+  <footer><b>Local demo · 47 SQL assertions · 15 HTTP checks</b><span>Sample data · Codex-assisted implementation and testing</span></footer>
+</main>
+</html>
