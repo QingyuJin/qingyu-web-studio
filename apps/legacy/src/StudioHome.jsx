@@ -8,6 +8,7 @@ import { studioWords } from "./site/studioWords"
 import { StudioCta, WorkCard, SectionIntro } from "./site/StudioParts"
 import { getTemplateEntryCopy } from "./onepage/templateEntry"
 import { getHomeRevampCopy, homeFeaturedSlugs } from "./site/homeRevampContent"
+import { workLink } from "./site/caseAccess"
 
 export default function StudioHome() {
   const { locale } = useLocale()
@@ -53,7 +54,7 @@ export default function StudioHome() {
                 </Link>
                 <Link
                   className="qy-text-link"
-                  to="/works"
+                  to={workLink("/works", locale)}
                 >
                   {c.viewWorks} <span aria-hidden="true">↗</span>
                 </Link>
@@ -62,7 +63,7 @@ export default function StudioHome() {
             </div>
             <figure className="qy-composition">
               <div className="qy-composition-field" aria-hidden="true" />
-              <Link className="qy-composition-site" to="/works/morie" aria-label="MORIÉ SELECT">
+              <Link className="qy-composition-site" to={workLink("/works/morie", locale)} aria-label="MORIÉ SELECT">
                 <picture>
                   <source
                     type="image/avif"
@@ -81,7 +82,7 @@ export default function StudioHome() {
                   />
                 </picture>
               </Link>
-              <Link className="qy-composition-system" to="/works/bookcrm" aria-label="BookCRM">
+              <Link className="qy-composition-system" to={workLink("/works/bookcrm", locale)} aria-label="BookCRM">
                 <picture>
                   <source type="image/avif" srcSet="/studio/hero-bookcrm.avif" />
                   <img
@@ -139,7 +140,7 @@ export default function StudioHome() {
               title={home.selectedTitle}
               text={home.selectedIntro}
             >
-              <Link className="qy-text-link" to="/works">
+              <Link className="qy-text-link" to={workLink("/works", locale)}>
                 {c.allWorks} ↗
               </Link>
             </SectionIntro>

@@ -4,6 +4,7 @@ import Seo from "./site/Seo"
 import SiteLayout from "./site/SiteLayout"
 import { filterStudioWorks, studioSeo } from "./site/studioContent"
 import { studioWords } from "./site/studioWords"
+import { workLink } from "./site/caseAccess"
 import { StudioCta, WorkCard } from "./site/StudioParts"
 import TemplatePortal from "./onepage/TemplatePortal"
 import { getTemplateEntryCopy } from "./onepage/templateEntry"
@@ -58,7 +59,7 @@ export default function ProjectHub() {
           <nav className="qy-filters" aria-label={c.filterLabel}>
             {filters.map((filter, i) => (
               <Link
-                to={filter === "featured" ? "/works" : `/works?type=${filter}`}
+                to={workLink(filter === "featured" ? "/works" : `/works?type=${filter}`, locale)}
                 className={category === filter ? "is-active" : ""}
                 key={filter}
                 aria-current={category === filter ? "page" : undefined}

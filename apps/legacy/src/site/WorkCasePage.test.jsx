@@ -3,6 +3,9 @@ import { MemoryRouter } from "react-router-dom"
 import { describe, expect, it, vi } from "vitest"
 import WorkCasePage from "./WorkCasePage"
 import { studioWorks } from "./studioContent"
+import { getCaseAccess } from "./caseAccess"
+import { studioWords } from "./studioWords"
+import { getWorkCaseContent } from "./workCaseI18n"
 
 let locale = "zh-Hant"
 vi.mock("../i18n/LocaleContext", () => ({ useLocale: () => ({ locale }) }))
@@ -48,5 +51,41 @@ describe("work case pages", () => {
     expect(html).toContain("404")
     expect(html).toContain("這一頁不存在")
     expect(html).not.toContain("QuoteFlow")
+  })
+
+  it("exposes replay separately from the original LINE conversation demo", () => {
+    const html = render("linebot")
+    expect(html).toContain("事件回放，尚未實機串接")
+    expect(html).toContain("webhookEventId")
+    expect(html).toContain('href="/works/quoteflow/app/line?lang=zh-Hant"')
+    expect(html).toContain('href="/demo/linebot?lang=zh-Hant"')
+    expect(render("linebot", "en")).toContain("No live LINE connection")
+  })
+
+  it("gives reviewers a repeatable workflow and explicit checks", () => {
+    expect(render("quoteflow", "en")).toContain("Reopen v1")
+    expect(render("quoteflow")).toContain("確認 v2")
+    expect(render("bookcrm", "en")).toContain("package balance")
+    expect(render("bookcrm")).toContain("核對套票餘額")
+    for (const source of studioWorks) {
+      for (const language of ["zh-Hant", "en"]) {
+        const html = render(source.slug, language)
+        const content = getWorkCaseContent(source, language)
+        expect(content.steps.length).toBeGreaterThanOrEqual(3)
+        expect(content.approach, source.slug).toBeTruthy()
+        expect(content.check, source.slug).toBeTruthy()
+        expect(html).toContain("Codex")
+        expect(html).toContain(source.screenshot)
+      }
+    }
+  })
+
+  it("keeps the original product links while offering screenshots locally", () => {
+    const screens = studioWorks.filter(item => getCaseAccess(item, "en", studioWords.en, true).screenOnly)
+    expect(screens.map(item => item.slug).sort()).toEqual(["docops", "fieldops", "flowdesk", "servicedesk", "watchtower"])
+    for (const item of screens) {
+      expect(getCaseAccess(item, "en", studioWords.en, true).href).toBe(item.screenshot)
+      expect(getCaseAccess(item, "en", studioWords.en, false).href).toBe(item.entryPath + "?lang=en")
+    }
   })
 })

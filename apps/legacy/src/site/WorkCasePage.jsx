@@ -7,6 +7,7 @@ import { studioWorks } from "./studioContent"
 import { studioWords } from "./studioWords"
 import { StudioCta, SectionIntro } from "./StudioParts"
 import { getWorkCaseContent } from "./workCaseI18n"
+import { getCaseAccess, workLink } from "./caseAccess"
 import { getLocalizedWork, getWorkGroupText } from "./portfolioI18n"
 import { trackEvent } from "./marketing"
 import NotFoundPage from "./NotFoundPage"
@@ -24,6 +25,7 @@ export default function WorkCasePage({ slug: fixedSlug }) {
   const zh = locale === "zh-Hant"
   const item = getLocalizedWork(source, locale)
   const content = getWorkCaseContent(item, locale, getWorkGroupText(source.group, locale))
+  const access = getCaseAccess(source, locale, c)
   const headline = zh ? source.headline : item.summary
   const nature = c.natures[source.nature === "client" ? 0 : source.nature === "product" ? 1 : 2]
   const technical = [...new Set(source.integrations)]
@@ -53,7 +55,7 @@ export default function WorkCasePage({ slug: fixedSlug }) {
       />
       <main className="qy-page qy-case">
         <header className="qy-wrap qy-case-hero">
-          <Link className="qy-text-link" to="/works">
+          <Link className="qy-text-link" to={workLink("/works", locale)}>
             ← {c.back}
           </Link>
           <div className="qy-case-top">
@@ -69,21 +71,22 @@ export default function WorkCasePage({ slug: fixedSlug }) {
             </div>
             <aside className="qy-case-aside">
               <p className="qy-meta">
-                {source.nature === "product"
-                  ? c.working
-                  : source.nature === "client"
-                    ? c.liveSite
-                    : c.concept}
+                {access.status}
               </p>
               <a
                 className="qy-button"
-                href={`${source.entryPath}${source.entryPath.includes("?") ? "&" : "?"}lang=${locale}`}
-                data-track="demo"
+                href={access.href}
+                data-track={access.screenOnly ? "screenshot" : "demo"}
                 data-placement="case_hero"
               >
-                {c.open}
+                {access.action}
                 <span aria-hidden="true">↗</span>
               </a>
+              {access.sample && (
+                <p style={{ marginTop: 20 }}>
+                  <a className="qy-text-link" href={`${source.demoPath}?lang=${locale}`}>{access.sample} ↗</a>
+                </p>
+              )}
             </aside>
           </div>
         </header>
@@ -104,7 +107,7 @@ export default function WorkCasePage({ slug: fixedSlug }) {
               <h2>{c.caseSections[2]}</h2>
             </div>
             <div>
-              <p className="qy-case-text">{zh ? source.approach : description}</p>
+              <p className="qy-case-text">{content.approach ?? description}</p>
             </div>
           </section>
           <section className="qy-case-section">
@@ -142,7 +145,7 @@ export default function WorkCasePage({ slug: fixedSlug }) {
                 />
               </button>
               <figcaption>
-                <span>{source.nature === "client" ? c.screenshotClient : c.screenshotNote}</span>
+                <span>{access.caption}</span>
                 <span>{c.inspect} ↗</span>
               </figcaption>
             </figure>
@@ -166,10 +169,10 @@ export default function WorkCasePage({ slug: fixedSlug }) {
               <h2>{c.caseSections[6]}</h2>
             </div>
             <div>
-              <p className="qy-case-text">{zh ? source.effect : content.outcome}</p>
-              <p>{content.evidence}</p>
-              <a className="qy-text-link" style={{ marginTop: 20 }} href={`${source.entryPath}${source.entryPath.includes("?") ? "&" : "?"}lang=${locale}`}>
-                {c.evidence} ↗
+              <p className="qy-case-text">{zh ? source.effect : content.check ?? content.outcome}</p>
+              <p>{access.screenOnly ? access.status : zh ? content.check : content.evidence}</p>
+              <a className="qy-text-link" style={{ marginTop: 20 }} href={access.href}>
+                {access.screenOnly ? c.inspect : c.evidence} ↗
               </a>
             </div>
           </section>
@@ -182,6 +185,7 @@ export default function WorkCasePage({ slug: fixedSlug }) {
               <summary>{c.caseSections[7]}</summary>
               <p>{c.technicalIntro}</p>
               <p>{content.responsibility}</p>
+              {access.credit && <p>{access.credit}</p>}
               <div>
                 {technical.map((tech) => (
                   <code key={tech}>{tech}</code>

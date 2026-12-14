@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom"
 import { useLocale } from "../i18n/LocaleContext"
 import { getLocalizedWork } from "./portfolioI18n"
+import { getCaseAccess, workLink } from "./caseAccess"
 import { studioWords } from "./studioWords"
 import { getHomeRevampCopy } from "./homeRevampContent"
 
@@ -29,7 +30,7 @@ export function StudioCta({ caseSlug = "" }) {
             {c.talk}
             <span aria-hidden="true">↗</span>
           </Link>
-          <Link className="qy-text-link" to="/works">
+          <Link className="qy-text-link" to={workLink("/works", locale)}>
             {c.viewWorks} <span aria-hidden="true">↗</span>
           </Link>
         </div>
@@ -42,6 +43,7 @@ export function WorkCard({ item, index = 0 }) {
   const { locale } = useLocale()
   const c = studioWords[locale] ?? studioWords["zh-Hant"]
   const local = getLocalizedWork(item, locale)
+  const access = getCaseAccess(item, locale, c)
   const zh = locale === "zh-Hant"
   const nature = c.natures[item.nature === "client" ? 0 : item.nature === "product" ? 1 : 2]
   return (
@@ -51,12 +53,12 @@ export function WorkCard({ item, index = 0 }) {
           {nature}
         </p>
         <h3>
-          <Link to={item.caseUrl} data-track="portfolio" data-work={item.slug}>{local.shortTitle}</Link>
+          <Link to={workLink(item.caseUrl, locale)} data-track="portfolio" data-work={item.slug}>{local.shortTitle}</Link>
         </h3>
         <p className="qy-work-answer">{zh ? item.answer : local.solution}</p>
       </div>
       <Link
-        to={item.caseUrl}
+        to={workLink(item.caseUrl, locale)}
         className="qy-work-image"
         data-track="portfolio"
         data-work={item.slug}
@@ -78,13 +80,9 @@ export function WorkCard({ item, index = 0 }) {
       </Link>
       <div className="qy-work-bottom">
         <span className="qy-meta">
-          {item.nature === "product"
-            ? c.working
-            : item.nature === "client"
-              ? c.liveSite
-              : c.concept}
+          {access.status}
         </span>
-        <Link className="qy-text-link" to={item.caseUrl} data-track="portfolio" data-work={item.slug}>
+        <Link className="qy-text-link" to={workLink(item.caseUrl, locale)} data-track="portfolio" data-work={item.slug}>
           {c.caseStudy} <span aria-hidden="true">↗</span>
         </Link>
       </div>

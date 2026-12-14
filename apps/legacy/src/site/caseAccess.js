@@ -1,0 +1,63 @@
+const localScreens = new Set(["servicedesk", "fieldops", "docops", "flowdesk", "watchtower"])
+
+const copy = {
+  "zh-Hant": {
+    screen: "本機僅提供既有截圖",
+    replay: "事件回放，尚未實機串接",
+    replayAction: "回放簽章事件",
+    sample: "瀏覽原對話樣板",
+    sampleCaption: "原對話樣板截圖。請開啟事件回放，核對簽章與草稿流程。",
+    simulation: "模擬展示",
+    credits: "我負責流程設計與驗收條件。這次改版由 Codex 協助實作與測試。可依上方步驟重跑，結果限於展示環境。",
+    editorial: "Codex 協助整理案例與驗證步驟。操作範圍以本頁列出的功能為準。",
+  },
+  en: {
+    screen: "Screenshot only in this local preview",
+    replay: "Event replay only. No live LINE connection.",
+    replayAction: "Replay signed events",
+    sample: "View the original chat prototype",
+    sampleCaption: "Original chat prototype. Open the replay to inspect signature verification and draft creation.",
+    simulation: "Simulation",
+    credits: "I defined the workflow and acceptance criteria. Codex assisted with implementation and testing for this upgrade. The steps above are repeatable in the demo environment.",
+    editorial: "Codex assisted with the case write-up and review steps. The scope is limited to the features listed here.",
+  },
+  ja: {
+    screen: "ローカル版は画面のみ",
+    replay: "イベント再生のみ。実機未接続。",
+    replayAction: "署名付きイベントを再生",
+    sample: "元のチャット例を見る",
+    sampleCaption: "元のチャット例。署名検証と下書き作成はイベント再生で確認できます。",
+    simulation: "シミュレーション",
+  },
+  ko: {
+    screen: "로컬 미리보기에서는 화면만 제공",
+    replay: "이벤트 재생 전용. 실제 계정에 연결되지 않음.",
+    replayAction: "서명된 이벤트 재생",
+    sample: "기존 대화 예시 보기",
+    sampleCaption: "기존 대화 예시입니다. 서명 검증과 초안 작성은 이벤트 재생에서 확인할 수 있습니다.",
+    simulation: "시뮬레이션",
+  },
+}
+
+export function workLink(path, locale) {
+  if (locale === "zh-Hant") return path
+  return path + (path.includes("?") ? "&" : "?") + "lang=" + locale
+}
+
+export function getCaseAccess(item, locale, labels, local = import.meta.env?.VITE_PORTFOLIO_LOCAL === "1" || globalThis.location?.hostname === "127.0.0.1") {
+  const words = copy[locale] ?? copy["zh-Hant"]
+  const screenOnly = local && localScreens.has(item.slug)
+  const replay = item.slug === "linebot"
+  const upgraded = replay || item.slug === "quoteflow" || item.slug === "bookcrm"
+  const href = screenOnly ? item.screenshot : item.entryPath + (item.entryPath.includes("?") ? "&" : "?") + "lang=" + locale
+  const normalStatus = item.nature === "product" ? labels.working : item.nature === "client" ? labels.liveSite : words.simulation
+  return {
+    href,
+    screenOnly,
+    status: screenOnly ? words.screen : replay ? words.replay : normalStatus,
+    action: screenOnly ? labels.inspect : replay ? words.replayAction : labels.open,
+    caption: replay ? words.sampleCaption : item.nature === "client" ? labels.screenshotClient : labels.screenshotNote,
+    sample: replay ? words.sample : null,
+    credit: upgraded ? words.credits : words.editorial,
+  }
+}

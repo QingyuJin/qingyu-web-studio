@@ -52,13 +52,13 @@ const presentation = {
   bookcrm: [
     "美容預約與客戶管理",
     "預約寫在行事曆 客人紀錄又放在別處",
-    "把預約 會員 套票與服務紀錄放在一起 顧客與店家都好操作",
+    "顧客預約、員工核銷、店長查帳。兩人搶同一時段，只能有一筆成立。",
     "systems",
   ],
   quoteflow: [
     "報價與成交管理",
     "報價改了好幾版 最後確認的是哪一份",
-    "從成本 報價版本到客戶確認 都有清楚的紀錄可以回頭查",
+    "舊連結保留原價，客戶要另開新版確認。業務能查到誰在何時接受哪一版。",
     "systems",
   ],
   floworder: [
@@ -105,8 +105,8 @@ const presentation = {
   ],
   linebot: [
     "LINE 詢價與接待助手",
-    "每天都在 LINE 回答相同問題",
-    "用對話逐步收集需求 讓後台收到有重點的詢價內容",
+    "同一則詢價送到兩次，業務會開出兩份報價嗎？",
+    "簽章驗證後，業務補齊資料並核准。重送同一事件只會建立一份 QuoteFlow 草稿。",
     "automation",
   ],
   "wholesale-ordering": [
@@ -154,12 +154,12 @@ const presentation = {
 }
 
 export const featuredSlugs = [
-  "morie",
   "quoteflow",
   "bookcrm",
   "linebot",
   "rag-consultant",
   "xinjiang",
+  "morie",
 ]
 const caseNarratives = {
   morie: [
@@ -187,12 +187,12 @@ const caseNarratives = {
     "可以比較同一套視覺在不同版位中的閱讀效果 作品是自主製作的視覺提案 不把它當成客戶投放成績",
   ],
   quoteflow: [
-    "以一份報價作為工作主線 串起品項 成本 修改版本與客戶確認 每次修訂保留脈絡 讓業務與客戶對照的是明確的一份內容",
-    "報價不只是一份寄出去的文件 可以回查修訂 確認狀態與成交歷史 接手時也看得到前後變化",
+    "我把每次發出的品項和價格保存成快照。客戶連結只顯示這份報價，隱藏內部成本。確認時，伺服器在同一筆交易裡核對版本並寫入紀錄。",
+    "回到業務端重新整理，應該只看到一次確認，附上姓名、時間與 v2。v1 仍可回查。",
   ],
   bookcrm: [
-    "分別整理顧客 員工與店長會做的事 再讓三個角色使用同一筆預約資料 顧客選服務與時段 員工處理服務 店長查看會員與套票",
-    "預約與後續服務紀錄可以接在一起 不同角色看到各自需要的內容 資料能在體驗工作區中保存與核對",
+    "我用同一筆預約串起三個角色。伺服器檢查角色和工作區，資料庫阻擋重疊時段。核銷時一併記入套票帳本，避免重送再扣一次。",
+    "改期後，原時段應可再選。重送完成請求，套票餘額應只少一次。店長能核對同一筆預約的變更紀錄。",
   ],
   floworder: [
     "先收進原始訊息 將辨識結果交給人員確認 再建立正式訂單 商品 價格 庫存與後續處理狀態接在同一條流程",
@@ -223,8 +223,8 @@ const caseNarratives = {
     "可以操作文件問答的展示流程 閱讀回答與引用段落 這個概念使用固定展示資料 沒有把它當成正式 AI 服務",
   ],
   linebot: [
-    "將常見詢價拆成幾個容易回答的小問題 對話一步步收集內容 再整理成後台可閱讀的需求 讓接手的人先掌握重點",
-    "可以體驗問題選擇與需求收集 看到對話如何整理成詢價內容 展示不會真的向 LINE 或客戶發送訊息",
+    "我用原始請求內容驗簽，再按 webhookEventId 去重。案件先進佇列，業務補齊資料並核准後才建立草稿。失敗可重試，案件和草稿保持一對一。",
+    "重送 A 後只有一筆案件。同文的 B 另列一筆。模擬建立失敗再重試，重複核准仍只會有一份草稿。",
   ],
   "wholesale-ordering": [
     "先建立客戶下單與業務處理的兩個視角 再以同一筆訂單串起商品 價格 出貨與月結",
@@ -295,7 +295,7 @@ export const featuredWorks = featuredSlugs.map((slug) =>
 export function filterStudioWorks(value) {
   const category = value === "tools" ? "experiments" : value === "client" ? "websites" : value
   return ["websites", "systems", "automation", "ai", "experiments"].includes(category)
-    ? studioWorks.filter((work) => work.category === category)
+    ? [...featuredWorks, ...studioWorks.filter((work) => !work.featured)].filter((work) => work.category === category)
     : featuredWorks
 }
 

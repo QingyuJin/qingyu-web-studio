@@ -10,7 +10,8 @@ import StudioHome from "../StudioHome"
 
 vi.mock("./SiteLayout", () => ({ default: ({ children }) => children }))
 vi.mock("./Seo", () => ({ default: () => null }))
-vi.mock("../i18n/LocaleContext", () => ({ useLocale: () => ({ locale: "zh-Hant" }) }))
+let locale = "zh-Hant"
+vi.mock("../i18n/LocaleContext", () => ({ useLocale: () => ({ locale }) }))
 
 function renderWorks(path = "/works") {
   return renderToStaticMarkup(<MemoryRouter initialEntries={[path]}><ProjectHub /></MemoryRouter>)
@@ -53,11 +54,29 @@ describe("portfolio entry points", () => {
     }
     expect(home.match(/class="qy-work-card"/g)).toHaveLength(3)
     expect(home.indexOf('data-work="quoteflow"')).toBeLessThan(home.indexOf('data-work="bookcrm"'))
-    expect(home.indexOf('data-work="bookcrm"')).toBeLessThan(home.indexOf('data-work="xinjiang"'))
+    expect(home.indexOf('data-work="bookcrm"')).toBeLessThan(home.indexOf('data-work="linebot"'))
+    expect(home).toContain("事件回放，尚未實機串接")
+    expect(featuredWorks.map((item) => item.slug)).toEqual([
+      "quoteflow", "bookcrm", "linebot", "rag-consultant", "xinjiang", "morie",
+    ])
     expect(works.match(/class="qy-work-card"/g)).toHaveLength(6)
     expect(works).not.toContain("ServiceDesk")
     expect(home).toContain("還沒有完整規格也沒關係")
     expect(home).toContain('href="#selected-work"')
+  })
+
+  it("links from the English index to shareable English cases and filters", () => {
+    locale = "en"
+    try {
+      const html = renderWorks("/works?lang=en")
+      expect(html).toContain("Full-stack development and automation")
+      expect(html).toContain('href="/works?type=systems&amp;lang=en"')
+      expect(html).toContain("No live LINE connection")
+      for (const work of featuredWorks) expect(html).toContain(`href="${work.caseUrl}?lang=en"`)
+      expect(html).not.toMatch(/[\u3400-\u9fff]/u)
+    } finally {
+      locale = "zh-Hant"
+    }
   })
 
   it("filters systems without showing websites or tools", () => {

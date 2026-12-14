@@ -1,0 +1,302 @@
+{
+  "origin": "http://127.0.0.1:5173",
+  "order": [
+    "quoteflow",
+    "bookcrm",
+    "linebot",
+    "rag-consultant",
+    "xinjiang",
+    "morie"
+  ],
+  "cases": 24,
+  "results": [
+    {
+      "locale": "zh-Hant",
+      "width": 390,
+      "path": "/works/quoteflow",
+      "href": "/works/quoteflow/app/sales?lang=zh-Hant",
+      "image": {
+        "path": "/studio/work/quoteflow-v2.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 390,
+      "path": "/works/bookcrm",
+      "href": "/works/bookcrm/app/customer?lang=zh-Hant",
+      "image": {
+        "path": "/studio/work/bookcrm-v2.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 390,
+      "path": "/works/line-bot",
+      "href": "/works/quoteflow/app/line?lang=zh-Hant",
+      "image": {
+        "path": "/studio/work/linebot.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 390,
+      "path": "/works/rag-consultant",
+      "href": "/demo/rag-consultant?lang=zh-Hant",
+      "image": {
+        "path": "/studio/work/rag-consultant.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 390,
+      "path": "/works/xinjiang",
+      "href": "/demo/xinjiang?lang=zh-Hant",
+      "image": {
+        "path": "/studio/work/xinjiang-v2.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 390,
+      "path": "/works/morie",
+      "href": "/demo/morie?lang=zh-Hant",
+      "image": {
+        "path": "/studio/work/morie.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 1280,
+      "path": "/works/quoteflow",
+      "href": "/works/quoteflow/app/sales?lang=zh-Hant",
+      "image": {
+        "path": "/studio/work/quoteflow-v2.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 1280,
+      "path": "/works/bookcrm",
+      "href": "/works/bookcrm/app/customer?lang=zh-Hant",
+      "image": {
+        "path": "/studio/work/bookcrm-v2.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 1280,
+      "path": "/works/line-bot",
+      "href": "/works/quoteflow/app/line?lang=zh-Hant",
+      "image": {
+        "path": "/studio/work/linebot.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 1280,
+      "path": "/works/rag-consultant",
+      "href": "/demo/rag-consultant?lang=zh-Hant",
+      "image": {
+        "path": "/studio/work/rag-consultant.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 1280,
+      "path": "/works/xinjiang",
+      "href": "/demo/xinjiang?lang=zh-Hant",
+      "image": {
+        "path": "/studio/work/xinjiang-v2.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 1280,
+      "path": "/works/morie",
+      "href": "/demo/morie?lang=zh-Hant",
+      "image": {
+        "path": "/studio/work/morie.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "path": "/works/quoteflow",
+      "href": "/works/quoteflow/app/sales?lang=en",
+      "image": {
+        "path": "/studio/work/quoteflow-v2.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "path": "/works/bookcrm",
+      "href": "/works/bookcrm/app/customer?lang=en",
+      "image": {
+        "path": "/studio/work/bookcrm-v2.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "path": "/works/line-bot",
+      "href": "/works/quoteflow/app/line?lang=en",
+      "image": {
+        "path": "/studio/work/linebot.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "path": "/works/rag-consultant",
+      "href": "/demo/rag-consultant?lang=en",
+      "image": {
+        "path": "/studio/work/rag-consultant.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "path": "/works/xinjiang",
+      "href": "/demo/xinjiang?lang=en",
+      "image": {
+        "path": "/studio/work/xinjiang-v2.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "path": "/works/morie",
+      "href": "/demo/morie?lang=en",
+      "image": {
+        "path": "/studio/work/morie.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "en",
+      "width": 1280,
+      "path": "/works/quoteflow",
+      "href": "/works/quoteflow/app/sales?lang=en",
+      "image": {
+        "path": "/studio/work/quoteflow-v2.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "en",
+      "width": 1280,
+      "path": "/works/bookcrm",
+      "href": "/works/bookcrm/app/customer?lang=en",
+      "image": {
+        "path": "/studio/work/bookcrm-v2.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "en",
+      "width": 1280,
+      "path": "/works/line-bot",
+      "href": "/works/quoteflow/app/line?lang=en",
+      "image": {
+        "path": "/studio/work/linebot.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "en",
+      "width": 1280,
+      "path": "/works/rag-consultant",
+      "href": "/demo/rag-consultant?lang=en",
+      "image": {
+        "path": "/studio/work/rag-consultant.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "en",
+      "width": 1280,
+      "path": "/works/xinjiang",
+      "href": "/demo/xinjiang?lang=en",
+      "image": {
+        "path": "/studio/work/xinjiang-v2.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    },
+    {
+      "locale": "en",
+      "width": 1280,
+      "path": "/works/morie",
+      "href": "/demo/morie?lang=en",
+      "image": {
+        "path": "/studio/work/morie.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "overflow": 0
+    }
+  ]
+}

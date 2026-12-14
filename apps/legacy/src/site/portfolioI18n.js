@@ -25,12 +25,12 @@ const workCopy = {
   },
   bookcrm: {
     category: languages("Booking and members", "予約と会員", "예약과 회원"),
-    summary: languages("Customers book while the team manages the schedule", "顧客は予約 店舗は予定を管理", "고객은 예약하고 매장은 일정을 관리"),
+    summary: languages("One slot for one booking across three roles", "顧客は予約 店舗は予定を管理", "고객은 예약하고 매장은 일정을 관리"),
     action: languages("Try booking", "予約を試す", "예약 체험"),
   },
   quoteflow: {
     category: languages("Quotes and sales", "見積もりと成約", "견적과 계약"),
-    summary: languages("Pricing versions and approval in one place", "価格 版管理 顧客確認を一つに", "가격 버전 고객 확인을 한곳에"),
+    summary: languages("Confirm the current version of a revised quote", "価格 版管理 顧客確認を一つに", "가격 버전 고객 확인을 한곳에"),
     action: languages("Try quoting", "見積もりを試す", "견적 체험"),
   },
   floworder: {
@@ -56,7 +56,7 @@ const workCopy = {
   linebot: {
     title: languages("LINE Inquiry Assistant", "LINE 問い合わせ支援", "LINE 문의 도우미"),
     category: languages("Customer inquiries", "顧客問い合わせ", "고객 문의"),
-    summary: languages("Gather needs and send complete leads to the dashboard", "要望を聞き取り管理画面へ記録", "요구를 확인하고 관리자 화면에 기록"),
+    summary: languages("From a signed LINE event to one quote draft", "要望を聞き取り管理画面へ記録", "요구를 확인하고 관리자 화면에 기록"),
   },
   "restaurant-ordering": {
     title: languages("Restaurant Ordering", "飲食店注文", "식당 주문"),
