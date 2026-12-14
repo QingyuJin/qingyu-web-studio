@@ -1,0 +1,89 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm exec turbo run build --filter=@qingyu/legacy",
+  "outputDirectory": "apps/legacy/dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self'; upgrade-insecure-requests"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {"source":"/demo/commerce-platform/:path*","destination":"/demo/morie","permanent":false},
+    {"source":"/onepage","destination":"/showcase","permanent":false},
+    {"source":"/works/beauty-shopline-preview","destination":"/demo/luluface","permanent":false},
+    {"source":"/works/beauty-shopline-preview/:path*","destination":"/demo/luluface","permanent":false},
+    {"source":"/works/product-landing-page","destination":"/showcase","permanent":false},
+    {"source":"/works/company-landing","destination":"/showcase","permanent":false},
+    {"source":"/works/notion-brand-landing","destination":"/showcase","permanent":false},
+    {"source":"/works/assessment-system","destination":"/works/ai-audit","permanent":false},
+    {"source":"/works/ecommerce-ordering","destination":"/works/floworder","permanent":false},
+    {"source":"/works/crm-admin","destination":"/works/bookcrm","permanent":false},
+    {"source":"/works/contractor-system","destination":"/works/fieldops","permanent":false},
+    {
+      "source": "/demo/commerce-platform",
+      "destination": "/demo/morie",
+      "permanent": false
+    },
+    {
+      "source": "/demo/ai-tech",
+      "destination": "/demo/ai-customer-support",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/:page(about|ai-transformation|collaboration|contact|free-audit|pricing|seo-ads|services|showcase|works)",
+      "destination": "/:page/index.html"
+    },
+    {
+      "source": "/works/:slug",
+      "destination": "/works/:slug/index.html"
+    },
+    {
+      "source": "/onepage/:slug",
+      "destination": "/onepage/:slug/index.html"
+    },
+    {
+      "source": "/demo/biomed-brand-site",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/demo/:slug",
+      "destination": "/demo/:slug/index.html"
+    },
+    {
+      "source": "/demo/morie/:page(account|checkout|journal|products|stores|story)",
+      "destination": "/demo/morie/:page.html"
+    },
+    {
+      "source": "/demo/morie/:section(journal|products)/:slug",
+      "destination": "/demo/morie/:section/:slug.html"
+    }
+  ]
+}

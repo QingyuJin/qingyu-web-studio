@@ -1,6 +1,7 @@
 import { useRef, useState } from "react"
 import { useSearchParams } from "react-router-dom"
 import { useLocale } from "../i18n/LocaleContext"
+import { studioPreview } from "../site/caseAccess"
 import { createContactRequest } from "../lib/contactRequests"
 import { getAttribution, hasMarketingTags, trackEvent } from "../site/marketing"
 import { getTrustPageCopy } from "../site/trustPagesI18n"
@@ -85,7 +86,7 @@ export default function ContactLeadSection() {
   }
   async function submit(event) {
     event.preventDefault()
-    if (submittingRef.current) return
+    if (studioPreview || submittingRef.current) return
     if (form.message.trim().length < 4) {
       setNotice({ tone: "error", text: home.invalidProblem })
       event.currentTarget.elements.message.focus()
@@ -156,7 +157,13 @@ export default function ContactLeadSection() {
           <p className="qy-contact-intro">{home.contactIntro}</p>
         </div>
         <form onSubmit={submit} onFocusCapture={trackStart} className="qy-contact-form" aria-busy={submitting}>
-          <fieldset disabled={submitting} className="qy-inquiry-fields">
+          {studioPreview && <p role="note">{({
+            "zh-Hant": "分支預覽僅展示表單，無法填寫或送出詢問。",
+            en: "Preview only. This form does not collect or send inquiries.",
+            ja: "プレビュー専用です。入力や送信はできません。",
+            ko: "미리보기 전용입니다. 입력 및 전송할 수 없습니다.",
+          })[locale]}</p>}
+          <fieldset disabled={studioPreview || submitting} className="qy-inquiry-fields">
           <label className="qy-honeypot" aria-hidden="true">
             {copy.services.find(([key]) => key === "website")?.[1]}
             <input name="website" tabIndex="-1" autoComplete="off" />
@@ -217,7 +224,7 @@ export default function ContactLeadSection() {
             </div>
           )}
           <p className="qy-inquiry-privacy">{home.privacy}</p>
-          <button type="submit" disabled={submitting || notice?.tone === "success"} className="qy-button">
+          <button type="submit" disabled={studioPreview || submitting || notice?.tone === "success"} className="qy-button">
             {submitting ? copy.submitting : copy.submit}
             <span aria-hidden="true">↗</span>
           </button>

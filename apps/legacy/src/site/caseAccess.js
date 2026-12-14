@@ -1,7 +1,6 @@
 const localScreens = new Set(["servicedesk", "fieldops", "docops", "flowdesk", "watchtower"])
-// The studio preview inherits rewrites to the live application. Keep its
-// portfolio links on evidence until a separate preview database is connected.
-const studioPreview = /^qingyu-web-studio-[a-z0-9-]+\.vercel\.app$/i.test(globalThis.location?.hostname ?? "")
+// The studio's static branch preview has no isolated cloud database.
+export const studioPreview = /^qingyu-web-studio-[a-z0-9-]+\.vercel\.app$/i.test(globalThis.location?.hostname ?? "")
 const previewLabels = {
   "zh-Hant": "預覽版提供操作畫面，完整流程可在本機重跑",
   en: "Preview evidence only. Run the full workflow locally.",

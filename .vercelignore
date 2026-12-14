@@ -1,0 +1,11 @@
+# The repository-root project only publishes the compiled studio preview.
+apps/legacy/public/beauty-preview/client-originals/
+apps/legacy/collected-images/
+apps/legacy/xinjiang-website/
+outputs/
+.env*
+**/.env*
+*.local
+**/node_modules/
+**/dist/
+**/.next/

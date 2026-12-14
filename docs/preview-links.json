@@ -109,5 +109,21 @@
       "path": "/works/line-bot",
       "href": "/studio/work/line-replay.png"
     }
+  ],
+  "forms": [
+    {
+      "lang": "en",
+      "width": 1360,
+      "path": "/contact",
+      "fieldsDisabled": true,
+      "submitDisabled": true
+    },
+    {
+      "lang": "zh-Hant",
+      "width": 390,
+      "path": "/contact",
+      "fieldsDisabled": true,
+      "submitDisabled": true
+    }
   ]
 }
