@@ -183,3 +183,7 @@ stateDiagram-v2
 [分支程式碼](https://github.com/QingyuJin/qingyu-web-studio/tree/codex/portfolio-upgrade-20261214) · [提交記錄及各版本檢查](https://github.com/QingyuJin/qingyu-web-studio/commits/codex/portfolio-upgrade-20261214)。第一次推送 `81b62fd` 後，三個預覽的安裝器均拒絕原本指定的 pnpm 11.12.0。`0507ebb` 在 package.json 和 pnpm-lock.yaml 固定本機驗收的 11.25.0，apps/web、apps/api 的 vercel.json 改為沿用 frozen lockfile。已重新執行凍結安裝、lint 22/22、typecheck 23/23、test 22/22、build 19/19。
 
 官網原有的遠端 rewrite 指向正式工作區，沒有替這個分支配置獨立雲端資料庫。apps/legacy/src/site/{caseAccess,WorkCasePage} 在工作室 Vercel 分支預覽網址下改用截圖及操作影片，LINE 顯示本機事件回放紀錄。操作完整流程請使用本機入口。既有正式網域及本機按鈕維持原路徑。執行 `node scripts/portfolio/preview-links.mjs` 以建置檔離線模擬預覽主機名，九個系統各兩種語系共 [18 個按鈕與圖片](preview-links.json) 均通過，未發出工作區或 API 請求。這份離線報告不代表已接上雲端資料庫。
+
+`9f95da2` 的 Web、API 分支預覽均為 Ready，未對雲端執行資料寫入。官網在 Vercel 通過 19 個建置任務後，因專案根目錄找不到 dist 而失敗。`2f13d61` 新增根目錄 vercel.json 和 .vercelignore，將輸出指向 apps/legacy/dist。保留站內轉址，沒有將遠端預覽串到正式 API。ContactLeadSection 在工作室分支預覽標明不接收詢價，並停用輸入、提交及送出處理。未改動 apps/legacy/vercel.json 的正式路由。
+
+本機重跑 `pnpm.cmd exec turbo run build --filter=@qingyu/legacy` 及相依建置 3/3。全庫 lint 22/22、typecheck 23/23、test 22/22、build 19/19，含 Turbo 快取。preview-links.mjs 核對 23 個靜態案例與示範檔、18 組截圖連結及 2 個停用表單。cases-browser.mjs 從首頁進雙語索引與六個主案例，390 和 1280 px 通過，含英文字幕。preview-http.mjs 的三條本機操作路徑皆為 HTTP 200。遠端網址依提交而異，請從上方 GitHub 提交檢查中的 qingyu-web-studio 開啟，路徑用 `/works?lang=en`。分支預覽可能需要登入 Vercel。
