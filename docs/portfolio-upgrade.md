@@ -187,3 +187,5 @@ stateDiagram-v2
 `9f95da2` 的 Web、API 分支預覽均為 Ready，未對雲端執行資料寫入。官網在 Vercel 通過 19 個建置任務後，因專案根目錄找不到 dist 而失敗。`2f13d61` 新增根目錄 vercel.json 和 .vercelignore，將輸出指向 apps/legacy/dist。保留站內轉址，沒有將遠端預覽串到正式 API。ContactLeadSection 在工作室分支預覽標明不接收詢價，並停用輸入、提交及送出處理。未改動 apps/legacy/vercel.json 的正式路由。
 
 本機重跑 `pnpm.cmd exec turbo run build --filter=@qingyu/legacy` 及相依建置 3/3。全庫 lint 22/22、typecheck 23/23、test 22/22、build 19/19，含 Turbo 快取。preview-links.mjs 核對 23 個靜態案例與示範檔、18 組截圖連結及 2 個停用表單。cases-browser.mjs 從首頁進雙語索引與六個主案例，390 和 1280 px 通過，含英文字幕。preview-http.mjs 的三條本機操作路徑皆為 HTTP 200。遠端網址依提交而異，請從上方 GitHub 提交檢查中的 qingyu-web-studio 開啟，路徑用 `/works?lang=en`。分支預覽可能需要登入 Vercel。
+
+`d9bd3da` 在 Vercel 使用 `pnpm exec turbo` 時無法啟動兩個相依任務，回報 OS error 2。根目錄 vercel.json 改從既有套件指令啟動。用 `pnpm.cmd run build --filter=@qingyu/legacy --force --output-logs=errors-only` 本機強制重建 3/3，未用快取。

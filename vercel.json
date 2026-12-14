@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm exec turbo run build --filter=@qingyu/legacy",
+  "buildCommand": "pnpm run build --filter=@qingyu/legacy",
   "outputDirectory": "apps/legacy/dist",
   "cleanUrls": true,
   "trailingSlash": false,
