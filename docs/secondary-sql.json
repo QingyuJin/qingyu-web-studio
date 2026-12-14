@@ -1,0 +1,18 @@
+{
+  "revision": "13dade93d6e7445707642ec00c8000eb59a4037f",
+  "scope": "In-memory SQL tests only",
+  "suites": [
+    {
+      "name": "fieldops",
+      "status": "passed",
+      "planned": 62,
+      "passed": 62
+    },
+    {
+      "name": "servicedesk",
+      "status": "passed",
+      "planned": 85,
+      "passed": 85
+    }
+  ]
+}
