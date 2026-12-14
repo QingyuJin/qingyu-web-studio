@@ -7,7 +7,7 @@ import { BookCrmRepository } from "./bookcrm.repository.js";
 import { BookCrmAccessGuard } from "./bookcrm-access.guard.js";
 import { LineDeliveryAdapter,ResendDeliveryAdapter } from "./bookcrm-notifications.js";
 import type { SupabaseService } from "../supabase/supabase.service.js";
-import { verifiedBookCrmClient } from "./bookcrm-proxy.js";
+import { parseDemoActor, signDemoActor, verifiedBookCrmClient } from "./bookcrm-proxy.js";
 import { bookingInputSchema,exceptionInputSchema,type BookCrmAccess,type BookingInput } from "./bookcrm.types.js";
 import { managementInputSchema } from "./bookcrm-management.js";
 
@@ -25,6 +25,29 @@ function serviceWith(overrides:Partial<BookCrmRepository>={}) {
 }
 
 describe("BookCRM server authorization",()=>{
+  it("binds a demo cookie to one workspace, role and customer", () => {
+    const secret = "public-unit-test-only";
+    const hash = BookCrmRepository.hashToken("a sandbox control token");
+    const token = signDemoActor(hash, "customer", "A", secret);
+    expect(parseDemoActor(token, secret)).toEqual({ hash, role: "customer", seat: "A" });
+    for (const forged of [
+      token.replace(".customer.", ".staff."),
+      token.replace(".A.", ".B."),
+      token.replace(hash, "a".repeat(64)),
+      token + ".extra",
+      hash,
+    ]) expect(parseDemoActor(forged, secret)).toBeNull();
+    expect(parseDemoActor(token, "other secret")).toBeNull();
+  });
+  it("keeps staff rescheduling on the employee's own calendar", async () => {
+    const reschedule = vi.fn().mockResolvedValue({ appointmentId: "saved" });
+    const { service } = serviceWith({ reschedule });
+    const change = { startsAt: input.startsAt, staffId: input.staffId, reason: "店內改期" };
+    expect(() => service.reschedule(staffAccess, "saved", { ...change, staffId: customer })).toThrow(ForbiddenException);
+    expect(reschedule).not.toHaveBeenCalled();
+    await service.reschedule(staffAccess, "saved", change);
+    expect(reschedule).toHaveBeenCalledWith(staffAccess, "saved", change);
+  });
   it("books the authenticated customer's own record",async()=>{
     const {service,repository}=serviceWith();
     await service.createAppointment(customerAccess,input);

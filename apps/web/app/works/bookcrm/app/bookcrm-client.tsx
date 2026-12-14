@@ -20,6 +20,13 @@ export function BookCrmClient({ role, live, requestedOrganizationId }: { role: B
   const [pending, setPending] = useState<string | null>(null);
   const [filters, setFilters] = useState<Filters>({});
 
+  const activateRole = useCallback(async (activeRole: BookCrmRole) => {
+    if (live || role === activeRole) return;
+    await bookCrmApi("bookcrm/demo/perspective", role, false, {
+      method: "POST", body: JSON.stringify({ role }),
+    });
+  }, [live, role]);
+
   const loadSnapshot = useCallback(async (org: string, query: Filters = {}) => {
     const search = new URLSearchParams();
     if (query.search) search.set("search", query.search);
@@ -39,7 +46,9 @@ export function BookCrmClient({ role, live, requestedOrganizationId }: { role: B
       setLoading(true);
       try {
         const query = requestedOrganizationId ? `?organization=${encodeURIComponent(requestedOrganizationId)}` : "";
-        const session = await bookCrmApi<{ organizationId: string }>(live ? `bookcrm/session${query}` : "bookcrm/demo/session", role, live);
+        const session = await bookCrmApi<{ organizationId: string; role: BookCrmRole }>(live ? `bookcrm/session${query}` : "bookcrm/demo/session", role, live);
+        if (!active) return;
+        await activateRole(session.role);
         if (!active) return;
         setOrganizationId(session.organizationId);
         await loadSnapshot(session.organizationId);
@@ -51,13 +60,14 @@ export function BookCrmClient({ role, live, requestedOrganizationId }: { role: B
     }
     void start();
     return () => { active = false; };
-  }, [live, loadSnapshot, requestedOrganizationId, role]);
+  }, [activateRole, live, loadSnapshot, requestedOrganizationId, role]);
 
   async function createSandbox() {
     if (pending) return;
     setPending("sandbox"); setError(null);
     try {
       const session = await bookCrmApi<{ organizationId: string }>("bookcrm/demo/sandboxes", role, false, { method: "POST" });
+      await activateRole("customer");
       setOrganizationId(session.organizationId);
       await loadSnapshot(session.organizationId);
       setSessionMissing(false);
@@ -100,7 +110,7 @@ export function BookCrmClient({ role, live, requestedOrganizationId }: { role: B
         <div className="bc-actions">{!live && (sessionMissing || error) ? <Button className="bc-button" disabled={Boolean(pending)} onClick={() => void createSandbox()}>{pending ? "正在準備工作室…" : "開始體驗"}</Button> : null}<Link className="bc-link" href={`/works/bookcrm/login?next=${encodeURIComponent("/works/bookcrm/app/manager?mode=live")}`}>店家登入</Link></div><p className="bc-quiet" style={{ marginTop: 20 }}>體驗品牌與歷史資料皆為虛構；不會扣款或對外傳訊。</p>
       </section> : null}
       {snapshot && organizationId ? <>
-        <div className="bc-between" style={{ marginTop: 16 }}><span className="bc-quiet">{snapshot.kind === "demo" ? "獨立體驗・資料將定時清除" : snapshot.organization.name}</span><button className="bc-link" disabled={Boolean(pending)} onClick={() => void refresh()} type="button">更新</button></div>
+        <div className="bc-between" style={{ marginTop: 16 }}><span className="bc-quiet">{snapshot.kind === "demo" ? "獨立體驗・角色模擬・不扣款或傳訊" : snapshot.organization.name}</span><button className="bc-link" disabled={Boolean(pending)} onClick={() => void refresh()} type="button">更新</button></div>
         {effectiveRole === "customer" ? <CustomerWorkspace snapshot={snapshot} organizationId={organizationId} role={effectiveRole} live={live} runAction={runAction} pending={Boolean(pending)} /> : <OperationsViews snapshot={snapshot} organizationId={organizationId} role={effectiveRole} live={live} runAction={runAction} pending={Boolean(pending)} refresh={refresh} />}
       </> : null}
     </div>
@@ -136,7 +146,7 @@ export function AppointmentList(props: WorkspaceProps & { appointments: Appointm
     const staff = snapshot.staff.find((item) => item.id === appointment.staff_id);
     const nextStatus = appointment.status === "confirmed" ? "checked_in" : appointment.status === "checked_in" ? "in_service" : appointment.status === "in_service" ? "completed" : null;
     const nextLabel = nextStatus === "checked_in" ? "報到" : nextStatus === "in_service" ? "開始" : "完成";
-    const editable = ["pending","confirmed"].includes(appointment.status) && role !== "staff";
+    const editable = ["pending","confirmed"].includes(appointment.status);
     return <article className="bc-row" data-appointment-id={appointment.id} key={appointment.id}>
       <div className="bc-row-head"><div><time dateTime={appointment.starts_at}>{timeOnly(appointment.starts_at)}</time><p>{taipeiDate(new Date(appointment.starts_at)).slice(5).replace("-","/")}</p></div><div><strong>{role === "customer" ? service?.name : customer?.display_name ?? "顧客"}</strong><p>{role === "customer" ? staff?.display_name : `${service?.name ?? "服務"} · ${staff?.display_name ?? ""}`}</p></div><span className="bc-status" data-status={appointment.status}>{statusLabels[appointment.status]}</span></div>
       {role !== "customer" && nextStatus ? <div className="bc-actions"><Button className="bc-button" disabled={pending} onClick={() => void runAction(`status-${appointment.id}`, async () => {
@@ -144,10 +154,11 @@ export function AppointmentList(props: WorkspaceProps & { appointments: Appointm
         return nextStatus === "completed" ? `服務已完成。${result.packageUsed ? "套票已扣 1 次；" : ""}點數 +${result.pointsEarned}。` : `${statusLabels[nextStatus]}，時間已記錄。`;
       })}>{pending ? "處理中…" : nextLabel}</Button></div> : null}
       <details className="bc-detail"><summary>查看</summary><p className="bc-muted">{dateTime(appointment.starts_at)} · {currency(appointment.price)}<br />{snapshot.branches.find((branch) => branch.id === appointment.branch_id)?.name}</p>{appointment.notes ? <p className="bc-muted">{appointment.notes}</p> : null}
-        {editable ? <div className="bc-actions"><button className="bc-secondary" onClick={() => setEditingId(editingId === appointment.id ? null : appointment.id)} type="button">改期</button><CancelForm appointment={appointment} {...props} /></div> : null}
+        {editable ? <div className="bc-actions"><button className="bc-secondary" onClick={() => setEditingId(editingId === appointment.id ? null : appointment.id)} type="button">改期</button>{role !== "staff" ? <CancelForm appointment={appointment} {...props} /> : null}</div> : null}
         {role !== "customer" && ["confirmed","checked_in"].includes(appointment.status) ? <button className="bc-link" disabled={pending} onClick={() => void runAction(`no-show-${appointment.id}`, async () => { await bookCrmApi(`organizations/${organizationId}/bookcrm/appointments/${appointment.id}/status`, role, live, { method:"POST", body:JSON.stringify({ status:"no_show" }) }); return "已記錄未到。"; })} type="button">標記未到</button> : null}
         {role !== "staff" ? <PaymentRecords appointment={appointment} {...props}/> : null}
-        <details className="bc-detail"><summary>變更紀錄</summary>{snapshot.appointmentHistory.filter((item)=>item.appointment_id===appointment.id).map((item)=><div className="bc-row" key={item.id}><strong>{item.action==="rescheduled"?"改期":item.action==="created"?"建立預約":statusLabels[item.action as keyof typeof statusLabels]??"更新"}</strong><p className="bc-muted">{dateTime(item.created_at)} · {roleLabels[item.actor_type as BookCrmRole]??"店家"}{item.reason?` · ${item.reason}`:""}</p>{item.metadata.from_starts_at?<p className="bc-quiet">{dateTime(item.metadata.from_starts_at)} → {dateTime(item.metadata.to_starts_at??appointment.starts_at)}</p>:null}</div>)}</details>
+        {appointment.package_redeemed ? <p className="bc-muted">套票已核銷 1 次</p> : null}
+        <details className="bc-detail"><summary>變更紀錄</summary>{snapshot.appointmentHistory.filter((item)=>item.appointment_id===appointment.id).map((item)=><div className="bc-row" key={item.id}><strong>{item.action==="rescheduled"?"改期":item.action==="created"?"建立預約":statusLabels[item.to_status]??"更新"}</strong><p className="bc-muted">{dateTime(item.created_at)} · {roleLabels[item.actor_type as BookCrmRole]??"店家"}{item.reason?` · ${item.reason}`:""}</p>{item.metadata.from_starts_at?<p className="bc-quiet">{dateTime(item.metadata.from_starts_at)} → {dateTime(item.metadata.to_starts_at??appointment.starts_at)}</p>:null}</div>)}</details>
       </details>
       {editingId === appointment.id ? <BookingPanel snapshot={snapshot} organizationId={organizationId} role={role} live={live} appointment={appointment} runAction={runAction} pending={pending} onClose={() => setEditingId(null)} /> : null}
     </article>;

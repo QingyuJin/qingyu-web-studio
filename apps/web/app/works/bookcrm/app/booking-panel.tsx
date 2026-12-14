@@ -20,6 +20,7 @@ export function BookingPanel({ snapshot, organizationId, role, live, customerId,
   const [selectedSlot, setSelectedSlot] = useState<Slot | null>(null);
   const [loadingSlots, setLoadingSlots] = useState(false);
   const [slotError, setSlotError] = useState<string | null>(null);
+  const [slotRevision, setSlotRevision] = useState(0);
   const [visibleSlots, setVisibleSlots] = useState(24);
   const [source, setSource] = useState("phone");
   const [reason, setReason] = useState("");
@@ -48,6 +49,7 @@ export function BookingPanel({ snapshot, organizationId, role, live, customerId,
     let active = true;
     setLoadingSlots(true);
     setSlotError(null);
+    setSlots([]);
     setSelectedSlot(null);
     setVisibleSlots(24);
     async function load() {
@@ -75,13 +77,14 @@ export function BookingPanel({ snapshot, organizationId, role, live, customerId,
     }
     void load();
     return () => { active = false; controller.abort(); };
-  }, [branchId, date, live, organizationId, role, serviceId, staffId,source]);
+  }, [branchId, date, live, organizationId, role, serviceId, staffId, source, slotRevision]);
 
   async function confirm() {
     if (!selectedSlot || !service || (!appointment && !quote)) return;
     const signature=JSON.stringify([branchId,serviceId,selectedSlot.staff_id,selectedSlot.starts_at,customerId,source]);
     if(bookingAttempt.current?.signature!==signature) bookingAttempt.current={signature,key:crypto.randomUUID()};
-    const success = await runAction("booking", async () => {
+    async function submit() {
+      if (!selectedSlot) throw new Error("請選擇時段。");
       if (appointment) {
         await bookCrmApi(`organizations/${organizationId}/bookcrm/appointments/${appointment.id}`, role, live, {
           method: "PATCH", body: JSON.stringify({ startsAt: selectedSlot.starts_at, staffId: selectedSlot.staff_id, reason: reason.trim() || "調整行程" }),
@@ -96,6 +99,19 @@ export function BookingPanel({ snapshot, organizationId, role, live, customerId,
         }),
       });
       return "預約成功。店家行程已同步。";
+    }
+    const success = await runAction("booking", async () => {
+      try {
+        return await submit();
+      } catch (error) {
+        if ((error as { status?: number }).status === 409) {
+          setSelectedSlot(null);
+          setStep(2);
+          setDate(foundDate);
+          setSlotRevision((revision) => revision + 1);
+        }
+        throw error;
+      }
     });
     if (success) onClose();
   }
@@ -105,22 +121,25 @@ export function BookingPanel({ snapshot, organizationId, role, live, customerId,
     {step === 1 ? <>
       <div className="bc-services">{services.map((item) => {
         const unavailable = role === "customer" && item.deposit_required && !snapshot.integrations.onlinePayment;
-        return <button className="bc-service" disabled={unavailable} key={item.id} onClick={() => { setServiceId(item.id); setStaffId(""); setDate(""); setStep(2); }} type="button">
+        const preset = !live && role === "customer" && item.name === "深層淨膚管理"
+          ? snapshot.staff.find((staff) => staff.display_name === "Amy")?.id : null;
+        return <button className="bc-service" disabled={unavailable} key={item.id} onClick={() => { setServiceId(item.id); setStaffId(preset ?? ""); setDate(""); setStep(2); }} type="button">
           <strong>{item.name}</strong><span>{item.duration_minutes} 分鐘 · {currency(item.price)}</span><span>{unavailable ? "需訂金・線上付款尚未連接" : item.description}</span>
         </button>;
       })}</div>
     </> : null}
     {step === 2 ? <>
-      <p className="bc-subtitle">{service?.name} · {service?.duration_minutes} 分鐘</p>
+      <p className="bc-subtitle">{service?.name} · {service?.duration_minutes} 分鐘 · 台北時間</p>
       <div className="bc-pills"><button aria-pressed={!date} onClick={() => setDate("")} type="button">最快有空</button><button aria-pressed={date===taipeiDate(new Date(Date.now()+86400000))} onClick={()=>setDate(taipeiDate(new Date(Date.now()+86400000)))} type="button">明天</button></div>
       <div className="bc-grid bc-stack">
         <label className="bc-field">日期<input min={taipeiDate()} onInput={(event)=>setDate(event.currentTarget.value)} onChange={(event) => setDate(event.target.value)} type="date" value={date || foundDate} /></label>
-        <label className="bc-field">人員<select onChange={(event) => setStaffId(event.target.value)} value={staffId}><option value="">不指定</option>{capableStaff.map((staff) => <option key={staff.id} value={staff.id}>{staff.display_name}</option>)}</select></label>
-        <label className="bc-field">分店<select disabled={Boolean(appointment)} onChange={(event) => setBranchId(event.target.value)} value={branchId}>{snapshot.branches.map((branch) => <option key={branch.id} value={branch.id}>{branch.name}</option>)}</select></label>
+        <label className="bc-field">人員<select disabled={role === "staff"} onChange={(event) => setStaffId(event.target.value)} value={staffId}><option value="">不指定</option>{capableStaff.map((staff) => <option key={staff.id} value={staff.id}>{staff.display_name}</option>)}</select></label>
+        <label className="bc-field">分店<select disabled={Boolean(appointment)} onChange={(event) => { setBranchId(event.target.value); setStaffId(""); }} value={branchId}>{snapshot.branches.map((branch) => <option key={branch.id} value={branch.id}>{branch.name}</option>)}</select></label>
         {role !== "customer" && !appointment ? <label className="bc-field">來源<select onChange={(event) => setSource(event.target.value)} value={source}><option value="phone">電話預約</option><option value="staff">店員安排</option><option value="walk_in">現場加入</option></select></label> : null}
       </div>
       {loadingSlots ? <div aria-live="polite" aria-busy="true"><div className="bc-skeleton" /><div className="bc-skeleton" /><p className="bc-quiet">正在查看班表與設備…</p></div> : <>
-        {slotError ? <p className="bc-alert" data-tone="error" role="alert">{slotError}</p> : null}
+        {slotError ? <p className="bc-alert" data-tone="error" role="alert">{slotError} <button type="button" className="bc-link" onClick={() => setSlotRevision((revision) => revision + 1)}>重試</button></p> : null}
+        {!slotError && slotRevision > 0 ? <p className="bc-quiet" role="status">已更新可預約時段，請重新選擇。</p> : null}
         <p className="bc-quiet" style={{ marginTop: 20 }}>{!date ? "最快有空 · " : ""}{foundDate}</p>
         <div className="bc-slots">{slots.slice(0, visibleSlots).map((slot) => <button aria-pressed={selectedSlot?.staff_id === slot.staff_id && selectedSlot?.starts_at === slot.starts_at} className="bc-slot" key={`${slot.staff_id}-${slot.starts_at}`} onClick={() => setSelectedSlot(slot)} type="button"><strong>{timeOnly(slot.starts_at)}</strong><span>{slot.staff_name}</span></button>)}</div>
         {slots.length > visibleSlots ? <button className="bc-link" onClick={() => setVisibleSlots((count) => count + 24)} type="button">更多時間</button> : null}

@@ -1,0 +1,60 @@
+{
+  "origin": "http://127.0.0.1:5173",
+  "capturedAt": "2026-12-14T12:40:44.777Z",
+  "results": [
+    {
+      "width": 1366,
+      "height": 930,
+      "overflow": {
+        "case": 0,
+        "choose": 0,
+        "conflict": 0,
+        "customer": 0,
+        "staff": 0,
+        "manager": 0,
+        "afterReload": 0
+      },
+      "states": [
+        "pending, duplicate click disabled",
+        "empty",
+        "409 with retained service, date and staff"
+      ],
+      "errors": [],
+      "history": [
+        "建立預約",
+        "改期",
+        "已報到",
+        "服務中",
+        "已完成"
+      ],
+      "remaining": "剩餘 4 次"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": {
+        "case": 0,
+        "choose": 0,
+        "conflict": 0,
+        "customer": 0,
+        "staff": 0,
+        "manager": 0,
+        "afterReload": 0
+      },
+      "states": [
+        "pending, duplicate click disabled",
+        "empty",
+        "409 with retained service, date and staff"
+      ],
+      "errors": [],
+      "history": [
+        "建立預約",
+        "改期",
+        "已報到",
+        "服務中",
+        "已完成"
+      ],
+      "remaining": "剩餘 4 次"
+    }
+  ]
+}

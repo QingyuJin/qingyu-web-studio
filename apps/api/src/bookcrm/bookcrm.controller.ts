@@ -11,7 +11,7 @@ import { BookCrmAccessGuard } from "./bookcrm-access.guard.js";
 import { BookCrmService } from "./bookcrm.service.js";
 import { managementInputSchema,quoteQuerySchema,type ManagementInput,type QuoteQuery } from "./bookcrm-management.js";
 import {
-  availabilityQuerySchema, bookingInputSchema, cancellationInputSchema, customerInputSchema,
+  availabilityQuerySchema, bookingInputSchema, cancellationInputSchema, customerInputSchema, bookCrmRoleSchema, type BookCrmRole,
   exceptionInputSchema, noteInputSchema, paymentInputSchema, refundInputSchema, rescheduleInputSchema,
   serviceInputSchema, snapshotQuerySchema, transitionInputSchema,
   type AvailabilityQuery, type BookingInput, type CustomerInput, type ExceptionInput, type NoteInput,
@@ -32,6 +32,15 @@ export class BookCrmDemoController {
 
   @Get("session")
   session(@Headers("x-bookcrm-demo-token") token: string | undefined) { return this.service.getDemoSession(token); }
+
+  @Post("perspective")
+  perspective(
+    @Headers("x-bookcrm-demo-control") control: string | undefined,
+    @Body(new ZodValuePipe(z.object({ role: bookCrmRoleSchema, seat: z.enum(["A", "B"]).default("A") }).strict()))
+    input: { role: BookCrmRole; seat: "A" | "B" },
+  ) {
+    return this.service.switchDemoActor(control, input.role, input.seat);
+  }
 }
 
 @ApiTags("bookcrm")

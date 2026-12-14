@@ -1,5 +1,5 @@
 export function isBookCrmRouteAllowed(route:string):boolean {
-  return /^(?:bookcrm\/(?:demo\/(?:sandboxes|session)|session)|organizations\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/bookcrm(?:\/[a-z0-9-]+)*)$/.test(route);
+  return /^(?:bookcrm\/(?:demo\/(?:sandboxes|session|perspective)|session)|organizations\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/bookcrm(?:\/[a-z0-9-]+)*)$/.test(route);
 }
 
 export function isBookCrmOriginAllowed(origin:string|null,requestOrigin:string,fetchSite:string|null):boolean {

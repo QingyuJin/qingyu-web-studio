@@ -1,0 +1,45 @@
+{
+  "capturedAt": "2026-12-14T12:39:09.697Z",
+  "origin": "http://127.0.0.1:5173",
+  "checks": [
+    "Role credentials and the separate launcher are HttpOnly",
+    "A customer cookie cannot launch roles, forge a manager header or access another workspace",
+    "Two distinct customers share a store and have separate CRM records",
+    "Two customers request one slot concurrently and receive 201 / 409",
+    "A booking retry returns the original appointment",
+    "Another customer cannot read or cancel the appointment and the owner cannot redeem it",
+    "Staff rescheduling releases the original time",
+    "Cancellation releases the new time",
+    "Concurrent completion retries produce one settlement and one rejected transition",
+    "A fresh read confirms one package debit",
+    "Manager sees both the rescheduling audit and the staff completion on matching appointment IDs"
+  ],
+  "race": [
+    201,
+    409
+  ],
+  "completion": [
+    201,
+    400
+  ],
+  "packageBefore": 5,
+  "packageAfter": 4,
+  "history": [
+    [
+      "customer",
+      "confirmed"
+    ],
+    [
+      "staff",
+      "checked_in"
+    ],
+    [
+      "staff",
+      "in_service"
+    ],
+    [
+      "staff",
+      "completed"
+    ]
+  ]
+}

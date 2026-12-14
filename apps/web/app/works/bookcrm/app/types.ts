@@ -54,7 +54,7 @@ export interface Snapshot {
   appointmentPage:number;
   payments:Array<{id:string;appointment_id:string;provider:string;provider_mode:string;amount:number;status:string;transaction_id:string;paid_at:string}>;
   refunds:Array<{id:string;payment_id:string;amount:number;reason:string;status:string;refunded_at:string}>;
-  appointmentHistory:Array<{id:string;appointment_id:string;action:string;actor_type:string;reason:string|null;metadata:Record<string,string>;created_at:string}>;
+  appointmentHistory:Array<{id:string;appointment_id:string;action:string;to_status:AppointmentStatus;actor_type:string;reason:string|null;metadata:Record<string,string>;created_at:string}>;
   resources:Array<{id:string;branch_id:string;name:string;resource_type:string;active:boolean}>;
   serviceResources:Array<{service_id:string;resource_id:string;required:boolean}>;
   staffBranches:Array<{staff_id:string;branch_id:string}>;

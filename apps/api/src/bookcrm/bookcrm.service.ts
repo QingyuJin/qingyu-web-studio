@@ -12,11 +12,15 @@ export class BookCrmService {
     return this.repository.createDemoSandbox();
   }
 
+  switchDemoActor(control: string | undefined, role: BookCrmRole, seat: "A" | "B") {
+    return this.repository.switchDemoActor(control, role, seat);
+  }
+
   async getDemoSession(token: string | undefined) {
     if (!token) throw new UnauthorizedException({ code: "BOOKCRM_SESSION_MISSING", message: "尚未建立體驗工作區。" });
-    const access = await this.repository.resolveDemoAccess(token, "customer");
+    const access = await this.repository.resolveDemoAccess(token);
     if (!access) throw new UnauthorizedException({ code: "BOOKCRM_SANDBOX_EXPIRED", message: "這次體驗已到期。" });
-    return { organizationId: access.organizationId, kind: "demo" };
+    return { organizationId: access.organizationId, kind: "demo", role: access.role };
   }
 
   async getAuthenticatedSession(userId: string, organizationId?: string) {
@@ -57,7 +61,10 @@ export class BookCrmService {
   }
 
   reschedule(access: BookCrmAccess, appointmentId: string, input: RescheduleInput) {
-    this.requireRole(access, ["customer", "manager", "admin"]);
+    this.requireRole(access, ["customer", "staff", "manager", "admin"]);
+    if (access.role === "staff" && input.staffId !== access.staffId) {
+      throw new ForbiddenException("員工只能改期自己的預約。");
+    }
     return this.repository.reschedule(access, appointmentId, input);
   }
 

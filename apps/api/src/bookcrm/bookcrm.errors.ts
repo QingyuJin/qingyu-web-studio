@@ -1,9 +1,10 @@
-import { BadRequestException, ConflictException, NotFoundException, ServiceUnavailableException } from "@nestjs/common";
+import { BadRequestException, ConflictException, ForbiddenException, NotFoundException, ServiceUnavailableException } from "@nestjs/common";
 
 export function bookCrmDatabaseError(error: unknown): Error {
   const row = error && typeof error === "object" ? error as Record<string, unknown> : {};
   const code = String(row.code ?? "UNKNOWN");
   const detail = String(row.message ?? "DATABASE_ERROR");
+  if (code === "42501") return new ForbiddenException({ code: "BOOKCRM_ACCESS_DENIED", message: "你無法操作這筆預約。" });
   if (code === "23P01") {
     return new ConflictException({ code: "BOOKCRM_SLOT_UNAVAILABLE", message: "這個時段剛被預約了，或人員正在休息。請選其他時間。" });
   }

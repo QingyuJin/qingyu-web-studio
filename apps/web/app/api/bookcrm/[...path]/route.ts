@@ -5,6 +5,8 @@ import { createHash,createHmac } from "node:crypto";
 import { isBookCrmOriginAllowed,isBookCrmRouteAllowed } from "@/lib/bookcrm-security";
 
 const tokenCookie = "bookcrm_demo_token";
+const controlCookie = "bookcrm_demo_control";
+const perspectiveRoute = "bookcrm/demo/perspective";
 const roleSchema = z.enum(["customer", "staff", "manager", "admin"]);
 
 function sameOrigin(request: NextRequest): boolean {
@@ -35,6 +37,11 @@ async function proxyRequest(request: NextRequest, path: string[]) {
   const role = roleSchema.safeParse(request.headers.get("x-bookcrm-role") ?? "customer");
   if (role.success) headers.set("x-bookcrm-role", role.data);
   const demoToken = request.cookies.get(tokenCookie)?.value;
+  if (route === perspectiveRoute) {
+    const control = request.cookies.get(controlCookie)?.value;
+    if (!control) return NextResponse.json({ error: { code: "BOOKCRM_CONTROL_REQUIRED", message: "僅體驗主持人可以切換角色。" } }, { status: 403 });
+    headers.set("x-bookcrm-demo-control", control);
+  }
   if (demoToken && route !== "bookcrm/session") headers.set("x-bookcrm-demo-token", demoToken);
   if (!demoToken || route === "bookcrm/session" || request.headers.get("x-bookcrm-mode") === "live") {
     headers.delete("x-bookcrm-demo-token");
@@ -56,19 +63,27 @@ async function proxyRequest(request: NextRequest, path: string[]) {
     return NextResponse.json({ error: { code: "BOOKCRM_API_UNAVAILABLE", message: "服務暫時無法連線，這次操作尚未完成。" } }, { status: 503 });
   }
   const responseHeaders = new Headers({ "cache-control": "private, no-store", "content-type": "application/json", "x-robots-tag": "noindex, nofollow" });
-  if (route === "bookcrm/demo/sandboxes" && upstream.ok) {
+  if ((route === "bookcrm/demo/sandboxes" || route === perspectiveRoute) && upstream.ok) {
     const payload = await upstream.json() as Record<string, unknown>;
     const token = String(payload.token ?? "");
+    const control = String(payload.control ?? "");
+    delete payload.control;
     delete payload.token;
     const response = NextResponse.json(payload, { status: upstream.status, headers: responseHeaders });
     response.cookies.set(tokenCookie, token, {
-      httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/",
+      httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/api/bookcrm",
       expires: new Date(String(payload.expiresAt)),
+    });
+    if (control) response.cookies.set(controlCookie, control, {
+      httpOnly: true, sameSite: "strict", secure: process.env.NODE_ENV === "production",
+      path: "/api/bookcrm/" + perspectiveRoute, expires: new Date(String(payload.expiresAt)),
     });
     return response;
   }
   const response = new NextResponse(await upstream.arrayBuffer(), { status: upstream.status, headers: responseHeaders });
-  if (route === "bookcrm/demo/session" && (upstream.status === 401 || upstream.status === 404)) response.cookies.delete(tokenCookie);
+  if (route === "bookcrm/demo/session" && (upstream.status === 401 || upstream.status === 404)) {
+    response.cookies.delete({ name: tokenCookie, path: "/api/bookcrm" });
+  }
   return response;
 }
 

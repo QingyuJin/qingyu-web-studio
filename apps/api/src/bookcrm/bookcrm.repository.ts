@@ -4,6 +4,7 @@ import type { ApiEnvironment } from "@qingyu/config/api";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { API_ENVIRONMENT } from "../environment.js";
 import { bookCrmDatabaseError } from "./bookcrm.errors.js";
+import { parseDemoActor, signDemoActor } from "./bookcrm-proxy.js";
 import type { AppointmentRecord, AvailabilityQuery, BookCrmAccess, BookCrmRole, BookingInput, CustomerInput, ExceptionInput, NoteInput, RescheduleInput, ServiceInput, SnapshotQuery, TransitionInput } from "./bookcrm.types.js";
 import type { ManagementInput, QuoteQuery } from "./bookcrm-management.js";
 
@@ -40,24 +41,45 @@ export class BookCrmRepository {
   }
 
   async createDemoSandbox() {
-    const token = randomBytes(32).toString("base64url");
+    const control = randomBytes(32).toString("base64url");
+    const hash = BookCrmRepository.hashToken(control);
     const { data, error } = await this.database.rpc("bookcrm_create_demo_sandbox", {
-      requested_token_hash: BookCrmRepository.hashToken(token),
+      requested_token_hash: hash,
       ttl_minutes: this.environment.BOOKCRM_DEMO_TTL_MINUTES,
     });
     if (error) throw bookCrmDatabaseError(error);
-    return { ...(data as Record<string, unknown>), token };
+    return { ...(data as Record<string, unknown>), control,
+      token: signDemoActor(hash, "customer", "A", this.environment.BOOKCRM_PROXY_SECRET) };
   }
 
-  async resolveDemoAccess(token: string, role: BookCrmRole): Promise<BookCrmAccess | null> {
-    if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return null;
+  async switchDemoActor(control: string | undefined, role: BookCrmRole, seat: "A" | "B") {
+    if (!control || !/^[A-Za-z0-9_-]{43}$/.test(control)) throw new ForbiddenException("需要體驗主持人權限");
+    const hash = BookCrmRepository.hashToken(control);
+    const sandbox = await this.lookupSandbox(hash);
+    if (!sandbox) throw new ForbiddenException("體驗工作區不存在或已過期");
+    return { organizationId: sandbox.organization_id, expiresAt: sandbox.expires_at, role,
+      token: signDemoActor(hash, role, seat, this.environment.BOOKCRM_PROXY_SECRET) };
+  }
+
+  private async lookupSandbox(hash: string) {
     const result = await this.database.from("bookcrm_demo_sandboxes")
-      .select("organization_id,expires_at").eq("token_hash", BookCrmRepository.hashToken(token)).maybeSingle();
+      .select("organization_id,expires_at").eq("token_hash", hash).maybeSingle();
     if (result.error) throw bookCrmDatabaseError(result.error);
     if (!result.data || Date.parse(String(result.data.expires_at)) <= Date.now()) return null;
-    const organizationId = String(result.data.organization_id);
+    return result.data;
+  }
+
+  async resolveDemoAccess(token: string, requestedRole?: BookCrmRole): Promise<BookCrmAccess | null> {
+    const actor = parseDemoActor(token, this.environment.BOOKCRM_PROXY_SECRET);
+    if (!actor) return null;
+    const { hash, role, seat } = actor;
+    if (requestedRole && requestedRole !== role) throw new ForbiddenException("請先切換體驗視角");
+    const sandbox = await this.lookupSandbox(hash);
+    if (!sandbox) return null;
+    const organizationId = String(sandbox.organization_id);
     const [customer, staff, branches] = await Promise.all([
-      this.database.from("bookcrm_customers").select("id").eq("organization_id", organizationId).order("phone").limit(1).single(),
+      this.database.from("bookcrm_customers").select("id").eq("organization_id", organizationId)
+        .eq("email", seat === "B" ? "member002@mori.example" : "member001@mori.example").single(),
       this.database.from("bookcrm_staff_profiles").select("id").eq("organization_id", organizationId).eq("display_name", "Amy").single(),
       this.database.from("bookcrm_branches").select("id").eq("organization_id", organizationId),
     ]);
@@ -178,7 +200,7 @@ export class BookCrmRepository {
     const empty={data:[],error:null};
     const [payments,history,resources,requirements,staffBranches,hours,notificationJobs,packageItems,noteRevisions] = await Promise.all([
       access.role!=="staff" ? this.database.from("bookcrm_payments").select("id,appointment_id,provider,provider_mode,amount,status,transaction_id,paid_at,created_at").eq("organization_id",org).in("appointment_id",appointmentIds.length?appointmentIds:[noId]) : Promise.resolve(empty),
-      this.database.from("bookcrm_appointment_status_history").select("id,appointment_id,action,actor_type,reason,metadata,created_at").eq("organization_id",org).in("appointment_id",appointmentIds.length?appointmentIds:[noId]).order("created_at"),
+      this.database.from("bookcrm_appointment_status_history").select("id,appointment_id,action,to_status,actor_type,reason,metadata,created_at").eq("organization_id",org).in("appointment_id",appointmentIds.length?appointmentIds:[noId]).order("created_at"),
       isManager ? this.database.from("bookcrm_resources").select("*").eq("organization_id",org).in("branch_id",access.branchIds.length?access.branchIds:[noId]) : Promise.resolve(empty),
       isManager ? this.database.from("bookcrm_service_resources").select("service_id,resource_id,required").eq("organization_id",org) : Promise.resolve(empty),
       this.database.from("bookcrm_staff_branches").select("staff_id,branch_id").eq("organization_id",org),
@@ -246,6 +268,9 @@ export class BookCrmRepository {
 
   async transition(access: BookCrmAccess, appointmentId: string, input: TransitionInput) {
     await this.getAppointment(access, appointmentId);
+    if (access.role === "staff") {
+      return this.staffAction(access, appointmentId, null, input.status, input.note ?? null);
+    }
     return this.rpc("bookcrm_transition_appointment", {
       target_organization_id: access.organizationId, target_appointment_id: appointmentId,
       target_status: input.status, target_actor_type: access.role, target_actor_id: access.actorUserId ?? access.staffId,
@@ -255,11 +280,22 @@ export class BookCrmRepository {
 
   async reschedule(access: BookCrmAccess, appointmentId: string, input: RescheduleInput) {
     await this.getAppointment(access, appointmentId);
+    if (access.role === "staff") {
+      return this.staffAction(access, appointmentId, input.startsAt, null, input.reason);
+    }
     return this.rpc("bookcrm_reschedule_appointment", {
       target_organization_id: access.organizationId, target_appointment_id: appointmentId,
       target_starts_at: input.startsAt, target_staff_id: input.staffId,
       target_actor_type: access.role, target_actor_id: access.actorUserId ?? access.customerId,
       target_reason: input.reason,
+    });
+  }
+
+  private staffAction(access: BookCrmAccess, appointmentId: string, startsAt: string | null, status: string | null, note: string | null) {
+    return this.rpc("bookcrm_staff_action", {
+      target_organization_id: access.organizationId, target_appointment_id: appointmentId,
+      target_staff_id: access.staffId, target_actor_id: access.actorUserId ?? access.staffId,
+      target_starts_at: startsAt, target_status: status, target_note: note,
     });
   }
 
