@@ -87,6 +87,12 @@ function GlobalControls() {
   return ENABLE_MULTILINGUAL ? <LocaleSwitcher /> : null
 }
 
+function StaticStoreRedirect() {
+  const { search } = useLocation()
+  useEffect(() => { window.location.replace("/demo/morie" + search) }, [search])
+  return <PageFallback />
+}
+
 function LegacyBeautyRedirect() {
   return <Navigate to="/demo/luluface" replace />
 }
@@ -117,7 +123,7 @@ function App() {
         <Route path="/demo/biomed-brand-site" element={<BiomedBrandSite />} />
         <Route path="/demo/linebot/*" element={<DemoExperience slug="linebot"><MissionSystemDemo slug="linebot" /></DemoExperience>} />
         <Route path="/demo/analytics-dashboard/*" element={<DemoExperience slug="analytics-dashboard"><MissionSystemDemo slug="analytics-dashboard" /></DemoExperience>} />
-        <Route path="/demo/commerce-platform/*" element={<Navigate to="/demo/morie" replace />} />
+        <Route path="/demo/commerce-platform/*" element={<StaticStoreRedirect />} />
         <Route path="/demo/ai-audit/*" element={<DemoExperience slug="ai-audit"><MissionSystemDemo slug="ai-audit" /></DemoExperience>} />
         <Route path="/demo/api-automation/*" element={<DemoExperience slug="api-automation"><MissionSystemDemo slug="api-automation" /></DemoExperience>} />
         <Route path="/demo/ai-customer-support/*" element={<DemoExperience slug="ai-tech"><MissionSystemDemo slug="ai-tech" /></DemoExperience>} />

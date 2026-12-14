@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/sync-showcase-builds.mjs && vite build && node scripts/prerender-meta.mjs",
+    "build": "vite build && node scripts/sync-showcase-builds.mjs && node scripts/prerender-meta.mjs",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --passWithNoTests",

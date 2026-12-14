@@ -2,6 +2,17 @@
   "$schema": "https://turbo.build/schema.json",
   "globalPassThroughEnv": ["BOOKCRM_*", "QUOTEFLOW_PROXY_SECRET", "FLOWORDER_PUBLIC_ORIGIN"],
   "tasks": {
+    "@qingyu/legacy#build": {
+      "dependsOn": ["^build", "@qingyu/commercial-visual-portfolio#build", "@qingyu/morie-store#build"],
+      "outputs": ["dist/**"]
+    },
+    "@qingyu/morie-store#build": {
+      "dependsOn": ["^build"],
+      "outputs": ["out/**"]
+    },
+    "@qingyu/api#typecheck": {
+      "dependsOn": ["build"]
+    },
     "build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**", ".next/**", "!.next/cache/**"]

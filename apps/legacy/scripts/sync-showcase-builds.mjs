@@ -14,7 +14,7 @@ const builds = [
 for (const [packageName, project, output, slug] of builds) {
   if (process.argv[2] && process.argv[2] !== slug) continue
   const projectRoot = resolve(appsRoot, project)
-  const destination = resolve(legacyRoot, "public/demo", slug)
+  const destination = resolve(legacyRoot, "dist/demo", slug)
   try {
     await access(resolve(projectRoot, "package.json"))
   } catch {

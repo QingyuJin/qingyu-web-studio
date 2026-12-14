@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@electric-sql/pglite": "0.5.8",
+    "@electric-sql/pglite-pgtap": "0.0.9",
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "embedded-postgres": "17.12.0-beta.19",
+    "pg": "8.23.1",
+    "playwright": "1.66.0"
+  }
+}

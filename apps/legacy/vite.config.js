@@ -1,4 +1,5 @@
 import { defineConfig } from "vite"
+import process from "node:process"
 import react from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
 
@@ -25,6 +26,21 @@ function serveStaticDemos() {
   }
 }
 
+const proxy = process.env.VITE_PORTFOLIO_LOCAL === "1" ? {
+  "^/(?:works/(?:quoteflow|bookcrm|floworder)/app|api/(?:quoteflow|bookcrm|floworder)|_next|q)(?:/|$)": {
+    target: "http://127.0.0.1:3510",
+    ws: false,
+    configure(server) {
+      server.on("proxyReq", (upstream, req) => {
+        if (req.headers.origin === "http://127.0.0.1:5173")
+          upstream.setHeader("origin", "http://localhost:3510")
+      })
+    },
+  },
+} : undefined
+
 export default defineConfig({
+  server: { proxy },
+  preview: { proxy },
   plugins: [serveStaticDemos(), react(), tailwindcss()],
 })
