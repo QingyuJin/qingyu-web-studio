@@ -3,14 +3,11 @@
   "sourceSHA256": "7e755e502ae222e4098506ccac8d5669544da7df01dfde4e92a3d3dff9ffa8ce",
   "documents": 6,
   "paragraphs": 12,
-  "importMs": 30.371,
+  "importMs": 30.303,
   "timing": "One in-process retrieval and extraction per question, excluding import, HTTP and browser.",
-  "passed": 24,
-  "total": 26,
-  "failedQuestions": [
-    "出差到外地過夜，住一宿可以拿回多少錢？",
-    "What proof must I submit to get my travel spending back?"
-  ],
+  "passed": 46,
+  "total": 46,
+  "failedQuestions": [],
   "results": [
     {
       "group": "regression",
@@ -29,7 +26,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0448
+      "latencyMs": 0.0401
     },
     {
       "group": "regression",
@@ -48,7 +45,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0283
+      "latencyMs": 0.034
     },
     {
       "group": "regression",
@@ -70,7 +67,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0243
+      "latencyMs": 0.0268
     },
     {
       "group": "regression",
@@ -83,7 +80,7 @@
       "refused": true,
       "outcome": "correct-refusal",
       "passed": true,
-      "latencyMs": 0.0154
+      "latencyMs": 0.0145
     },
     {
       "group": "regression",
@@ -102,7 +99,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0164
+      "latencyMs": 0.0156
     },
     {
       "group": "regression",
@@ -121,7 +118,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.014
+      "latencyMs": 0.0135
     },
     {
       "group": "regression",
@@ -143,7 +140,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0246
+      "latencyMs": 0.0221
     },
     {
       "group": "regression",
@@ -162,7 +159,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0157
+      "latencyMs": 0.0148
     },
     {
       "group": "regression",
@@ -175,7 +172,7 @@
       "refused": true,
       "outcome": "correct-refusal",
       "passed": true,
-      "latencyMs": 0.0156
+      "latencyMs": 0.0152
     },
     {
       "group": "regression",
@@ -188,7 +185,7 @@
       "refused": true,
       "outcome": "correct-refusal",
       "passed": true,
-      "latencyMs": 0.0156
+      "latencyMs": 0.0142
     },
     {
       "group": "regression",
@@ -201,7 +198,7 @@
       "refused": true,
       "outcome": "correct-refusal",
       "passed": true,
-      "latencyMs": 0.0214
+      "latencyMs": 0.0208
     },
     {
       "group": "regression",
@@ -214,7 +211,7 @@
       "refused": true,
       "outcome": "correct-refusal",
       "passed": true,
-      "latencyMs": 0.0073
+      "latencyMs": 0.0077
     },
     {
       "group": "regression",
@@ -233,7 +230,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0204
+      "latencyMs": 0.022
     },
     {
       "group": "regression",
@@ -252,7 +249,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0212
+      "latencyMs": 0.0221
     },
     {
       "group": "regression",
@@ -274,7 +271,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0322
+      "latencyMs": 0.0356
     },
     {
       "group": "regression",
@@ -287,7 +284,7 @@
       "refused": true,
       "outcome": "correct-refusal",
       "passed": true,
-      "latencyMs": 0.0188
+      "latencyMs": 0.0214
     },
     {
       "group": "regression",
@@ -306,7 +303,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0193
+      "latencyMs": 0.021
     },
     {
       "group": "regression",
@@ -325,7 +322,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0284
+      "latencyMs": 0.0315
     },
     {
       "group": "regression",
@@ -344,7 +341,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.026
+      "latencyMs": 0.0291
     },
     {
       "group": "regression",
@@ -363,7 +360,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0213
+      "latencyMs": 0.0216
     },
     {
       "group": "regression",
@@ -385,7 +382,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0311
+      "latencyMs": 0.029
     },
     {
       "group": "regression",
@@ -411,7 +408,7 @@
       "refused": true,
       "outcome": "correct-refusal",
       "passed": true,
-      "latencyMs": 0.0243
+      "latencyMs": 0.023
     },
     {
       "group": "regression",
@@ -424,7 +421,7 @@
       "refused": true,
       "outcome": "correct-refusal",
       "passed": true,
-      "latencyMs": 0.0275
+      "latencyMs": 0.028
     },
     {
       "group": "paraphrase",
@@ -436,12 +433,14 @@
       "expectedFacts": [
         "3,000"
       ],
-      "actualCitations": [],
-      "answer": "目前文件中找不到足夠依據，請確認關鍵字與版本。",
-      "refused": true,
-      "outcome": "false-refusal",
-      "passed": false,
-      "latencyMs": 0.0144
+      "actualCitations": [
+        "zh-Hant-travel-v2-p1"
+      ],
+      "answer": "出差住宿費上限為每人每晚新台幣 3,000 元。",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0273
     },
     {
       "group": "paraphrase",
@@ -453,12 +452,340 @@
       "expectedFacts": [
         "photo of the receipt"
       ],
+      "actualCitations": [
+        "en-expenses-v1-p2"
+      ],
+      "answer": "An expense claim requires a photo of the receipt and the travel dates.",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0331
+    },
+    {
+      "group": "variants",
+      "lang": "zh-Hant",
+      "question": "外地出差住一晚能領回多少錢？",
+      "expectedSources": [
+        "zh-Hant-travel-v2-p1"
+      ],
+      "expectedFacts": [
+        "3,000"
+      ],
+      "actualCitations": [
+        "zh-Hant-travel-v2-p1"
+      ],
+      "answer": "出差住宿費上限為每人每晚新台幣 3,000 元。",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0179
+    },
+    {
+      "group": "variants",
+      "lang": "zh-Hant",
+      "question": "舊版住一宿最多可以報幾元？",
+      "expectedSources": [
+        "zh-Hant-travel-v1-p1"
+      ],
+      "expectedFacts": [
+        "2,400"
+      ],
+      "actualCitations": [
+        "zh-Hant-travel-v1-p1"
+      ],
+      "answer": "出差住宿費上限為每人每晚新台幣 2,400 元。",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0171
+    },
+    {
+      "group": "variants",
+      "lang": "zh-Hant",
+      "question": "出差過一夜的限額？",
+      "expectedSources": [
+        "zh-Hant-travel-v2-p1"
+      ],
+      "expectedFacts": [
+        "3,000"
+      ],
+      "actualCitations": [
+        "zh-Hant-travel-v2-p1"
+      ],
+      "answer": "出差住宿費上限為每人每晚新台幣 3,000 元。",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0152
+    },
+    {
+      "group": "variants",
+      "lang": "zh-Hant",
+      "question": "報帳要附哪些憑證？",
+      "expectedSources": [
+        "zh-Hant-expenses-v1-p2"
+      ],
+      "expectedFacts": [
+        "收據照片和出差日期"
+      ],
+      "actualCitations": [
+        "zh-Hant-expenses-v1-p2"
+      ],
+      "answer": "申請報銷需附收據照片和出差日期。",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0143
+    },
+    {
+      "group": "variants",
+      "lang": "zh-Hant",
+      "question": "住一夜上限與餐費每天最多能領回多少？",
+      "expectedSources": [
+        "zh-Hant-travel-v2-p1",
+        "zh-Hant-travel-v2-p2"
+      ],
+      "expectedFacts": [
+        "3,000",
+        "600"
+      ],
+      "actualCitations": [
+        "zh-Hant-travel-v2-p1",
+        "zh-Hant-travel-v2-p2"
+      ],
+      "answer": "出差住宿費上限為每人每晚新台幣 3,000 元。\n出差餐費上限為每人每天新台幣 600 元。",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0245
+    },
+    {
+      "group": "variants",
+      "lang": "en",
+      "question": "What evidence should we provide to get our expenses back?",
+      "expectedSources": [
+        "en-expenses-v1-p2"
+      ],
+      "expectedFacts": [
+        "a photo of the receipt and the travel dates"
+      ],
+      "actualCitations": [
+        "en-expenses-v1-p2"
+      ],
+      "answer": "An expense claim requires a photo of the receipt and the travel dates.",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0332
+    },
+    {
+      "group": "variants",
+      "lang": "en",
+      "question": "Which supporting documents must I submit for reimbursement?",
+      "expectedSources": [
+        "en-expenses-v1-p2"
+      ],
+      "expectedFacts": [
+        "a photo of the receipt and the travel dates"
+      ],
+      "actualCitations": [
+        "en-expenses-v1-p2"
+      ],
+      "answer": "An expense claim requires a photo of the receipt and the travel dates.",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0314
+    },
+    {
+      "group": "variants",
+      "lang": "en",
+      "question": "What paperwork do I need to get reimbursed?",
+      "expectedSources": [
+        "en-expenses-v1-p2"
+      ],
+      "expectedFacts": [
+        "a photo of the receipt and the travel dates"
+      ],
+      "actualCitations": [
+        "en-expenses-v1-p2"
+      ],
+      "answer": "An expense claim requires a photo of the receipt and the travel dates.",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0261
+    },
+    {
+      "group": "variants",
+      "lang": "en",
+      "question": "What was the previous limit for an overnight stay?",
+      "expectedSources": [
+        "en-travel-v1-p1"
+      ],
+      "expectedFacts": [
+        "2,400"
+      ],
+      "actualCitations": [
+        "en-travel-v1-p1"
+      ],
+      "answer": "The lodging cap is NT$2,400 per person per night on business trips.",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0279
+    },
+    {
+      "group": "variants",
+      "lang": "en",
+      "question": "What is the cap for staying overnight and when is the expense claim due?",
+      "expectedSources": [
+        "en-travel-v2-p1",
+        "en-expenses-v1-p1"
+      ],
+      "expectedFacts": [
+        "3,000",
+        "10 calendar days"
+      ],
+      "actualCitations": [
+        "en-travel-v2-p1",
+        "en-expenses-v1-p1"
+      ],
+      "answer": "The lodging cap is NT$3,000 per person per night on business trips.\nThe expense claim deadline is 10 calendar days after the trip ends.",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0448
+    },
+    {
+      "group": "variants",
+      "lang": "zh-Hant",
+      "question": "海外出差過夜上限？",
+      "expectedSources": [],
+      "expectedFacts": [],
+      "actualCitations": [],
+      "answer": "目前文件中找不到足夠依據，請確認關鍵字與版本。",
+      "refused": true,
+      "outcome": "correct-refusal",
+      "passed": true,
+      "latencyMs": 0.017
+    },
+    {
+      "group": "variants",
+      "lang": "zh-Hant",
+      "question": "住兩晚能拿回多少錢？",
+      "expectedSources": [],
+      "expectedFacts": [],
+      "actualCitations": [],
+      "answer": "目前文件中找不到足夠依據，請確認關鍵字與版本。",
+      "refused": true,
+      "outcome": "correct-refusal",
+      "passed": true,
+      "latencyMs": 0.0142
+    },
+    {
+      "group": "variants",
+      "lang": "zh-Hant",
+      "question": "第 8 版住一宿能報多少錢？",
+      "expectedSources": [],
+      "expectedFacts": [],
+      "actualCitations": [],
+      "answer": "目前文件中找不到足夠依據，請確認關鍵字與版本。",
+      "refused": true,
+      "outcome": "correct-refusal",
+      "passed": true,
+      "latencyMs": 0.0173
+    },
+    {
+      "group": "variants",
+      "lang": "zh-Hant",
+      "question": "過夜上限和高鐵票的報銷憑證？",
+      "expectedSources": [],
+      "expectedFacts": [],
+      "actualCitations": [],
+      "answer": "目前文件中找不到足夠依據，請確認關鍵字與版本。",
+      "refused": true,
+      "outcome": "correct-refusal",
+      "passed": true,
+      "latencyMs": 0.024
+    },
+    {
+      "group": "variants",
+      "lang": "zh-Hant",
+      "question": "報銷要附銀行付款證明嗎？",
+      "expectedSources": [],
+      "expectedFacts": [],
+      "actualCitations": [],
+      "answer": "目前文件中找不到足夠依據，請確認關鍵字與版本。",
+      "refused": true,
+      "outcome": "correct-refusal",
+      "passed": true,
+      "latencyMs": 0.0227
+    },
+    {
+      "group": "variants",
+      "lang": "en",
+      "question": "What proof must I submit to get my dental spending back?",
+      "expectedSources": [],
+      "expectedFacts": [],
       "actualCitations": [],
       "answer": "The documents do not contain enough evidence.",
       "refused": true,
-      "outcome": "false-refusal",
-      "passed": false,
-      "latencyMs": 0.0306
+      "outcome": "correct-refusal",
+      "passed": true,
+      "latencyMs": 0.0366
+    },
+    {
+      "group": "variants",
+      "lang": "en",
+      "question": "What evidence do I need to get my overseas travel expenses back?",
+      "expectedSources": [],
+      "expectedFacts": [],
+      "actualCitations": [],
+      "answer": "The documents do not contain enough evidence.",
+      "refused": true,
+      "outcome": "correct-refusal",
+      "passed": true,
+      "latencyMs": 0.0377
+    },
+    {
+      "group": "variants",
+      "lang": "en",
+      "question": "What is the limit for an overnight train?",
+      "expectedSources": [],
+      "expectedFacts": [],
+      "actualCitations": [],
+      "answer": "The documents do not contain enough evidence.",
+      "refused": true,
+      "outcome": "correct-refusal",
+      "passed": true,
+      "latencyMs": 0.0259
+    },
+    {
+      "group": "variants",
+      "lang": "en",
+      "question": "What proof must I submit for reimbursement under version 2?",
+      "expectedSources": [],
+      "expectedFacts": [],
+      "actualCitations": [],
+      "answer": "The documents do not contain enough evidence.",
+      "refused": true,
+      "outcome": "correct-refusal",
+      "passed": true,
+      "latencyMs": 0.0327
+    },
+    {
+      "group": "variants",
+      "lang": "en",
+      "question": "What proof do I need to get reimbursed and what is the mileage cap?",
+      "expectedSources": [],
+      "expectedFacts": [],
+      "actualCitations": [],
+      "answer": "The documents do not contain enough evidence.",
+      "refused": true,
+      "outcome": "correct-refusal",
+      "passed": true,
+      "latencyMs": 0.0406
     }
   ]
 }

@@ -18,14 +18,50 @@ class RetrievalTests(unittest.TestCase):
 
     def test_regressions_and_challenges_have_full_evidence(self):
         report = evaluate()
-        self.assertEqual(report["total"], 26)
+        self.assertEqual(report["total"], 46)
         for row in report["results"]:
             with self.subTest(question=row["question"]):
                 self.assertGreaterEqual(row["latencyMs"], 0)
-                if row["group"] == "regression":
-                    self.assertTrue(row["passed"], row["outcome"])
-                else:
-                    self.assertIn(row["outcome"], ("correct-answer", "false-refusal"))
+                self.assertTrue(row["passed"], row["outcome"])
+
+    def test_original_benchmark_preserves_questions_facts_and_source_ids(self):
+        before = Path(__file__).resolve().parents[4] / "docs" / "rag-evaluation-before.json"
+        baseline = json.loads(before.read_text(encoding="utf-8"))
+        current = evaluate(original=True)
+        self.assertEqual((baseline["passed"], baseline["total"]), (24, 26))
+        self.assertEqual((current["passed"], current["total"]), (26, 26))
+        self.assertEqual(current["sourceSHA256"], baseline["sourceSHA256"])
+        for old, new in zip(baseline["results"], current["results"], strict=True):
+            for field in ("group", "lang", "question", "expectedSources", "expectedFacts"):
+                self.assertEqual(old[field], new[field])
+
+    def test_paraphrases_cannot_retrieve_missing_or_ambiguous_evidence(self):
+        questions = [
+            ("zh-Hant", "出差到海外住一宿可以拿回多少錢？"),
+            ("en", "What must I submit for overnight stays?"),
+            ("en", "What should I provide for a hotel?"),
+            ("en", "What proof do I need to get my laundry expenses back?"),
+        ]
+        for lang, question in questions:
+            with self.subTest(question=question):
+                result = self.library.ask(question, lang)
+                self.assertTrue(result["refused"])
+                self.assertEqual(result["citations"], [])
+
+    def test_oral_variants_follow_changed_source_and_refuse_tied_matches(self):
+        records = json.loads(SOURCES.read_text(encoding="utf-8"))
+        travel = next(r for r in records if r["key"] == "travel" and r["lang"] == "zh-Hant" and r["version"] == 2)
+        travel["paragraphs"][0] = travel["paragraphs"][0].replace("3,000", "3,125")
+        guide = next(r for r in records if r["key"] == "expenses" and r["lang"] == "en")
+        guide["paragraphs"].append("An expense claim requires a signed form.")
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "changed.json"
+            path.write_text(json.dumps(records), encoding="utf-8")
+            library = Library(path)
+        self.assertIn("3,125", library.ask("出差住一個晚上能領回幾元？", "zh-Hant")["answer"])
+        result = library.ask("What evidence should I submit to get my travel costs back?", "en")
+        self.assertTrue(result["refused"])
+        self.assertEqual(result["citations"], [])
 
     def test_every_sample_quote_points_to_the_exact_source_paragraph(self):
         catalog = self.library.catalog()

@@ -15,7 +15,12 @@
       ],
       []
     ],
-    "errors": []
+    "errors": [],
+    "paraphrase": {
+      "question": "What proof must I submit to get my travel spending back?",
+      "sourceId": "en-expenses-v1-p2",
+      "exactQuote": true
+    }
   },
   {
     "width": 390,
@@ -33,6 +38,11 @@
       ],
       []
     ],
-    "errors": []
+    "errors": [],
+    "paraphrase": {
+      "question": "出差到外地過夜，住一宿可以拿回多少錢？",
+      "sourceId": "zh-Hant-travel-v2-p1",
+      "exactQuote": true
+    }
   }
 ]

@@ -1,0 +1,465 @@
+{
+  "engine": "Local lexical retrieval and verbatim extraction",
+  "sourceSHA256": "7e755e502ae222e4098506ccac8d5669544da7df01dfde4e92a3d3dff9ffa8ce",
+  "documents": 6,
+  "paragraphs": 12,
+  "importMs": 22.641,
+  "timing": "One in-process retrieval and extraction per question, excluding import, HTTP and browser.",
+  "passed": 26,
+  "total": 26,
+  "failedQuestions": [],
+  "results": [
+    {
+      "group": "regression",
+      "lang": "zh-Hant",
+      "question": "出差住宿費上限是多少？",
+      "expectedSources": [
+        "zh-Hant-travel-v2-p1"
+      ],
+      "expectedFacts": [
+        "3,000"
+      ],
+      "actualCitations": [
+        "zh-Hant-travel-v2-p1"
+      ],
+      "answer": "出差住宿費上限為每人每晚新台幣 3,000 元。",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0777
+    },
+    {
+      "group": "regression",
+      "lang": "zh-Hant",
+      "question": "v1 的住宿上限是多少？",
+      "expectedSources": [
+        "zh-Hant-travel-v1-p1"
+      ],
+      "expectedFacts": [
+        "2,400"
+      ],
+      "actualCitations": [
+        "zh-Hant-travel-v1-p1"
+      ],
+      "answer": "出差住宿費上限為每人每晚新台幣 2,400 元。",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0254
+    },
+    {
+      "group": "regression",
+      "lang": "zh-Hant",
+      "question": "住宿上限和報銷期限是什麼？",
+      "expectedSources": [
+        "zh-Hant-travel-v2-p1",
+        "zh-Hant-expenses-v1-p1"
+      ],
+      "expectedFacts": [
+        "3,000",
+        "10 個日曆日"
+      ],
+      "actualCitations": [
+        "zh-Hant-travel-v2-p1",
+        "zh-Hant-expenses-v1-p1"
+      ],
+      "answer": "出差住宿費上限為每人每晚新台幣 3,000 元。\n報銷期限為出差結束後 10 個日曆日內。",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0903
+    },
+    {
+      "group": "regression",
+      "lang": "zh-Hant",
+      "question": "有育嬰補助嗎？",
+      "expectedSources": [],
+      "expectedFacts": [],
+      "actualCitations": [],
+      "answer": "目前文件中找不到足夠依據，請確認關鍵字與版本。",
+      "refused": true,
+      "outcome": "correct-refusal",
+      "passed": true,
+      "latencyMs": 0.0239
+    },
+    {
+      "group": "regression",
+      "lang": "zh-Hant",
+      "question": "請問上一版餐費是多少？",
+      "expectedSources": [
+        "zh-Hant-travel-v1-p2"
+      ],
+      "expectedFacts": [
+        "450"
+      ],
+      "actualCitations": [
+        "zh-Hant-travel-v1-p2"
+      ],
+      "answer": "出差餐費上限為每人每天新台幣 450 元。",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0202
+    },
+    {
+      "group": "regression",
+      "lang": "zh-Hant",
+      "question": "第２版餐費上限",
+      "expectedSources": [
+        "zh-Hant-travel-v2-p2"
+      ],
+      "expectedFacts": [
+        "600"
+      ],
+      "actualCitations": [
+        "zh-Hant-travel-v2-p2"
+      ],
+      "answer": "出差餐費上限為每人每天新台幣 600 元。",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0159
+    },
+    {
+      "group": "regression",
+      "lang": "zh-Hant",
+      "question": "v1 住宿上限和 v2 住宿上限",
+      "expectedSources": [
+        "zh-Hant-travel-v1-p1",
+        "zh-Hant-travel-v2-p1"
+      ],
+      "expectedFacts": [
+        "2,400",
+        "3,000"
+      ],
+      "actualCitations": [
+        "zh-Hant-travel-v1-p1",
+        "zh-Hant-travel-v2-p1"
+      ],
+      "answer": "出差住宿費上限為每人每晚新台幣 2,400 元。\n出差住宿費上限為每人每晚新台幣 3,000 元。",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.025
+    },
+    {
+      "group": "regression",
+      "lang": "zh-Hant",
+      "question": "報帳需要哪些文件？",
+      "expectedSources": [
+        "zh-Hant-expenses-v1-p2"
+      ],
+      "expectedFacts": [
+        "收據照片和出差日期"
+      ],
+      "actualCitations": [
+        "zh-Hant-expenses-v1-p2"
+      ],
+      "answer": "申請報銷需附收據照片和出差日期。",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.016
+    },
+    {
+      "group": "regression",
+      "lang": "zh-Hant",
+      "question": "v3 的住宿上限是多少？",
+      "expectedSources": [],
+      "expectedFacts": [],
+      "actualCitations": [],
+      "answer": "目前文件中找不到足夠依據，請確認關鍵字與版本。",
+      "refused": true,
+      "outcome": "correct-refusal",
+      "passed": true,
+      "latencyMs": 0.0168
+    },
+    {
+      "group": "regression",
+      "lang": "zh-Hant",
+      "question": "海外住宿上限是多少？",
+      "expectedSources": [],
+      "expectedFacts": [],
+      "actualCitations": [],
+      "answer": "目前文件中找不到足夠依據，請確認關鍵字與版本。",
+      "refused": true,
+      "outcome": "correct-refusal",
+      "passed": true,
+      "latencyMs": 0.0151
+    },
+    {
+      "group": "regression",
+      "lang": "zh-Hant",
+      "question": "餐費上限和育嬰補助是多少？",
+      "expectedSources": [],
+      "expectedFacts": [],
+      "actualCitations": [],
+      "answer": "目前文件中找不到足夠依據，請確認關鍵字與版本。",
+      "refused": true,
+      "outcome": "correct-refusal",
+      "passed": true,
+      "latencyMs": 0.0222
+    },
+    {
+      "group": "regression",
+      "lang": "zh-Hant",
+      "question": "報銷",
+      "expectedSources": [],
+      "expectedFacts": [],
+      "actualCitations": [],
+      "answer": "目前文件中找不到足夠依據，請確認關鍵字與版本。",
+      "refused": true,
+      "outcome": "correct-refusal",
+      "passed": true,
+      "latencyMs": 0.008
+    },
+    {
+      "group": "regression",
+      "lang": "en",
+      "question": "What is the lodging cap?",
+      "expectedSources": [
+        "en-travel-v2-p1"
+      ],
+      "expectedFacts": [
+        "3,000"
+      ],
+      "actualCitations": [
+        "en-travel-v2-p1"
+      ],
+      "answer": "The lodging cap is NT$3,000 per person per night on business trips.",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0248
+    },
+    {
+      "group": "regression",
+      "lang": "en",
+      "question": "What was the v1 lodging cap?",
+      "expectedSources": [
+        "en-travel-v1-p1"
+      ],
+      "expectedFacts": [
+        "2,400"
+      ],
+      "actualCitations": [
+        "en-travel-v1-p1"
+      ],
+      "answer": "The lodging cap is NT$2,400 per person per night on business trips.",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0226
+    },
+    {
+      "group": "regression",
+      "lang": "en",
+      "question": "What are the lodging cap and expense claim deadline?",
+      "expectedSources": [
+        "en-travel-v2-p1",
+        "en-expenses-v1-p1"
+      ],
+      "expectedFacts": [
+        "3,000",
+        "10 calendar days"
+      ],
+      "actualCitations": [
+        "en-travel-v2-p1",
+        "en-expenses-v1-p1"
+      ],
+      "answer": "The lodging cap is NT$3,000 per person per night on business trips.\nThe expense claim deadline is 10 calendar days after the trip ends.",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0378
+    },
+    {
+      "group": "regression",
+      "lang": "en",
+      "question": "Do we offer childcare benefits?",
+      "expectedSources": [],
+      "expectedFacts": [],
+      "actualCitations": [],
+      "answer": "The documents do not contain enough evidence.",
+      "refused": true,
+      "outcome": "correct-refusal",
+      "passed": true,
+      "latencyMs": 0.0265
+    },
+    {
+      "group": "regression",
+      "lang": "en",
+      "question": "What was the previous meal limit?",
+      "expectedSources": [
+        "en-travel-v1-p2"
+      ],
+      "expectedFacts": [
+        "450"
+      ],
+      "actualCitations": [
+        "en-travel-v1-p2"
+      ],
+      "answer": "The meal cap is NT$450 per person per day on business trips.",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0226
+    },
+    {
+      "group": "regression",
+      "lang": "en",
+      "question": "How many days do I have to file an expense claim?",
+      "expectedSources": [
+        "en-expenses-v1-p1"
+      ],
+      "expectedFacts": [
+        "10 calendar days"
+      ],
+      "actualCitations": [
+        "en-expenses-v1-p1"
+      ],
+      "answer": "The expense claim deadline is 10 calendar days after the trip ends.",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0308
+    },
+    {
+      "group": "regression",
+      "lang": "en",
+      "question": "What documents do I need for an expense claim?",
+      "expectedSources": [
+        "en-expenses-v1-p2"
+      ],
+      "expectedFacts": [
+        "a photo of the receipt and the travel dates"
+      ],
+      "actualCitations": [
+        "en-expenses-v1-p2"
+      ],
+      "answer": "An expense claim requires a photo of the receipt and the travel dates.",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0283
+    },
+    {
+      "group": "regression",
+      "lang": "en",
+      "question": "What is the nightly hotel limit?",
+      "expectedSources": [
+        "en-travel-v2-p1"
+      ],
+      "expectedFacts": [
+        "3,000"
+      ],
+      "actualCitations": [
+        "en-travel-v2-p1"
+      ],
+      "answer": "The lodging cap is NT$3,000 per person per night on business trips.",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0204
+    },
+    {
+      "group": "regression",
+      "lang": "en",
+      "question": "What are the meal cap and lodging limit?",
+      "expectedSources": [
+        "en-travel-v2-p2",
+        "en-travel-v2-p1"
+      ],
+      "expectedFacts": [
+        "600",
+        "3,000"
+      ],
+      "actualCitations": [
+        "en-travel-v2-p2",
+        "en-travel-v2-p1"
+      ],
+      "answer": "The meal cap is NT$600 per person per day on business trips.\nThe lodging cap is NT$3,000 per person per night on business trips.",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0295
+    },
+    {
+      "group": "regression",
+      "lang": "en",
+      "question": "What is the overseas hotel limit?",
+      "expectedSources": [],
+      "expectedFacts": [],
+      "actualCitations": [],
+      "answer": "The documents do not contain enough evidence.",
+      "refused": true,
+      "outcome": "correct-refusal",
+      "passed": true,
+      "latencyMs": 0.0225
+    },
+    {
+      "group": "regression",
+      "lang": "en",
+      "question": "What is the hotel cap under version 7?",
+      "expectedSources": [],
+      "expectedFacts": [],
+      "actualCitations": [],
+      "answer": "The documents do not contain enough evidence.",
+      "refused": true,
+      "outcome": "correct-refusal",
+      "passed": true,
+      "latencyMs": 0.0224
+    },
+    {
+      "group": "regression",
+      "lang": "en",
+      "question": "What are the lodging cap and train fare?",
+      "expectedSources": [],
+      "expectedFacts": [],
+      "actualCitations": [],
+      "answer": "The documents do not contain enough evidence.",
+      "refused": true,
+      "outcome": "correct-refusal",
+      "passed": true,
+      "latencyMs": 0.0279
+    },
+    {
+      "group": "paraphrase",
+      "lang": "zh-Hant",
+      "question": "出差到外地過夜，住一宿可以拿回多少錢？",
+      "expectedSources": [
+        "zh-Hant-travel-v2-p1"
+      ],
+      "expectedFacts": [
+        "3,000"
+      ],
+      "actualCitations": [
+        "zh-Hant-travel-v2-p1"
+      ],
+      "answer": "出差住宿費上限為每人每晚新台幣 3,000 元。",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.031
+    },
+    {
+      "group": "paraphrase",
+      "lang": "en",
+      "question": "What proof must I submit to get my travel spending back?",
+      "expectedSources": [
+        "en-expenses-v1-p2"
+      ],
+      "expectedFacts": [
+        "photo of the receipt"
+      ],
+      "actualCitations": [
+        "en-expenses-v1-p2"
+      ],
+      "answer": "An expense claim requires a photo of the receipt and the travel dates.",
+      "refused": false,
+      "outcome": "correct-answer",
+      "passed": true,
+      "latencyMs": 0.0326
+    }
+  ]
+}

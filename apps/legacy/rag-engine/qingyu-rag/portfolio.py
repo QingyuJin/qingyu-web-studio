@@ -32,14 +32,14 @@ GLOSSARY = {
     "deadline": r"期限|截止日|時限|幾天內?|多久|最晚|deadlines?|due|when|how long|how many days",
     "receipt": r"收據|receipts?",
     "photo": r"照片|相片|photos?|pictures?",
-    "required": r"需附|需提供|附上|檢附|附件|必備|文件|需備|附|require[ds]?|attachments?|documents?|attach",
+    "required": r"需附|需提供|附上|檢附|附件|必備|文件|需備|附|證明|憑證|require[ds]?|attachments?|(?:supporting )?documents?|attach|proof|evidence|paperwork",
     "dates": r"日期|dates?",
 }
 TOKEN = re.compile("|".join(f"(?P<{key}>{pattern})" for key, pattern in GLOSSARY.items())
                    + r"|[a-z]+|\d+|[^\W_]")
 IGNORE = re.compile(
     r"請問|出差|目前|現行|現在|公司|規定|金額|費用|多少錢?|是什麼|什麼|如何|哪些|申請|需要|每人|"
-    r"[要為的嗎呢有可我以請是元了在]|"
+    r"[要為的嗎呢有可我以請是元了在能]|"
     r"\b(?:how much|what|which|the|a|an|is|was|are|were|our|my|i|we|do|does|can|for|per|on|"
     r"business|trips?|travel|of|policy|under|please|show|me|about|to|need|have|file|costs?|amount|current|currently)\b"
 )
@@ -48,9 +48,29 @@ PREVIOUS = re.compile(r"舊版|上一版|前一版|\b(?:old|previous)\b\s*(?:ver
 CURRENT = re.compile(r"最新版|新版|最新|\b(?:latest|current)\b\s*(?:version|policy)?")
 SPLIT = re.compile(r"以及|還有|和|與|及|[、，,;；]|(?:\band\b|\bplus\b)")
 
+# Normalize multiword concepts before removing function words. Keep modifiers
+# outside the phrase, e.g. "overseas", "two nights" or "train", as constraints.
+PHRASES = [
+    (re.compile(r"出差[到去在]外地|[到去在]?外地出差"), "出差"),
+    (re.compile(r"住(?:一宿|一晚|一夜|一個晚上)|過一?夜"), "住宿 每晚"),
+    (re.compile(r"(?:拿回|領回|報回|報銷?|請領)(?:多少錢?|幾元)"), "上限"),
+    (re.compile(r"\b(?:overnight stays?|stay(?:ing)? overnight)\b"), "lodging night"),
+    (re.compile(r"\b(?:get|be) reimbursed\b"), "claim"),
+    (re.compile(r"\b(?:get|receive|claim) (?:(?:my|our|the) )?"
+                r"(?:(?:travel|trip|business) )?(?:spending|expenses?|costs?) back\b"), "claim"),
+]
+
 
 def terms(text):
-    return {match.lastgroup or match.group() for match in TOKEN.finditer(IGNORE.sub(" ", text.lower()))}
+    normalized = " ".join(text.lower().split())
+    for phrase, replacement in PHRASES:
+        normalized = phrase.sub(replacement, normalized)
+    tokens = {match.lastgroup or match.group() for match in TOKEN.finditer(IGNORE.sub(" ", normalized))}
+    # Only drop submission verbs when a document requirement or due date
+    # remains explicit. A lodging cap cannot tell someone what to submit.
+    if tokens & {"required", "deadline", "receipt", "photo", "dates"}:
+        tokens -= {"must", "should", "submit", "provide", "include"}
+    return tokens
 
 
 def load_documents(path=SOURCES):

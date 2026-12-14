@@ -54,12 +54,28 @@ try {
         await page.screenshot({path:'docs/rag-'+width+'.png',fullPage:true})
       }
     }
+    // Enter the two previously missed questions directly, without example buttons.
+    const [question,sourceId]=lang==='en'
+      ? ['What proof must I submit to get my travel spending back?', 'en-expenses-v1-p2']
+      : ['出差到外地過夜，住一宿可以拿回多少錢？','zh-Hant-travel-v2-p1']
+    const field=main.locator('#policy-question')
+    await field.fill(question)
+    await field.press('Enter')
+    const reference=result.getByRole('link')
+    await reference.waitFor()
+    assert.equal(await reference.getAttribute('href'),'#'+sourceId)
+    await reference.click()
+    const selected=main.locator('aside [data-selected="true"]')
+    assert.equal(await selected.getAttribute('id'),sourceId)
+    assert.equal(await result.locator('p').innerText(),await selected.evaluate(p=>p.lastChild.textContent))
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    summary.paraphrase={question,sourceId,exactQuote:true}
     assert.deepEqual(errors,[])
     results.push(summary)
     await main.locator('a[href*="sample=1"]').click()
     await page.getByText(lang==='en'?/Guided demo with preset/:/固定範例問答示範/).waitFor()
     await page.close()
   }
-  console.log('Verified both languages, 8 queries, citations, refusal, network error and retry')
+  console.log('Verified both languages, 10 queries including two free-text paraphrases, citations, refusal, network error and retry')
   writeFileSync('docs/rag-browser.json',JSON.stringify(results,null,2)+'\n')
 } finally {await browser.close()}

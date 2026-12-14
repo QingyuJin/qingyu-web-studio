@@ -37,20 +37,51 @@ CURRENT_CASES = [
     ("en", "What is the hotel cap under version 7?", {}),
     ("en", "What are the lodging cap and train fare?", {}),
 ]
-# Report difficult paraphrases in the same totals, separately from the regression gate.
+# Keep the original 26 questions and their labels intact for before/after comparisons.
 PARAPHRASES = [
     ("zh-Hant", "出差到外地過夜，住一宿可以拿回多少錢？", {"travel-v2-p1": "3,000"}),
     ("en", "What proof must I submit to get my travel spending back?", {"expenses-v1-p2": "photo of the receipt"}),
 ]
 
+VARIANTS = [
+    ("zh-Hant", "外地出差住一晚能領回多少錢？", {"travel-v2-p1": "3,000"}),
+    ("zh-Hant", "舊版住一宿最多可以報幾元？", {"travel-v1-p1": "2,400"}),
+    ("zh-Hant", "出差過一夜的限額？", {"travel-v2-p1": "3,000"}),
+    ("zh-Hant", "報帳要附哪些憑證？", {"expenses-v1-p2": "收據照片和出差日期"}),
+    ("zh-Hant", "住一夜上限與餐費每天最多能領回多少？",
+     {"travel-v2-p1": "3,000", "travel-v2-p2": "600"}),
+    ("en", "What evidence should we provide to get our expenses back?",
+     {"expenses-v1-p2": "a photo of the receipt and the travel dates"}),
+    ("en", "Which supporting documents must I submit for reimbursement?",
+     {"expenses-v1-p2": "a photo of the receipt and the travel dates"}),
+    ("en", "What paperwork do I need to get reimbursed?",
+     {"expenses-v1-p2": "a photo of the receipt and the travel dates"}),
+    ("en", "What was the previous limit for an overnight stay?", {"travel-v1-p1": "2,400"}),
+    ("en", "What is the cap for staying overnight and when is the expense claim due?",
+     {"travel-v2-p1": "3,000", "expenses-v1-p1": "10 calendar days"}),
+    ("zh-Hant", "海外出差過夜上限？", {}),
+    ("zh-Hant", "住兩晚能拿回多少錢？", {}),
+    ("zh-Hant", "第 8 版住一宿能報多少錢？", {}),
+    ("zh-Hant", "過夜上限和高鐵票的報銷憑證？", {}),
+    ("zh-Hant", "報銷要附銀行付款證明嗎？", {}),
+    ("en", "What proof must I submit to get my dental spending back?", {}),
+    ("en", "What evidence do I need to get my overseas travel expenses back?", {}),
+    ("en", "What is the limit for an overnight train?", {}),
+    ("en", "What proof must I submit for reimbursement under version 2?", {}),
+    ("en", "What proof do I need to get reimbursed and what is the mileage cap?", {}),
+]
 
-def evaluate():
+
+def evaluate(*, original=False):
     started = perf_counter()
     library = Library()
     import_ms = round((perf_counter() - started) * 1000, 3)
     source = {part["id"]: part["text"] for doc in library.documents for part in doc["paragraphs"]}
     rows = []
-    for group, examples in [("regression", CURRENT_CASES), ("paraphrase", PARAPHRASES)]:
+    groups = [("regression", CURRENT_CASES), ("paraphrase", PARAPHRASES)]
+    if not original:
+        groups.append(("variants", VARIANTS))
+    for group, examples in groups:
         for lang, question, labels in examples:
             expected = {f"{lang}-{key}": fact for key, fact in labels.items()}
             result = library.ask(question, lang)
@@ -82,13 +113,15 @@ def evaluate():
 
 
 if __name__ == "__main__":
-    report = evaluate()
-    output = Path(__file__).resolve().parents[4] / "docs" / "rag-evaluation.json"
+    original = "--original" in sys.argv
+    report = evaluate(original=original)
+    name = "rag-evaluation-original.json" if original else "rag-evaluation.json"
+    output = Path(__file__).resolve().parents[4] / "docs" / name
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    for group in ["regression", "paraphrase"]:
+    for group in dict.fromkeys(row["group"] for row in report["results"]):
         rows = [r for r in report["results"] if r["group"] == group]
         print(group, sum(r["passed"] for r in rows), "/", len(rows))
     print(f'Total {report["passed"]}/{report["total"]} including paraphrases')
-    print("Report written to docs/rag-evaluation.json")
-    if any(not r["passed"] and (r["group"] == "regression" or "--strict" in sys.argv) for r in report["results"]):
+    print(f"Report written to docs/{name}")
+    if any(not r["passed"] and (r["group"] != "paraphrase" or "--strict" in sys.argv) for r in report["results"]):
         sys.exit(1)
