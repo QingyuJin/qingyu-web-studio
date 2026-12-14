@@ -62,6 +62,18 @@ describe("work case pages", () => {
     expect(render("linebot", "en")).toContain("No live LINE connection")
   })
 
+  it("distinguishes the local client-site walkthrough from the contractor's own site", () => {
+    const html = render("xinjiang")
+    expect(html).toContain('href="/demo/xinjiang?lang=zh-Hant"')
+    expect(html).toContain('href="https://xinjiang-website.vercel.app/"')
+    expect(html).toContain("交付清單")
+    expect(html).toContain("請勿送出測試詢價")
+    const english = render("xinjiang", "en")
+    expect(english).toContain("Client project")
+    expect(english).toContain("Deliverables")
+    expect(english).toContain("Do not submit")
+  })
+
   it("gives reviewers a repeatable workflow and explicit checks", () => {
     expect(render("quoteflow", "en")).toContain("Reopen v1")
     expect(render("quoteflow")).toContain("確認 v2")

@@ -3,6 +3,8 @@ const localScreens = new Set(["servicedesk", "fieldops", "docops", "flowdesk", "
 const copy = {
   "zh-Hant": {
     screen: "本機僅提供既有截圖",
+    clientSite: "瀏覽客戶官網",
+    deliverables: "交付清單",
     replay: "事件回放，尚未實機串接",
     replayAction: "回放簽章事件",
     sample: "瀏覽原對話樣板",
@@ -13,6 +15,8 @@ const copy = {
   },
   en: {
     screen: "Screenshot only in this local preview",
+    clientSite: "Visit the client site in Chinese",
+    deliverables: "Deliverables",
     replay: "Event replay only. No live LINE connection.",
     replayAction: "Replay signed events",
     sample: "View the original chat prototype",
@@ -23,6 +27,8 @@ const copy = {
   },
   ja: {
     screen: "ローカル版は画面のみ",
+    clientSite: "お客様の公式サイト（中国語）",
+    deliverables: "納品内容",
     replay: "イベント再生のみ。実機未接続。",
     replayAction: "署名付きイベントを再生",
     sample: "元のチャット例を見る",
@@ -31,6 +37,8 @@ const copy = {
   },
   ko: {
     screen: "로컬 미리보기에서는 화면만 제공",
+    clientSite: "고객 웹사이트 방문 (중국어)",
+    deliverables: "제공 항목",
     replay: "이벤트 재생 전용. 실제 계정에 연결되지 않음.",
     replayAction: "서명된 이벤트 재생",
     sample: "기존 대화 예시 보기",
@@ -48,13 +56,16 @@ export function getCaseAccess(item, locale, labels, local = import.meta.env?.VIT
   const words = copy[locale] ?? copy["zh-Hant"]
   const screenOnly = local && localScreens.has(item.slug)
   const replay = item.slug === "linebot"
+  const search = item.slug === "rag-consultant" && local && ["en", "zh-Hant"].includes(locale)
   const upgraded = replay || item.slug === "quoteflow" || item.slug === "bookcrm"
   const href = screenOnly ? item.screenshot : item.entryPath + (item.entryPath.includes("?") ? "&" : "?") + "lang=" + locale
   const normalStatus = item.nature === "product" ? labels.working : item.nature === "client" ? labels.liveSite : words.simulation
   return {
     href,
     screenOnly,
-    status: screenOnly ? words.screen : replay ? words.replay : normalStatus,
+    clientSite: item.clientSite && words.clientSite,
+    deliverables: item.clientSite && words.deliverables,
+    status: search ? (locale === "en" ? "Local retrieval · Sample files" : "本機檢索 · 自製文件") : screenOnly ? words.screen : replay ? words.replay : normalStatus,
     action: screenOnly ? labels.inspect : replay ? words.replayAction : labels.open,
     caption: replay ? words.sampleCaption : item.nature === "client" ? labels.screenshotClient : labels.screenshotNote,
     sample: replay ? words.sample : null,

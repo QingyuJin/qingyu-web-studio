@@ -27,6 +27,7 @@ function serveStaticDemos() {
 }
 
 const proxy = process.env.VITE_PORTFOLIO_LOCAL === "1" ? {
+  "^/api/portfolio-rag/(?:documents|ask)$": "http://127.0.0.1:54123",
   "^/(?:works/(?:quoteflow|bookcrm|floworder)/app|api/(?:quoteflow|bookcrm|floworder)|_next|q)(?:/|$)": {
     target: "http://127.0.0.1:3510",
     ws: false,

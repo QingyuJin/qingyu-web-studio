@@ -129,6 +129,11 @@ export function DemoRoleSelector() {
         <p className="text-[11px] font-bold tracking-[.15em] text-[#48766c]">30 秒任務體驗</p>
         <h1 className="mt-3 font-['Noto_Serif_TC',serif] text-[clamp(1.8rem,5vw,2.65rem)] font-semibold tracking-[-.04em] text-[#13201f]">{definition.title}</h1>
         <p className="mt-4 max-w-xl text-[15px] font-medium leading-7 text-[#56635f] sm:text-base">{definition.problem}</p>
+        {slug === "rag-consultant" && <p className="mt-3 text-sm text-[#47655c]" data-preserve-text>
+          {locale === "en" ? "Guided demo with preset answers. Local retrieval runs separately."
+            : locale === "ja" ? "固定回答のデモです。" : locale === "ko" ? "미리 작성된 답변을 보여 주는 데모입니다."
+            : "固定範例問答示範。本機檢索與評測另行執行。"}
+        </p>}
         {slug === "linebot" && (
           <a href={`/works/quoteflow/app/line?lang=${locale}`} className="mt-6 block rounded-2xl bg-[#173c37] p-5 text-white sm:p-6">
             <span className="block text-sm font-bold text-[#c6e6d9]">{locale === "en" ? "Event replay · No live LINE connection" : "事件回放，尚未實機串接"}</span>

@@ -1,0 +1,91 @@
+{
+  "origin": "http://127.0.0.1:5173",
+  "screenshot": "/studio/work/xinjiang-v2.webp",
+  "sha256": "d43e38e4ac444f7bd32dec4f09cc9948d6a48a053b58224b762f5dfa28be1fb2",
+  "publicLinks": [
+    {
+      "host": "xinjiang-website.vercel.app",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "host": "www.pro360.com.tw",
+      "status": 200,
+      "verified": true
+    }
+  ],
+  "browser": [
+    {
+      "locale": "zh-Hant",
+      "width": 390,
+      "services": 7,
+      "projects": 8,
+      "decodedPhotos": 12,
+      "minimumImageToDisplayWidth": 1.58,
+      "upscaled": [],
+      "inquiry": "#inquiry",
+      "phoneTargetsAgree": true,
+      "overflow": 0,
+      "nonGetRequests": 0,
+      "pageErrors": 0
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "services": 7,
+      "projects": 8,
+      "decodedPhotos": 12,
+      "minimumImageToDisplayWidth": 1.58,
+      "upscaled": [],
+      "inquiry": "#inquiry",
+      "phoneTargetsAgree": true,
+      "overflow": 0,
+      "nonGetRequests": 0,
+      "pageErrors": 0
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 1280,
+      "services": 7,
+      "projects": 8,
+      "decodedPhotos": 12,
+      "minimumImageToDisplayWidth": 0.92,
+      "upscaled": [
+        {
+          "width": 270,
+          "height": 480,
+          "rendered": 293,
+          "project": false,
+          "alt": true
+        }
+      ],
+      "inquiry": "#inquiry",
+      "phoneTargetsAgree": true,
+      "overflow": 0,
+      "nonGetRequests": 0,
+      "pageErrors": 0
+    },
+    {
+      "locale": "en",
+      "width": 1280,
+      "services": 7,
+      "projects": 8,
+      "decodedPhotos": 12,
+      "minimumImageToDisplayWidth": 0.92,
+      "upscaled": [
+        {
+          "width": 270,
+          "height": 480,
+          "rendered": 293,
+          "project": false,
+          "alt": true
+        }
+      ],
+      "inquiry": "#inquiry",
+      "phoneTargetsAgree": true,
+      "overflow": 0,
+      "nonGetRequests": 0,
+      "pageErrors": 0
+    }
+  ]
+}

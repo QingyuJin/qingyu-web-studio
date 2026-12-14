@@ -87,6 +87,11 @@ export default function WorkCasePage({ slug: fixedSlug }) {
                   <a className="qy-text-link" href={`${source.demoPath}?lang=${locale}`}>{access.sample} ↗</a>
                 </p>
               )}
+              {access.clientSite && (
+                <p style={{ marginTop: 20 }}>
+                  <a className="qy-text-link" href={source.clientSite} rel="noreferrer">{access.clientSite} ↗</a>
+                </p>
+              )}
             </aside>
           </div>
         </header>
@@ -155,7 +160,7 @@ export default function WorkCasePage({ slug: fixedSlug }) {
           <section className="qy-case-section">
             <div>
               <p className="qy-kicker" aria-hidden="true">06</p>
-              <h2>{c.caseSections[5]}</h2>
+              <h2>{access.deliverables ?? c.caseSections[5]}</h2>
             </div>
             <ul className="qy-case-features">
               {content.scope.map((feature) => (

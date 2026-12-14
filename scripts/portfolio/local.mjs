@@ -87,6 +87,10 @@ try {
   const common = {BOOKCRM_PROXY_SECRET:secret(),QUOTEFLOW_PROXY_SECRET:secret(),PORTFOLIO_LOCAL:'1'}
   start('apps/api',process.execPath,['dist/main.js'],{...common,PORT:'4012',SUPABASE_URL:url,SUPABASE_SERVICE_ROLE_KEY:key,SUPABASE_PUBLISHABLE_KEY:'local-only-fixture-placeholder',WEB_ORIGIN:origin,LOG_LEVEL:'error'})
   const isDev = process.argv.includes('--dev')
+  if (!process.argv.includes('--no-rag')) {
+    start('.',process.env.PORTFOLIO_PYTHON || (process.platform==='win32' ? 'python3.12.exe':'python3'),
+      ['-B','apps/legacy/rag-engine/qingyu-rag/portfolio.py','serve'],{PYTHONUTF8:'1'})
+  }
   start('apps/web',process.execPath,['node_modules/next/dist/bin/next',isDev?'dev':'start','-H',host,'-p','3510'],{
     ...common,NEXT_PUBLIC_API_URL:'http://127.0.0.1:4012',NEXT_PUBLIC_SUPABASE_URL:url,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'local-only-fixture-placeholder',FLOWORDER_PUBLIC_ORIGIN:origin
   })

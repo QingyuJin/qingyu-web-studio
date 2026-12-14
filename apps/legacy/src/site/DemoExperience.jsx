@@ -11,6 +11,7 @@ import { trackEvent } from "./marketing"
 import Seo from "./Seo"
 
 const WorkDemoPanel = lazy(() => import("./WorkDemoPanels"))
+const DocumentSearch = lazy(() => import("./DocumentSearch"))
 
 export function DemoExperience({ slug, children }) {
   const { locale } = useLocale()
@@ -26,6 +27,9 @@ export function DemoExperience({ slug, children }) {
   }, [demo])
 
   if (!demo) return children
+  const localSearch = slug === "rag-consultant" && globalThis.location?.hostname === "127.0.0.1"
+    && new URLSearchParams(globalThis.location.search).get("sample") !== "1"
+    && ["zh-Hant", "en"].includes(locale)
 
   const demoTitle = translateDisplayText(demo.title, locale, { preserveUnknown: true })
   const seoCopy = {
@@ -45,7 +49,8 @@ export function DemoExperience({ slug, children }) {
         robots: "noindex, follow, noarchive",
       }} />
       <DemoBar demo={demo} />
-      {mission ? <DemoMission definition={mission} slug={slug}>{children}</DemoMission> : children}
+      {localSearch ? <DocumentSearch key={locale} en={locale === "en"} /> :
+        mission ? <DemoMission definition={mission} slug={slug}>{children}</DemoMission> : children}
     </div>
   )
 }

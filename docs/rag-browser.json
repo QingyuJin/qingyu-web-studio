@@ -1,0 +1,38 @@
+[
+  {
+    "width": 1360,
+    "lang": "en",
+    "citations": [
+      [
+        "#en-travel-v2-p1"
+      ],
+      [
+        "#en-travel-v1-p1"
+      ],
+      [
+        "#en-travel-v2-p1",
+        "#en-expenses-v1-p1"
+      ],
+      []
+    ],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "lang": "zh-Hant",
+    "citations": [
+      [
+        "#zh-Hant-travel-v2-p1"
+      ],
+      [
+        "#zh-Hant-travel-v1-p1"
+      ],
+      [
+        "#zh-Hant-travel-v2-p1",
+        "#zh-Hant-expenses-v1-p1"
+      ],
+      []
+    ],
+    "errors": []
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "key": "travel", "lang": "zh-Hant", "version": 1, "title": "紙港工作室 · 出差辦法",
+    "paragraphs": [
+      "出差住宿費上限為每人每晚新台幣 2,400 元。",
+      "出差餐費上限為每人每天新台幣 450 元。"
+    ]
+  },
+  {
+    "key": "travel", "lang": "zh-Hant", "version": 2, "title": "紙港工作室 · 出差辦法",
+    "paragraphs": [
+      "出差住宿費上限為每人每晚新台幣 3,000 元。",
+      "出差餐費上限為每人每天新台幣 600 元。"
+    ]
+  },
+  {
+    "key": "expenses", "lang": "zh-Hant", "version": 1, "title": "紙港工作室 · 報銷指南",
+    "paragraphs": [
+      "報銷期限為出差結束後 10 個日曆日內。",
+      "申請報銷需附收據照片和出差日期。"
+    ]
+  },
+  {
+    "key": "travel", "lang": "en", "version": 1, "title": "Paper Harbor · Travel policy",
+    "paragraphs": [
+      "The lodging cap is NT$2,400 per person per night on business trips.",
+      "The meal cap is NT$450 per person per day on business trips."
+    ]
+  },
+  {
+    "key": "travel", "lang": "en", "version": 2, "title": "Paper Harbor · Travel policy",
+    "paragraphs": [
+      "The lodging cap is NT$3,000 per person per night on business trips.",
+      "The meal cap is NT$600 per person per day on business trips."
+    ]
+  },
+  {
+    "key": "expenses", "lang": "en", "version": 1, "title": "Paper Harbor · Expense guide",
+    "paragraphs": [
+      "The expense claim deadline is 10 calendar days after the trip ends.",
+      "An expense claim requires a photo of the receipt and the travel dates."
+    ]
+  }
+]

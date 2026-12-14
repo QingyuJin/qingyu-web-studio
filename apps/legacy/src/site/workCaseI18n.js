@@ -46,15 +46,15 @@ const workCases = {
   ),
   xinjiang: define(
     ["屏東在地泥作工程的品牌網站", "A website for a Pingtung renovation contractor", "屏東の左官工事会社のブランドサイト", "핑둥 미장 공사업체의 브랜드 사이트"],
-    ["施工案例與詢價入口分散", "Project photos and inquiries are scattered", "施工事例と問い合わせ先が分散している", "시공 사례와 문의 창구가 흩어져 있음"],
-    ["用真實施工照片介紹服務並提供線上詢價", "Real project photos explain services and lead to online inquiries", "実際の施工写真でサービスを伝え相談へつなぐ", "실제 시공 사진으로 서비스를 소개하고 온라인 문의 연결"],
-    [["查看施工案例", "了解服務", "找到詢價入口"], ["View projects", "Explore services", "Locate the inquiry form"], ["施工事例を見る", "サービス確認", "見積もり相談"], ["시공 사례 보기", "서비스 확인", "견적 문의"]],
-    [["品牌與服務頁面", "施工照片與手機導覽", "詢價表單與聯絡入口"], ["Brand and service content", "Project photos and mobile navigation", "Inquiry form and contact links"], ["ブランドとサービス", "施工写真とモバイルナビ", "相談フォームと連絡先"], ["브랜드와 서비스", "시공 사진과 모바일 탐색", "문의 양식과 연락처"]],
+    ["服務說明、工程照片與聯絡方式分散", "Service descriptions and photos were shared separately. Without a single place to compare past projects, homeowners had little context for their inquiry.", "施工事例と問い合わせ先が分散している", "시공 사례와 문의 창구가 흩어져 있음"],
+    ["從工程照片到手機詢價", "Homeowners can compare services and completed work, then reach the inquiry form on their phone.", "実際の施工写真でサービスを伝え相談へつなぐ", "실제 시공 사진으로 서비스를 소개하고 온라인 문의 연결"],
+    [["查看七項服務，分辨磁磚安裝與修補。", "從「看完工案例」進入相簿，找到浴室磁磚整間翻新的照片。", "在相簿下方按「填線上詢價」。停在表單即可。"], ["Compare tile installation with tile repair in the service list.", "Open the project gallery and find the full bathroom renovation.", "Use the link below the gallery to reach the inquiry form. Stop there."], ["施工事例を見る", "サービス確認", "見積もり相談"], ["시공 사례 보기", "서비스 확인", "견적 문의"]],
+    [["響應式單頁網站，含七項服務與施工流程", "八組完工案例與四張施工現場照", "手機導覽、電話連結和線上詢價表單"], ["A responsive page with seven services and the construction process", "A gallery with eight completed projects and four site photos", "Mobile navigation, telephone links and an inquiry form"], ["ブランドとサービス", "施工写真とモバイルナビ", "相談フォームと連絡先"], ["브랜드와 서비스", "시공 사진과 모바일 탐색", "문의 양식과 연락처"]],
     {
-      approach: "I organized the service list, project photos and mobile inquiry entry into a single path that the contractor could share.",
+      approach: "I planned the content, built the responsive page and connected the inquiry links. I kept the photos large on phones to show finish details and put a shortcut under the gallery so readers can skip the scroll back to the top.",
       check: {
-        "zh-Hant": "從工程照片找到服務與詢價入口即可。請勿送出測試詢問，未取得可公開營運數據。",
-        en: "Find the service and inquiry entry from a project photo. Stop before sending. No performance data is available.",
+        "zh-Hant": "請勿送出測試詢價或撥打電話。此次只核對畫面與入口，未驗證收件，也沒有可公開的轉換或營收數據。",
+        en: "Check the photos, service selector, contact fields and phone link. Do not submit a test inquiry or call. Delivery was outside this check. No conversion or sales figures are available.",
       },
     },
   ),
@@ -215,14 +215,14 @@ const workCases = {
   "rag-consultant": define(
     ["DocOps 入門導覽 使用預載範例文件理解問答與來源引用", "An introductory DocOps walkthrough using preloaded sample documents and citations", "DocOps入門ガイドで事前設定の文書と出典表示を確認", "DocOps 입문 안내에서 미리 준비한 문서와 출처 확인"],
     ["公司文件很多但員工難以快速找到有根據的答案", "Teams have many files but cannot quickly find a supported answer", "社内文書が多く根拠ある答えをすぐ見つけられない", "회사 문서가 많아 근거 있는 답을 빠르게 찾기 어려움"],
-    ["預載資料呈現答案 來源與找不到狀態 不查詢正式文件", "Preloaded data shows answers sources and no result states without querying production files", "事前データで回答 出典 未検出を示し本番文書は検索しない", "미리 준비한 자료로 답변 출처 미검색 상태를 보여 주며 운영 문서는 조회하지 않음"],
+      ["預載資料呈現答案 來源與找不到狀態 不查詢正式文件", "The local demo retrieves passages from sample travel policies. The public walkthrough uses preset answers. Neither searches company files.", "事前データで回答 出典 未検出を示し本番文書は検索しない", "미리 준비한 자료로 답변 출처 미검색 상태를 보여 주며 운영 문서는 조회하지 않음"],
     [["選擇範例問題", "查看答案", "展開來源與引用"], ["Choose a sample question", "Read the answer", "Open the source passage"], ["質問を選択", "回答を確認", "出典と引用を開く"], ["예시 질문 선택", "답변 확인", "출처와 인용 열기"]],
     [["DocOps 入門導覽", "預載文件與找不到狀態", "來源文件與引用段落"], ["DocOps introduction", "Preloaded files and no result state", "Source files and cited passages"], ["DocOps入門ガイド", "事前文書と未検出表示", "出典文書と引用段落"], ["DocOps 입문 안내", "미리 준비한 문서와 미검색 상태", "출처 문서와 인용 문단"]],
     {
-      approach: "I kept the passage next to the answer so a reader can verify the wording and recognize a missing result.",
+        approach: "I used two versions of a travel policy to test conflicting limits. The local Python pipeline retrieves passages and quotes the supporting text. It uses synthetic documents and no generative model. The public walkthrough keeps preset answers.",
       check: {
-        "zh-Hant": "打開來源段落，再試無答案的問題。此展示使用固定範例。",
-        en: "Open the passage, then try the missing-answer example. This demonstration uses fixed examples.",
+          "zh-Hant": "本機比較現行與 v1 的金額，再問跨文件問題與無依據問題。Codex 協助實作離線檢索和逐題評測，未測試正式文件與模型。",
+          en: "Locally, compare the current allowance with v1, check both sources for a combined question and try an unsupported benefit. Codex assisted with retrieval and evaluation. Production data and live models were outside this test.",
       },
     },
   ),
