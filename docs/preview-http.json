@@ -1,0 +1,23 @@
+[
+  {
+    "path": "/works/quoteflow/app/sales",
+    "status": 200,
+    "upstreamHttpsUpgrade": true,
+    "localHttpUpgrade": false,
+    "otherDirectivesUnchanged": true
+  },
+  {
+    "path": "/works/quoteflow/app/line",
+    "status": 200,
+    "upstreamHttpsUpgrade": true,
+    "localHttpUpgrade": false,
+    "otherDirectivesUnchanged": true
+  },
+  {
+    "path": "/works/bookcrm/app/customer",
+    "status": 200,
+    "upstreamHttpsUpgrade": true,
+    "localHttpUpgrade": false,
+    "otherDirectivesUnchanged": true
+  }
+]

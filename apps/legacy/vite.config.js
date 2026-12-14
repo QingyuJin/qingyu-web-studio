@@ -66,6 +66,16 @@ const proxy = process.env.VITE_PORTFOLIO_LOCAL === "1" ? {
     target: "http://127.0.0.1:3510",
     ws: false,
     configure(server) {
+      // WebKit upgrades loopback asset URLs to HTTPS, but this disposable proxy
+      // serves HTTP. Keep the HTTPS policy intact on Next and every other host.
+      server.on("proxyRes", (upstream, req) => {
+        if (req.headers.host !== "127.0.0.1:5173" || req.socket.encrypted) return
+        const policy = upstream.headers["content-security-policy"]
+        if (typeof policy === "string") {
+          upstream.headers["content-security-policy"] = policy.split(";")
+            .filter(directive => directive.trim() !== "upgrade-insecure-requests").join(";")
+        }
+      })
       server.on("proxyReq", (upstream, req) => {
         if (req.headers.origin === "http://127.0.0.1:5173")
           upstream.setHeader("origin", "http://localhost:3510")

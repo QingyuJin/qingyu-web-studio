@@ -1,0 +1,249 @@
+{
+  "origin": "http://127.0.0.1:5173",
+  "browser": "Microsoft Edge",
+  "engine": "Chromium",
+  "version": "159.0.4402.55",
+  "capturedAt": "2026-12-14T13:20:45.608Z",
+  "results": [
+    {
+      "width": 1366,
+      "height": 930,
+      "lang": "en",
+      "input": "keyboard",
+      "focusedLinks": 0,
+      "cases": [
+        {
+          "path": "/works/quoteflow",
+          "kind": "Independent build",
+          "status": "Working system",
+          "title": "Open demonstration",
+          "destination": "/works/quoteflow/app/sales"
+        },
+        {
+          "path": "/works/bookcrm",
+          "kind": "Independent build",
+          "status": "Working system",
+          "title": "Open demonstration",
+          "destination": "/works/bookcrm/app/customer"
+        },
+        {
+          "path": "/works/line-bot",
+          "kind": "Independent build",
+          "status": "Event replay only. No live LINE connection.",
+          "title": "Replay signed events",
+          "destination": "/works/quoteflow/app/line"
+        },
+        {
+          "path": "/works/rag-consultant",
+          "kind": "Concept study",
+          "status": "Local retrieval · Sample files",
+          "title": "Open demonstration",
+          "destination": "/demo/rag-consultant"
+        },
+        {
+          "path": "/works/xinjiang",
+          "kind": "Client project",
+          "status": "Complete website",
+          "title": "Open demonstration",
+          "destination": "/demo/xinjiang"
+        },
+        {
+          "path": "/works/morie",
+          "kind": "Concept study",
+          "status": "Simulation",
+          "title": "Open demonstration",
+          "destination": "/demo/morie"
+        }
+      ],
+      "templates": [
+        {
+          "slug": "beauty",
+          "notice": "Industry concept using sample content",
+          "target": "/works/bookcrm?lang=en"
+        },
+        {
+          "slug": "clinic",
+          "notice": "Industry concept using sample content",
+          "target": "/contact?case=clinic&type=landing&lang=en"
+        },
+        {
+          "slug": "restaurant",
+          "notice": "Industry concept using sample content",
+          "target": "/contact?case=restaurant&type=landing&lang=en"
+        },
+        {
+          "slug": "construction",
+          "notice": "Industry concept using sample content",
+          "target": "/works/quoteflow?lang=en"
+        },
+        {
+          "slug": "manufacturing",
+          "notice": "Industry concept using sample content",
+          "target": "/contact?case=manufacturing&type=landing&lang=en"
+        },
+        {
+          "slug": "saas",
+          "notice": "Industry concept using sample content",
+          "target": "/contact?case=saas&type=landing&lang=en"
+        }
+      ],
+      "shopping": [
+        "size required, 200 mL × 2 = NT$3,560, third blocked",
+        "reload retains two, one with home delivery NT$1,880",
+        "simulated failure, retry, receipt, empty on reload"
+      ],
+      "overflow": {
+        "home": 0,
+        "works": 0,
+        "/works/quoteflow": 0,
+        "/works/quoteflow/app/sales": 0,
+        "/works/bookcrm": 0,
+        "/works/bookcrm/app/customer": 0,
+        "/works/line-bot": 0,
+        "/works/quoteflow/app/line": 0,
+        "/works/rag-consultant": 0,
+        "/demo/rag-consultant": 0,
+        "/works/xinjiang": 0,
+        "/demo/xinjiang": 0,
+        "/works/morie": 0,
+        "/demo/morie": 0,
+        "missing size": 0,
+        "stock limit": 0,
+        "checkout": 0,
+        "simulated decline": 0,
+        "receipt": 0,
+        "empty bag": 0,
+        "showcase": 0,
+        "beauty": 0,
+        "clinic": 0,
+        "restaurant": 0,
+        "construction": 0,
+        "manufacturing": 0,
+        "saas": 0
+      },
+      "errors": [],
+      "nonGet": [],
+      "blockedExternal": 8
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "lang": "zh-Hant",
+      "input": "touch",
+      "focusedLinks": 0,
+      "cases": [
+        {
+          "path": "/works/quoteflow",
+          "kind": "自主開發",
+          "status": "可操作系統",
+          "title": "開啟展示",
+          "destination": "/works/quoteflow/app/sales"
+        },
+        {
+          "path": "/works/bookcrm",
+          "kind": "自主開發",
+          "status": "可操作系統",
+          "title": "開啟展示",
+          "destination": "/works/bookcrm/app/customer"
+        },
+        {
+          "path": "/works/line-bot",
+          "kind": "自主開發",
+          "status": "事件回放，尚未實機串接",
+          "title": "回放簽章事件",
+          "destination": "/works/quoteflow/app/line"
+        },
+        {
+          "path": "/works/rag-consultant",
+          "kind": "概念作品",
+          "status": "本機檢索 · 自製文件",
+          "title": "開啟展示",
+          "destination": "/demo/rag-consultant"
+        },
+        {
+          "path": "/works/xinjiang",
+          "kind": "客戶專案",
+          "status": "完整網站",
+          "title": "開啟展示",
+          "destination": "/demo/xinjiang"
+        },
+        {
+          "path": "/works/morie",
+          "kind": "概念作品",
+          "status": "模擬展示",
+          "title": "開啟展示",
+          "destination": "/demo/morie"
+        }
+      ],
+      "templates": [
+        {
+          "slug": "beauty",
+          "notice": "產業概念展示 非實際品牌",
+          "target": "/works/bookcrm?lang=zh-Hant"
+        },
+        {
+          "slug": "clinic",
+          "notice": "產業概念展示 非實際品牌",
+          "target": "/contact?case=clinic&type=landing&lang=zh-Hant"
+        },
+        {
+          "slug": "restaurant",
+          "notice": "產業概念展示 非實際品牌",
+          "target": "/contact?case=restaurant&type=landing&lang=zh-Hant"
+        },
+        {
+          "slug": "construction",
+          "notice": "產業概念展示 非實際品牌",
+          "target": "/works/quoteflow?lang=zh-Hant"
+        },
+        {
+          "slug": "manufacturing",
+          "notice": "產業概念展示 非實際品牌",
+          "target": "/contact?case=manufacturing&type=landing&lang=zh-Hant"
+        },
+        {
+          "slug": "saas",
+          "notice": "產業概念展示 非實際品牌",
+          "target": "/contact?case=saas&type=landing&lang=zh-Hant"
+        }
+      ],
+      "shopping": [
+        "size required, 200 mL × 2 = NT$3,560, third blocked",
+        "reload retains two, one with home delivery NT$1,880",
+        "simulated failure, retry, receipt, empty on reload"
+      ],
+      "overflow": {
+        "home": 0,
+        "works": 0,
+        "/works/quoteflow": 0,
+        "/works/quoteflow/app/sales": 0,
+        "/works/bookcrm": 0,
+        "/works/bookcrm/app/customer": 0,
+        "/works/line-bot": 0,
+        "/works/quoteflow/app/line": 0,
+        "/works/rag-consultant": 0,
+        "/demo/rag-consultant": 0,
+        "/works/xinjiang": 0,
+        "/demo/xinjiang": 0,
+        "/works/morie": 0,
+        "/demo/morie": 0,
+        "missing size": 0,
+        "stock limit": 0,
+        "checkout": 0,
+        "simulated decline": 0,
+        "receipt": 0,
+        "empty bag": 0,
+        "showcase": 0,
+        "beauty": 0,
+        "clinic": 0,
+        "restaurant": 0,
+        "construction": 0,
+        "manufacturing": 0,
+        "saas": 0
+      },
+      "errors": [],
+      "nonGet": [],
+      "blockedExternal": 8
+    }
+  ]
+}
