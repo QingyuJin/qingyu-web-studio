@@ -12,12 +12,6 @@ const demoActions = {
   construction: "/works/quoteflow",
 }
 
-function PrimaryAction({ slug, config, copy, className }) {
-  const label = config.action || copy.generic
-  const path = demoActions[slug] ?? `/contact?case=${slug}&type=landing`
-  return path.startsWith("#") ? <a className={className} href={path}>{label}</a> : <Link className={className} to={path}>{label}</Link>
-}
-
 function ConciseIndustryTemplate({ slug }) {
   useResetScroll()
   const { locale } = useLocale()
@@ -28,6 +22,8 @@ function ConciseIndustryTemplate({ slug }) {
   const [dashboard, setDashboard] = useState("orders")
   const dark = ["restaurant", "manufacturing", "saas"].includes(slug)
   if (!template || !config) return null
+  const contact = `/contact?case=${slug}&type=landing&lang=${locale}`
+  const primary = demoActions[slug] ? `${demoActions[slug]}?lang=${locale}` : contact
 
   return (
     <main id="top" className={`opx-page opx-${slug} ${dark ? "is-dark" : ""}`} data-preserve-text data-skip-experience-polish>
@@ -36,13 +32,13 @@ function ConciseIndustryTemplate({ slug }) {
       <header className="opx-header">
         <a href="#top" className="opx-brand"><small>{template.eyebrow}</small><strong>{template.brand}</strong></a>
         <nav>{config.nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</nav>
-        <PrimaryAction slug={slug} config={config} copy={copy} className="opx-header-cta" />
+        <Link className="opx-header-cta" to={primary}>{config.action}</Link>
       </header>
 
       <section className="opx-hero">
         <img src={template.hero} alt={`${template.industry} ${template.brand}`} width="1680" height="945" fetchPriority="high" />
         <div className="opx-hero-shade" />
-        <div className="opx-hero-copy"><p>{template.industry}</p><h1>{template.title}</h1><span>{config.intro}</span><PrimaryAction slug={slug} config={config} copy={copy} /></div>
+        <div className="opx-hero-copy"><p>{template.industry}</p><h1>{template.title}</h1><span>{config.intro}</span><Link to={primary}>{config.action}</Link></div>
       </section>
 
       <section id="services" className="opx-section">
@@ -71,7 +67,8 @@ function ConciseIndustryTemplate({ slug }) {
       </section>
 
       <section className="opx-cta">
-        <p>{copy.studio}</p><h2>{copy.cta}</h2><div><Link to={`/contact?case=${slug}&type=landing`}>{copy.contact}</Link><Link to="/showcase">{copy.back}</Link></div>
+        <p>{copy.studio}</p><h2>{copy.cta}</h2>
+        <div><Link to={contact}>{copy.contact}</Link><Link to={`/showcase?lang=${locale}`}>{copy.back}</Link></div>
       </section>
     </main>
   )
@@ -80,7 +77,21 @@ function ConciseIndustryTemplate({ slug }) {
 function Dashboard({ value, onChange, copy }) {
   const keys = ["orders", "customers", "reports"]
   const data = Object.fromEntries(keys.map((key, index) => [key, copy.tabs[index]]))
-  return <div className="opx-dashboard"><div className="opx-heading"><p>{copy.dashboard}</p><h2>{copy.dashboardTitle}</h2></div><div className="opx-dashboard-tabs">{keys.map((item) => <button key={item} type="button" aria-pressed={value === item} onClick={() => onChange(item)}>{data[item][0]}</button>)}</div><div className="opx-dashboard-card"><span>{copy.sample}</span><strong>{data[value][1]}</strong><p>{data[value][2]}</p></div></div>
+  return (
+    <div className="opx-dashboard">
+      <div className="opx-heading"><p>{copy.dashboard}</p><h2>{copy.dashboardTitle}</h2></div>
+      <div className="opx-dashboard-tabs" role="group" aria-label={copy.dashboard}>
+        {keys.map((item) => (
+          <button key={item} type="button" aria-pressed={value === item} onClick={() => onChange(item)}>
+            {data[item][0]}
+          </button>
+        ))}
+      </div>
+      <div className="opx-dashboard-card" role="status">
+        <span>{copy.sample}</span><strong>{data[value][1]}</strong><p>{data[value][2]}</p>
+      </div>
+    </div>
+  )
 }
 
 export default ConciseIndustryTemplate

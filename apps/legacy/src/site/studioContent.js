@@ -5,7 +5,7 @@ export const studioSeo = {
   title: "晴宇 品牌網站設計與企業系統開發",
   description:
     "晴宇為台灣店家與企業設計品牌網站 開發業務系統 串接 LINE 自動詢價 報價與預約",
-  image: "/og/qingyuweb-20260915-9855ae14.png",
+  image: "/og/qingyuweb-20261210-6bec0f85.png",
   imageWidth: 1200,
   imageHeight: 630,
 }
@@ -163,7 +163,7 @@ export const featuredSlugs = [
 ]
 const caseNarratives = {
   morie: [
-    "先用品牌故事建立氛圍 再讓商品分類 詳情 購物車接成同一條路 桌面保留大圖與留白 手機把探索與購物入口放在容易找到的位置",
+    "我保留品牌大圖與留白，把規格選擇放在商品旁。購物車依商品與規格保存於瀏覽器，用示範庫存核對數量並重算金額，結帳失敗仍能回到購物流程。",
     "可以從首頁一路瀏覽商品 加入購物車並體驗模擬結帳 這是一個完整的品牌購物概念 沒有實際付款",
   ],
   luluface: [

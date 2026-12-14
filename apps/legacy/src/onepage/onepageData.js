@@ -12,7 +12,6 @@ export const onepageTemplates = [
     title: "先了解膚況 再安排適合的照護",
     summary: "依乾燥 敏感與疲憊狀態 提供清楚的護膚流程與居家建議",
     sectionCount: 6,
-    primaryCta: "LINE 預約",
     audience: "美容工作室、肌膚管理、保養品牌",
     hero: asset("beauty", "beauty-hero.webp"),
     images: [
@@ -36,7 +35,6 @@ export const onepageTemplates = [
     title: "從理解開始安心完成每一次治療",
     summary: "先說明檢查結果 再一起確認合適的治療順序",
     sectionCount: 6,
-    primaryCta: "預約掛號",
     audience: "牙醫診所、醫療院所、專業門診",
     hero: asset("clinic", "clinic-hero.webp"),
     images: [
@@ -60,7 +58,6 @@ export const onepageTemplates = [
     title: "一席之間嚐見火候與季節",
     summary: "以大幅料理攝影、主廚敘事與訂位行動構成的餐飲雜誌式提案",
     sectionCount: 6,
-    primaryCta: "門市訂位",
     audience: "餐廳、私廚、餐酒館、特色料理",
     hero: asset("restaurant", "restaurant-hero.webp"),
     images: [
@@ -84,7 +81,6 @@ export const onepageTemplates = [
     title: "從現勘到收尾把設計確實做出來",
     summary: "同時呈現設計判斷、工法細節、施工管理與保固承諾的工程提案",
     sectionCount: 6,
-    primaryCta: "免費估價",
     audience: "室內設計、工程行、裝修與統包團隊",
     hero: asset("construction", "construction-hero.webp"),
     images: [
@@ -108,7 +104,6 @@ export const onepageTemplates = [
     title: "從圖面到量產每一道公差都有依據",
     summary: "面向採購與工程端清楚呈現加工能力、量測流程與詢價資訊的 B2B 提案",
     sectionCount: 6,
-    primaryCta: "取得加工評估",
     audience: "金屬加工、CNC、零組件與傳產製造",
     hero: asset("manufacturing", "manufacturing-hero.webp"),
     images: [
@@ -132,7 +127,6 @@ export const onepageTemplates = [
     title: "把分散流程收進同一個營運工作台",
     summary: "用可操作 Dashboard、流程與方案比較呈現產品價值的軟體服務提案",
     sectionCount: 6,
-    primaryCta: "申請試用",
     audience: "SaaS、AI 工具、ERP 與企業軟體",
     hero: asset("saas", "saas-hero.webp"),
     images: [

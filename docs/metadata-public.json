@@ -1,0 +1,67 @@
+{
+  "origin": "https://www.qingyuweb.com",
+  "measured": "2026-12-14T12:50:14.640Z",
+  "threadsPreviewTested": false,
+  "results": [
+    {
+      "path": "/",
+      "canonical": "https://www.qingyuweb.com/",
+      "og": "https://www.qingyuweb.com/og/qingyuweb-20261210-6bec0f85.png",
+      "twitter": "https://www.qingyuweb.com/og/qingyuweb-20261210-6bec0f85.png",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "6bec0f85042f64c3f9c7e7a54b679739bf87cfcb0f2426098e8b8b300924fac6",
+        "bytes": 1050061
+      },
+      "matches": true
+    },
+    {
+      "path": "/works",
+      "canonical": "https://www.qingyuweb.com/works",
+      "og": "https://www.qingyuweb.com/og/qingyuweb-20261210-6bec0f85.png",
+      "twitter": "https://www.qingyuweb.com/og/qingyuweb-20261210-6bec0f85.png",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "6bec0f85042f64c3f9c7e7a54b679739bf87cfcb0f2426098e8b8b300924fac6",
+        "bytes": 1050061
+      },
+      "matches": true
+    },
+    {
+      "path": "/showcase?lang=zh-Hant",
+      "canonical": "https://www.qingyuweb.com/showcase",
+      "og": "https://www.qingyuweb.com/assets/onepage/beauty/beauty-hero.webp",
+      "twitter": "https://www.qingyuweb.com/assets/onepage/beauty/beauty-hero.webp",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/webp",
+        "size": [
+          1672,
+          941
+        ],
+        "sha256": "7eb3e271983f74ed5307ff3b0942a08a494c5e0e594c6346d63fae970fd0d247",
+        "bytes": 43626
+      },
+      "matches": false
+    }
+  ]
+}

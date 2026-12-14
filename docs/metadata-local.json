@@ -1,0 +1,553 @@
+{
+  "origin": "http://127.0.0.1:5173",
+  "measured": "2026-12-14T12:59:28.276Z",
+  "threadsPreviewTested": false,
+  "results": [
+    {
+      "path": "/",
+      "canonical": "https://www.qingyuweb.com/",
+      "og": "https://www.qingyuweb.com/og/qingyuweb-20261210-6bec0f85.png",
+      "twitter": "https://www.qingyuweb.com/og/qingyuweb-20261210-6bec0f85.png",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "6bec0f85042f64c3f9c7e7a54b679739bf87cfcb0f2426098e8b8b300924fac6",
+        "bytes": 1050061
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works",
+      "canonical": "https://www.qingyuweb.com/works",
+      "og": "https://www.qingyuweb.com/og/qingyuweb-20261210-6bec0f85.png",
+      "twitter": "https://www.qingyuweb.com/og/qingyuweb-20261210-6bec0f85.png",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "6bec0f85042f64c3f9c7e7a54b679739bf87cfcb0f2426098e8b8b300924fac6",
+        "bytes": 1050061
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/showcase?lang=zh-Hant",
+      "canonical": "https://www.qingyuweb.com/showcase",
+      "og": "https://www.qingyuweb.com/og/showcase-six.png",
+      "twitter": "https://www.qingyuweb.com/og/showcase-six.png",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "bf4f14fca7b2fbc05c93f68b8299ef53071240efc99445dedab5c1795bb5e83d",
+        "bytes": 570858
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/servicedesk",
+      "canonical": "https://www.qingyuweb.com/works/servicedesk",
+      "og": "https://www.qingyuweb.com/og/cases/servicedesk.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/servicedesk.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "409069f4d233fba5928e90079cf00428f60c3bc5d22c478d897d4fb6be6117d1",
+        "bytes": 93288
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/watchtower",
+      "canonical": "https://www.qingyuweb.com/works/watchtower",
+      "og": "https://www.qingyuweb.com/og/cases/watchtower.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/watchtower.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "e40864440440607c07714b722028f02c143ab533afa21a637442a5be5835e1cb",
+        "bytes": 116251
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/docops",
+      "canonical": "https://www.qingyuweb.com/works/docops",
+      "og": "https://www.qingyuweb.com/og/cases/docops.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/docops.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "fb4404b7d16ecd1516d331aea3cbd7eccd54de679126680b4cbec0b69024d740",
+        "bytes": 100217
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/flowdesk",
+      "canonical": "https://www.qingyuweb.com/works/flowdesk",
+      "og": "https://www.qingyuweb.com/og/cases/flowdesk.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/flowdesk.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "7aa2bc81755b79b513897e5eb3998c14b23d425519e18d9ea0b571644d1a1a67",
+        "bytes": 124348
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/fieldops",
+      "canonical": "https://www.qingyuweb.com/works/fieldops",
+      "og": "https://www.qingyuweb.com/og/cases/fieldops.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/fieldops.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "6109546b47189c24cd752bf27e631fc76970c8d792425f81d57ed614731ec849",
+        "bytes": 117528
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/bookcrm",
+      "canonical": "https://www.qingyuweb.com/works/bookcrm",
+      "og": "https://www.qingyuweb.com/og/cases/bookcrm.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/bookcrm.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "d58396c859ff6c79bcc373408c3955672aceb2161776efa5b61273395f9dd748",
+        "bytes": 128566
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/quoteflow",
+      "canonical": "https://www.qingyuweb.com/works/quoteflow",
+      "og": "https://www.qingyuweb.com/og/cases/quoteflow.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/quoteflow.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "eda078abfd065f93db40da17e7cf1d2629c345b82237d5e295f9976dcfa49004",
+        "bytes": 119897
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/floworder",
+      "canonical": "https://www.qingyuweb.com/works/floworder",
+      "og": "https://www.qingyuweb.com/og/cases/floworder.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/floworder.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "ded8cd8e86f1e77de3c652e5304f6c0cd1739bb38de58b50c2754c932ea3c381",
+        "bytes": 109303
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/wholesale-ordering",
+      "canonical": "https://www.qingyuweb.com/works/wholesale-ordering",
+      "og": "https://www.qingyuweb.com/og/cases/wholesale-ordering.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/wholesale-ordering.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "91d855f183a8c3792a14f2c53e1058d20ade06337678bcedd6828fb627d7f8af",
+        "bytes": 84963
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/buildflow",
+      "canonical": "https://www.qingyuweb.com/works/buildflow",
+      "og": "https://www.qingyuweb.com/og/cases/buildflow.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/buildflow.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "de2127b8707a845115b84a3880a236e2219c4b36314f05e53bc18167dcf87de2",
+        "bytes": 105618
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/rag-consultant",
+      "canonical": "https://www.qingyuweb.com/works/rag-consultant",
+      "og": "https://www.qingyuweb.com/og/cases/rag-consultant.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/rag-consultant.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "d1cf37be2ea757861537e8946fa67d961ffa16c9726cbd85c5182459ac6ab208",
+        "bytes": 98698
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/line-bot",
+      "canonical": "https://www.qingyuweb.com/works/line-bot",
+      "og": "https://www.qingyuweb.com/og/cases/linebot.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/linebot.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "f6a9cc3758027121173643b006392907df11b609a4f60223976bf332181f5474",
+        "bytes": 85928
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/restaurant-ordering",
+      "canonical": "https://www.qingyuweb.com/works/restaurant-ordering",
+      "og": "https://www.qingyuweb.com/og/cases/restaurant-ordering.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/restaurant-ordering.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "27fdffaa03c0d4377582a04deb0e3d7847755dea34af8b1be04499b7a7dcafcf",
+        "bytes": 89610
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/analytics-dashboard",
+      "canonical": "https://www.qingyuweb.com/works/analytics-dashboard",
+      "og": "https://www.qingyuweb.com/og/cases/analytics-dashboard.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/analytics-dashboard.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "292418de9ff2e5e3f2dc497f17c2d6d935c392b05f161f8292122c182dbb5899",
+        "bytes": 92664
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/ai-tech-quest",
+      "canonical": "https://www.qingyuweb.com/works/ai-tech-quest",
+      "og": "https://www.qingyuweb.com/og/cases/ai-tech-quest.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/ai-tech-quest.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "1cf8a3f883b6f9f02a6b836478a7aace1c7ef1c0b3fdde778bb0af6182f3c4c5",
+        "bytes": 101383
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/luluface",
+      "canonical": "https://www.qingyuweb.com/works/luluface",
+      "og": "https://www.qingyuweb.com/og/cases/luluface.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/luluface.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "14ad7ea8ebde7e854dca177e5abe0b5c68c11279f9e640173b52bd724e4d5868",
+        "bytes": 327871
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/morie",
+      "canonical": "https://www.qingyuweb.com/works/morie",
+      "og": "https://www.qingyuweb.com/og/cases/morie.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/morie.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "6c13d7e3f3c8441acc6c7c1b0bf1f4acfa3b7f6a952da19aab98e1384ba15160",
+        "bytes": 384235
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/xinjiang",
+      "canonical": "https://www.qingyuweb.com/works/xinjiang",
+      "og": "https://www.qingyuweb.com/og/cases/xinjiang.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/xinjiang.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "65428ae5aab031997649b9ec10665660263baa1104d1d8ddc7c893cd8436c781",
+        "bytes": 347243
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/biomed-brand-site",
+      "canonical": "https://www.qingyuweb.com/works/biomed-brand-site",
+      "og": "https://www.qingyuweb.com/og/cases/biomed-brand-site.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/biomed-brand-site.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "c38bdd1d20b6d0e56917699851ed00808014708e3653d530fb1eda12d22f1f61",
+        "bytes": 393255
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/ecommerce-platform-redesign",
+      "canonical": "https://www.qingyuweb.com/works/ecommerce-platform-redesign",
+      "og": "https://www.qingyuweb.com/og/cases/commerce-platform.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/commerce-platform.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "c520f960973886887181ca82f7f14df4b096af246469293273e82a5a9a8f94e5",
+        "bytes": 250529
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/commercial-visual",
+      "canonical": "https://www.qingyuweb.com/works/commercial-visual",
+      "og": "https://www.qingyuweb.com/og/cases/commercial-visual.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/commercial-visual.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "1e25a8ab81ee54900737973696ade51152adf511f2284d6e79ab61d157d54869",
+        "bytes": 147442
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/ai-audit",
+      "canonical": "https://www.qingyuweb.com/works/ai-audit",
+      "og": "https://www.qingyuweb.com/og/cases/ai-audit.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/ai-audit.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "c1af67b54ece4f69dba68aaf2f7830a11169a49d46e74d955530298030b3a722",
+        "bytes": 91466
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    },
+    {
+      "path": "/works/api-automation",
+      "canonical": "https://www.qingyuweb.com/works/api-automation",
+      "og": "https://www.qingyuweb.com/og/cases/api-automation.png?v=20261018-v2",
+      "twitter": "https://www.qingyuweb.com/og/cases/api-automation.png?v=20261018-v2",
+      "declared": [
+        1200,
+        630
+      ],
+      "actual": {
+        "type": "image/png",
+        "size": [
+          1200,
+          630
+        ],
+        "sha256": "d5e2421dc832a9c1c07f6365be7661e574c32c6bead4fe3a8c4638fd2ffafe8f",
+        "bytes": 89485
+      },
+      "matches": true,
+      "reactMatchesHtml": true
+    }
+  ]
+}

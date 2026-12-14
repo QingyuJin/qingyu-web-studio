@@ -1,0 +1,272 @@
+{
+  "origin": "http://127.0.0.1:5173",
+  "uniqueImages": 35,
+  "nonGetRequests": 0,
+  "pageErrors": 0,
+  "checks": [
+    {
+      "locale": "zh-Hant",
+      "width": 390,
+      "route": "/onepage/beauty?lang=zh-Hant",
+      "card": "tap",
+      "images": 6,
+      "overflow": 0,
+      "label": "查看預約案例",
+      "keyboardDestination": "/works/bookcrm?lang=zh-Hant",
+      "contact": "/contact?case=beauty&type=landing&lang=zh-Hant"
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 390,
+      "route": "/onepage/clinic?lang=zh-Hant",
+      "card": "tap",
+      "images": 6,
+      "overflow": 0,
+      "label": "洽詢診所網站",
+      "keyboardDestination": "/contact?case=clinic&type=landing&lang=zh-Hant",
+      "contact": "/contact?case=clinic&type=landing&lang=zh-Hant"
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 390,
+      "route": "/onepage/restaurant?lang=zh-Hant",
+      "card": "tap",
+      "images": 6,
+      "overflow": 0,
+      "label": "洽詢餐飲網站",
+      "keyboardDestination": "/contact?case=restaurant&type=landing&lang=zh-Hant",
+      "contact": "/contact?case=restaurant&type=landing&lang=zh-Hant"
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 390,
+      "route": "/onepage/construction?lang=zh-Hant",
+      "card": "tap",
+      "images": 6,
+      "overflow": 0,
+      "label": "查看估價案例",
+      "keyboardDestination": "/works/quoteflow?lang=zh-Hant",
+      "contact": "/contact?case=construction&type=landing&lang=zh-Hant"
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 390,
+      "route": "/onepage/manufacturing?lang=zh-Hant",
+      "card": "tap",
+      "images": 6,
+      "overflow": 0,
+      "label": "洽詢製造網站",
+      "keyboardDestination": "/contact?case=manufacturing&type=landing&lang=zh-Hant",
+      "contact": "/contact?case=manufacturing&type=landing&lang=zh-Hant"
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 390,
+      "route": "/onepage/saas?lang=zh-Hant",
+      "card": "tap",
+      "images": 5,
+      "overflow": 0,
+      "label": "洽詢軟體網站",
+      "keyboardDestination": "/contact?case=saas&type=landing&lang=zh-Hant",
+      "contact": "/contact?case=saas&type=landing&lang=zh-Hant"
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "route": "/onepage/beauty?lang=en",
+      "card": "tap",
+      "images": 6,
+      "overflow": 0,
+      "label": "View booking case",
+      "keyboardDestination": "/works/bookcrm?lang=en",
+      "contact": "/contact?case=beauty&type=landing&lang=en"
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "route": "/onepage/clinic?lang=en",
+      "card": "tap",
+      "images": 6,
+      "overflow": 0,
+      "label": "Discuss a clinic site",
+      "keyboardDestination": "/contact?case=clinic&type=landing&lang=en",
+      "contact": "/contact?case=clinic&type=landing&lang=en"
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "route": "/onepage/restaurant?lang=en",
+      "card": "tap",
+      "images": 6,
+      "overflow": 0,
+      "label": "Discuss a dining site",
+      "keyboardDestination": "/contact?case=restaurant&type=landing&lang=en",
+      "contact": "/contact?case=restaurant&type=landing&lang=en"
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "route": "/onepage/construction?lang=en",
+      "card": "tap",
+      "images": 6,
+      "overflow": 0,
+      "label": "View quote case",
+      "keyboardDestination": "/works/quoteflow?lang=en",
+      "contact": "/contact?case=construction&type=landing&lang=en"
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "route": "/onepage/manufacturing?lang=en",
+      "card": "tap",
+      "images": 6,
+      "overflow": 0,
+      "label": "Discuss a manufacturing site",
+      "keyboardDestination": "/contact?case=manufacturing&type=landing&lang=en",
+      "contact": "/contact?case=manufacturing&type=landing&lang=en"
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "route": "/onepage/saas?lang=en",
+      "card": "tap",
+      "images": 5,
+      "overflow": 0,
+      "label": "Discuss a software site",
+      "keyboardDestination": "/contact?case=saas&type=landing&lang=en",
+      "contact": "/contact?case=saas&type=landing&lang=en"
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 1280,
+      "route": "/onepage/beauty?lang=zh-Hant",
+      "card": "Tab + Enter",
+      "images": 6,
+      "overflow": 0,
+      "label": "查看預約案例",
+      "keyboardDestination": "/works/bookcrm?lang=zh-Hant",
+      "contact": "/contact?case=beauty&type=landing&lang=zh-Hant"
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 1280,
+      "route": "/onepage/clinic?lang=zh-Hant",
+      "card": "Tab + Enter",
+      "images": 6,
+      "overflow": 0,
+      "label": "洽詢診所網站",
+      "keyboardDestination": "/contact?case=clinic&type=landing&lang=zh-Hant",
+      "contact": "/contact?case=clinic&type=landing&lang=zh-Hant"
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 1280,
+      "route": "/onepage/restaurant?lang=zh-Hant",
+      "card": "Tab + Enter",
+      "images": 6,
+      "overflow": 0,
+      "label": "洽詢餐飲網站",
+      "keyboardDestination": "/contact?case=restaurant&type=landing&lang=zh-Hant",
+      "contact": "/contact?case=restaurant&type=landing&lang=zh-Hant"
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 1280,
+      "route": "/onepage/construction?lang=zh-Hant",
+      "card": "Tab + Enter",
+      "images": 6,
+      "overflow": 0,
+      "label": "查看估價案例",
+      "keyboardDestination": "/works/quoteflow?lang=zh-Hant",
+      "contact": "/contact?case=construction&type=landing&lang=zh-Hant"
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 1280,
+      "route": "/onepage/manufacturing?lang=zh-Hant",
+      "card": "Tab + Enter",
+      "images": 6,
+      "overflow": 0,
+      "label": "洽詢製造網站",
+      "keyboardDestination": "/contact?case=manufacturing&type=landing&lang=zh-Hant",
+      "contact": "/contact?case=manufacturing&type=landing&lang=zh-Hant"
+    },
+    {
+      "locale": "zh-Hant",
+      "width": 1280,
+      "route": "/onepage/saas?lang=zh-Hant",
+      "card": "Tab + Enter",
+      "images": 5,
+      "overflow": 0,
+      "label": "洽詢軟體網站",
+      "keyboardDestination": "/contact?case=saas&type=landing&lang=zh-Hant",
+      "contact": "/contact?case=saas&type=landing&lang=zh-Hant"
+    },
+    {
+      "locale": "en",
+      "width": 1280,
+      "route": "/onepage/beauty?lang=en",
+      "card": "Tab + Enter",
+      "images": 6,
+      "overflow": 0,
+      "label": "View booking case",
+      "keyboardDestination": "/works/bookcrm?lang=en",
+      "contact": "/contact?case=beauty&type=landing&lang=en"
+    },
+    {
+      "locale": "en",
+      "width": 1280,
+      "route": "/onepage/clinic?lang=en",
+      "card": "Tab + Enter",
+      "images": 6,
+      "overflow": 0,
+      "label": "Discuss a clinic site",
+      "keyboardDestination": "/contact?case=clinic&type=landing&lang=en",
+      "contact": "/contact?case=clinic&type=landing&lang=en"
+    },
+    {
+      "locale": "en",
+      "width": 1280,
+      "route": "/onepage/restaurant?lang=en",
+      "card": "Tab + Enter",
+      "images": 6,
+      "overflow": 0,
+      "label": "Discuss a dining site",
+      "keyboardDestination": "/contact?case=restaurant&type=landing&lang=en",
+      "contact": "/contact?case=restaurant&type=landing&lang=en"
+    },
+    {
+      "locale": "en",
+      "width": 1280,
+      "route": "/onepage/construction?lang=en",
+      "card": "Tab + Enter",
+      "images": 6,
+      "overflow": 0,
+      "label": "View quote case",
+      "keyboardDestination": "/works/quoteflow?lang=en",
+      "contact": "/contact?case=construction&type=landing&lang=en"
+    },
+    {
+      "locale": "en",
+      "width": 1280,
+      "route": "/onepage/manufacturing?lang=en",
+      "card": "Tab + Enter",
+      "images": 6,
+      "overflow": 0,
+      "label": "Discuss a manufacturing site",
+      "keyboardDestination": "/contact?case=manufacturing&type=landing&lang=en",
+      "contact": "/contact?case=manufacturing&type=landing&lang=en"
+    },
+    {
+      "locale": "en",
+      "width": 1280,
+      "route": "/onepage/saas?lang=en",
+      "card": "Tab + Enter",
+      "images": 5,
+      "overflow": 0,
+      "label": "Discuss a software site",
+      "keyboardDestination": "/contact?case=saas&type=landing&lang=en",
+      "contact": "/contact?case=saas&type=landing&lang=en"
+    }
+  ]
+}

@@ -26,7 +26,7 @@ const legacyRoutes = [
   ["/works", "企業系統與網站作品 晴宇 Qingyu Web", "體驗 BookCRM 預約管理 QuoteFlow 報價成交 FlowOrder 訂單庫存 瀏覽晴宇的系統與網站作品"],
   ["/about", "關於晴宇｜晴宇 Qingyu Web", "認識晴宇 Qingyu Web 個人開發工作室的工作方式 合作範圍與交付原則"],
   ["/collaboration", "技術開發協作｜晴宇 Qingyu Web", "提供代理商 顧問 設計團隊與企業內部團隊的前後端開發 API 串接 測試與交付協作"],
-  ["/showcase", "產業網站展示空間｜晴宇 Qingyu Web", "瀏覽美容 診所 餐飲 工程 製造與軟體服務的一頁式網站提案 看見清楚訊息 手機動線與轉換入口", "/assets/onepage/beauty/beauty-hero.webp", "ProfessionalService"],
+  ["/showcase", "產業網站展示空間｜晴宇 Qingyu Web", "瀏覽美容 診所 餐飲 工程 製造與軟體服務的一頁式網站提案 看見清楚訊息 手機動線與轉換入口", "/og/showcase-six.png", "ProfessionalService"],
   ["/pricing", ...estimateCopy["zh-Hant"].seo],
   ["/free-audit", "免費網站健檢｜手機體驗、SEO 與轉換檢查｜Qingyu Web Studio", "檢查網站手機版、速度、CTA、SEO、內容信任感與廣告承接路徑"],
   ["/contact", "企業系統與網站專案諮詢｜晴宇 Qingyu Web", "留下需求類型 產業 參考案例 預算與時程取得系統或網站的開發建議與估價"],

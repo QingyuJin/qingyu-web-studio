@@ -19,8 +19,8 @@ function OnePageHub() {
 
   return (
     <SiteLayout>
-      <Seo page={{ path: "/showcase", title: copy.seoTitle, description: copy.seoDescription, image: templates[0].hero, localizedCopy: true }} />
-      <div className="onepage-hub" data-preserve-text data-skip-experience-polish>
+      <Seo page={{ path: "/showcase", title: copy.seoTitle, description: copy.seoDescription, image: "/og/showcase-six.png", localizedCopy: true }} />
+      <main className="onepage-hub" data-preserve-text data-skip-experience-polish>
         <section className="op-hub-hero">
           <div className="op-hub-hero-copy">
             <p>{entry.label}</p>
@@ -53,7 +53,7 @@ function OnePageHub() {
               <h2>{copy.catalogTitle}</h2>
               <span>{entry.note}</span>
             </div>
-            <div className="op-preview-switch" aria-label={copy.preview}>
+            <div className="op-preview-switch" role="group" aria-label={copy.preview}>
               <button type="button" aria-pressed={previewMode === "desktop"} onClick={() => setPreviewMode("desktop")}>{copy.desktop}</button>
               <button type="button" aria-pressed={previewMode === "mobile"} onClick={() => setPreviewMode("mobile")}>{copy.mobile}</button>
             </div>
@@ -75,7 +75,7 @@ function OnePageHub() {
                     <p>{template.industry}</p>
                     <h3>{template.brand}</h3>
                   </div>
-                  <Link to={`/onepage/${template.slug}?lang=${locale}`}>{copy.open}</Link>
+                  <Link to={`/onepage/${template.slug}?lang=${locale}`} aria-label={`${copy.open} ${template.brand}`}>{copy.open}</Link>
                 </div>
               </article>
             ))}
@@ -90,7 +90,7 @@ function OnePageHub() {
             <a href={`mailto:${onepageContact.email}`}>{copy.email}</a>
           </div>
         </section>
-      </div>
+      </main>
     </SiteLayout>
   )
 }

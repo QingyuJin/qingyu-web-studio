@@ -1,4 +1,8 @@
 import { defineConfig } from "vite"
+import { existsSync } from "node:fs"
+import { cp } from "node:fs/promises"
+import { resolve } from "node:path"
+import { fileURLToPath } from "node:url"
 import process from "node:process"
 import react from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
@@ -9,12 +13,42 @@ const staticDemoRoutes = {
 }
 const moriePage = /^\/demo\/morie\/(account|checkout|journal|products|stores|story)(?:\/[^/?]+)?$/
 
+// Match the release's .vercelignore even when building directly from a checkout.
+const root = fileURLToPath(new URL(".", import.meta.url))
+const privateAssets = resolve(root, "public/beauty-preview/client-originals")
+function copyPublicAssets() {
+  return {
+    name: "copy-public-assets",
+    apply: "build",
+    async writeBundle({ dir }) {
+      await cp(resolve(root, "public"), dir, {
+        recursive: true,
+        filter: source => source !== privateAssets,
+      })
+    },
+  }
+}
+
 function serveStaticDemos() {
-  const configure = (server) => {
-    server.middlewares.use((request, _response, next) => {
+  const configure = (server, preview = false) => {
+    server.middlewares.use((request, response, next) => {
       const [path, query = ""] = (request.url ?? "").split("?")
+      let decoded
+      try {
+        decoded = decodeURIComponent(path)
+      } catch {
+        response.writeHead(400).end()
+        return
+      }
+      if (/(^|[/\\\\])client-originals([/\\\\]|$)/i.test(decoded)) {
+        response.writeHead(404).end()
+        return
+      }
       const clean = path.replace(/\/$/, "")
-      const file = staticDemoRoutes[clean] ?? (moriePage.test(clean) ? `${clean}.html` : path)
+      // Serve prerendered clean URLs as the static host does, before Vite's SPA fallback.
+      const prerendered = preview && /^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(clean)
+        && existsSync(resolve(server.config.root, server.config.build.outDir, "." + clean, "index.html"))
+      const file = prerendered ? clean + "/index.html" : staticDemoRoutes[clean] ?? (moriePage.test(clean) ? `${clean}.html` : path)
       request.url = `${file}${query ? `?${query}` : ""}`
       next()
     })
@@ -22,7 +56,7 @@ function serveStaticDemos() {
   return {
     name: "serve-static-demos",
     configureServer: configure,
-    configurePreviewServer: configure,
+    configurePreviewServer: server => configure(server, true),
   }
 }
 
@@ -41,7 +75,8 @@ const proxy = process.env.VITE_PORTFOLIO_LOCAL === "1" ? {
 } : undefined
 
 export default defineConfig({
+  build: { copyPublicDir: false },
   server: { proxy },
   preview: { proxy },
-  plugins: [serveStaticDemos(), react(), tailwindcss()],
+  plugins: [copyPublicAssets(), serveStaticDemos(), react(), tailwindcss()],
 })

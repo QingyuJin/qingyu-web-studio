@@ -76,7 +76,7 @@ function Seo({ page = seo.home }) {
       const shouldTranslateCopy = !page.preserveText && !hasExactLocalizedCopy
       if (locale !== "zh-Hant" && (!page.preserveText || hasExactLocalizedCopy))
         localizedUrl.searchParams.set("lang", locale)
-      const image = new URL(page.image ?? "/og/qingyuweb-20260915-9855ae14.png", normalizedBaseUrl).href
+      const image = new URL(page.image ?? "/og/qingyuweb-20261210-6bec0f85.png", normalizedBaseUrl).href
       const renderCopy = (value) =>
         shouldTranslateCopy ? translateDisplayText(cleanDisplayText(value), locale) : value
       const siteName = page.siteName ? renderCopy(page.siteName) : localizedBrandName(locale)
