@@ -3,7 +3,7 @@
   "sourceSHA256": "7e755e502ae222e4098506ccac8d5669544da7df01dfde4e92a3d3dff9ffa8ce",
   "documents": 6,
   "paragraphs": 12,
-  "importMs": 29.29,
+  "importMs": 30.371,
   "timing": "One in-process retrieval and extraction per question, excluding import, HTTP and browser.",
   "passed": 24,
   "total": 26,
@@ -29,7 +29,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0383
+      "latencyMs": 0.0448
     },
     {
       "group": "regression",
@@ -48,7 +48,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0241
+      "latencyMs": 0.0283
     },
     {
       "group": "regression",
@@ -70,7 +70,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0218
+      "latencyMs": 0.0243
     },
     {
       "group": "regression",
@@ -83,7 +83,7 @@
       "refused": true,
       "outcome": "correct-refusal",
       "passed": true,
-      "latencyMs": 0.0124
+      "latencyMs": 0.0154
     },
     {
       "group": "regression",
@@ -102,7 +102,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0137
+      "latencyMs": 0.0164
     },
     {
       "group": "regression",
@@ -121,7 +121,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0119
+      "latencyMs": 0.014
     },
     {
       "group": "regression",
@@ -143,7 +143,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0202
+      "latencyMs": 0.0246
     },
     {
       "group": "regression",
@@ -162,7 +162,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0118
+      "latencyMs": 0.0157
     },
     {
       "group": "regression",
@@ -175,7 +175,7 @@
       "refused": true,
       "outcome": "correct-refusal",
       "passed": true,
-      "latencyMs": 0.0136
+      "latencyMs": 0.0156
     },
     {
       "group": "regression",
@@ -188,7 +188,7 @@
       "refused": true,
       "outcome": "correct-refusal",
       "passed": true,
-      "latencyMs": 0.0122
+      "latencyMs": 0.0156
     },
     {
       "group": "regression",
@@ -201,7 +201,7 @@
       "refused": true,
       "outcome": "correct-refusal",
       "passed": true,
-      "latencyMs": 0.0175
+      "latencyMs": 0.0214
     },
     {
       "group": "regression",
@@ -214,7 +214,7 @@
       "refused": true,
       "outcome": "correct-refusal",
       "passed": true,
-      "latencyMs": 0.0061
+      "latencyMs": 0.0073
     },
     {
       "group": "regression",
@@ -233,7 +233,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0177
+      "latencyMs": 0.0204
     },
     {
       "group": "regression",
@@ -252,7 +252,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0185
+      "latencyMs": 0.0212
     },
     {
       "group": "regression",
@@ -274,7 +274,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0286
+      "latencyMs": 0.0322
     },
     {
       "group": "regression",
@@ -287,7 +287,7 @@
       "refused": true,
       "outcome": "correct-refusal",
       "passed": true,
-      "latencyMs": 0.0167
+      "latencyMs": 0.0188
     },
     {
       "group": "regression",
@@ -306,7 +306,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0175
+      "latencyMs": 0.0193
     },
     {
       "group": "regression",
@@ -325,7 +325,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0249
+      "latencyMs": 0.0284
     },
     {
       "group": "regression",
@@ -344,7 +344,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0232
+      "latencyMs": 0.026
     },
     {
       "group": "regression",
@@ -363,7 +363,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.017
+      "latencyMs": 0.0213
     },
     {
       "group": "regression",
@@ -385,7 +385,7 @@
       "refused": false,
       "outcome": "correct-answer",
       "passed": true,
-      "latencyMs": 0.0247
+      "latencyMs": 0.0311
     },
     {
       "group": "regression",
@@ -398,7 +398,7 @@
       "refused": true,
       "outcome": "correct-refusal",
       "passed": true,
-      "latencyMs": 0.0174
+      "latencyMs": 0.022
     },
     {
       "group": "regression",
@@ -411,7 +411,7 @@
       "refused": true,
       "outcome": "correct-refusal",
       "passed": true,
-      "latencyMs": 0.019
+      "latencyMs": 0.0243
     },
     {
       "group": "regression",
@@ -424,7 +424,7 @@
       "refused": true,
       "outcome": "correct-refusal",
       "passed": true,
-      "latencyMs": 0.0238
+      "latencyMs": 0.0275
     },
     {
       "group": "paraphrase",
@@ -441,7 +441,7 @@
       "refused": true,
       "outcome": "false-refusal",
       "passed": false,
-      "latencyMs": 0.0128
+      "latencyMs": 0.0144
     },
     {
       "group": "paraphrase",
@@ -458,7 +458,7 @@
       "refused": true,
       "outcome": "false-refusal",
       "passed": false,
-      "latencyMs": 0.0286
+      "latencyMs": 0.0306
     }
   ]
 }
