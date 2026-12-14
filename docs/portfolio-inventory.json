@@ -1,0 +1,540 @@
+[
+  {
+    "path": "/",
+    "http": 200,
+    "title": "品牌網站設計\n企業系統開發",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works",
+    "http": 200,
+    "title": "全端開發與自動化案例",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/showcase?lang=zh-Hant",
+    "http": 200,
+    "title": "六個產業 一頁說清楚",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/onepage/beauty",
+    "http": 200,
+    "title": "先了解膚況 再安排適合的照護",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/onepage/clinic",
+    "http": 200,
+    "title": "從理解開始安心完成每一次治療",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/onepage/restaurant",
+    "http": 200,
+    "title": "一席之間嚐見火候與季節",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/onepage/construction",
+    "http": 200,
+    "title": "從現勘到收尾把設計確實做出來",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/onepage/manufacturing",
+    "http": 200,
+    "title": "從圖面到量產每一道公差都有依據",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/onepage/saas",
+    "http": 200,
+    "title": "把分散流程收進同一個營運工作台",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/servicedesk",
+    "http": 200,
+    "href": "/studio/work/servicedesk.webp",
+    "screenshot": {
+      "path": "/studio/work/servicedesk.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "報修與售後服務管理",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/studio/work/servicedesk.webp",
+    "http": 200,
+    "title": "Existing screenshot",
+    "size": [
+      1200,
+      800
+    ],
+    "errors": []
+  },
+  {
+    "path": "/works/watchtower",
+    "http": 200,
+    "href": "/studio/work/watchtower.webp",
+    "screenshot": {
+      "path": "/studio/work/watchtower.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "網站異動與通知管理",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/studio/work/watchtower.webp",
+    "http": 200,
+    "title": "Existing screenshot",
+    "size": [
+      1200,
+      800
+    ],
+    "errors": []
+  },
+  {
+    "path": "/works/docops",
+    "http": 200,
+    "href": "/studio/work/docops.webp",
+    "screenshot": {
+      "path": "/studio/work/docops.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "公司文件與知識搜尋",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/studio/work/docops.webp",
+    "http": 200,
+    "title": "Existing screenshot",
+    "size": [
+      1200,
+      800
+    ],
+    "errors": []
+  },
+  {
+    "path": "/works/flowdesk",
+    "http": 200,
+    "href": "/studio/work/flowdesk.webp",
+    "screenshot": {
+      "path": "/studio/work/flowdesk.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "企業流程自動化",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/studio/work/flowdesk.webp",
+    "http": 200,
+    "title": "Existing screenshot",
+    "size": [
+      1200,
+      800
+    ],
+    "errors": []
+  },
+  {
+    "path": "/works/fieldops",
+    "http": 200,
+    "href": "/studio/work/fieldops.webp",
+    "screenshot": {
+      "path": "/studio/work/fieldops.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "現場派工與完工管理",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/studio/work/fieldops.webp",
+    "http": 200,
+    "title": "Existing screenshot",
+    "size": [
+      1200,
+      800
+    ],
+    "errors": []
+  },
+  {
+    "path": "/works/bookcrm",
+    "http": 200,
+    "href": "/works/bookcrm/app/customer?lang=zh-Hant",
+    "screenshot": {
+      "path": "/studio/work/bookcrm-v2.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "美容預約與客戶管理",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/bookcrm/app/customer?lang=zh-Hant",
+    "http": 200,
+    "title": "把一次預約，\n好好接起來。",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/quoteflow",
+    "http": 200,
+    "href": "/works/quoteflow/app/sales?lang=zh-Hant",
+    "screenshot": {
+      "path": "/studio/work/quoteflow-v2.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "報價與成交管理",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/quoteflow/app/sales?lang=zh-Hant",
+    "http": 200,
+    "title": "下一份報價，\n從這裡成交。",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/floworder",
+    "http": 200,
+    "href": "/works/floworder/app/customer?lang=zh-Hant",
+    "screenshot": {
+      "path": "/studio/work/floworder.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "批發訂單與庫存管理",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/floworder/app/customer?lang=zh-Hant",
+    "http": 200,
+    "title": "照平常的方式，傳一句話就好",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/wholesale-ordering",
+    "http": 200,
+    "href": "/demo/wholesale-ordering?lang=zh-Hant",
+    "screenshot": {
+      "path": "/studio/work/wholesale-ordering.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "批發訂貨流程",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/wholesale-ordering?lang=zh-Hant",
+    "http": 200,
+    "title": "批發訂貨系統",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/buildflow",
+    "http": 200,
+    "href": "/demo/buildflow?lang=zh-Hant",
+    "screenshot": {
+      "path": "/studio/work/buildflow.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "工程案件與進度管理",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/buildflow?lang=zh-Hant",
+    "http": 200,
+    "title": "工程案件管理",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/rag-consultant",
+    "http": 200,
+    "href": "/demo/rag-consultant?lang=zh-Hant",
+    "screenshot": {
+      "path": "/studio/work/rag-consultant.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "AI 文件問答與來源查詢",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/rag-consultant?lang=zh-Hant",
+    "http": 200,
+    "title": "差旅規定查詢",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/line-bot",
+    "http": 200,
+    "href": "/works/quoteflow/app/line?lang=zh-Hant",
+    "screenshot": {
+      "path": "/studio/work/linebot.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "LINE 詢價與接待助手",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/quoteflow/app/line?lang=zh-Hant",
+    "http": 200,
+    "title": "從詢價到報價草稿",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/restaurant-ordering",
+    "http": 200,
+    "href": "/demo/restaurant-ordering?lang=zh-Hant",
+    "screenshot": {
+      "path": "/studio/work/restaurant-ordering.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "餐飲點餐與廚房控單",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/restaurant-ordering?lang=zh-Hant",
+    "http": 200,
+    "title": "餐廳點餐系統",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/analytics-dashboard",
+    "http": 200,
+    "href": "/demo/analytics-dashboard?lang=zh-Hant",
+    "screenshot": {
+      "path": "/studio/work/analytics-dashboard.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "網站成效與詢問來源",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/analytics-dashboard?lang=zh-Hant",
+    "http": 200,
+    "title": "廣告成效看板",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/ai-tech-quest",
+    "http": 200,
+    "href": "/demo/ai-customer-support?lang=zh-Hant",
+    "screenshot": {
+      "path": "/studio/work/ai-tech-quest.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "AI 客服互動實驗",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/ai-customer-support?lang=zh-Hant",
+    "http": 200,
+    "title": "AI 客服技術實驗",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/luluface",
+    "http": 200,
+    "href": "/demo/luluface?lang=zh-Hant",
+    "screenshot": {
+      "path": "/studio/work/luluface.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "美容品牌與服務網站",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/luluface?lang=zh-Hant",
+    "http": 200,
+    "title": "LULUFACE 護膚網站",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/morie",
+    "http": 200,
+    "href": "/demo/morie?lang=zh-Hant",
+    "screenshot": {
+      "path": "/studio/work/morie.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "生活選品品牌網站",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/morie?lang=zh-Hant",
+    "http": 200,
+    "title": "讓日常\n循著植物\n慢下來",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/xinjiang",
+    "http": 200,
+    "href": "/demo/xinjiang?lang=zh-Hant",
+    "screenshot": {
+      "path": "/studio/work/xinjiang-v2.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "鑫匠工程的手機詢價動線",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/xinjiang?lang=zh-Hant",
+    "http": 200,
+    "title": "鑫匠",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/biomed-brand-site",
+    "http": 200,
+    "href": "/demo/biomed-brand-site?lang=zh-Hant",
+    "screenshot": {
+      "path": "/studio/work/biomed-brand-site.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "生醫品牌形象網站",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/biomed-brand-site?lang=zh-Hant",
+    "http": 200,
+    "title": "讓醫療專業被清楚理解",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/ecommerce-platform-redesign",
+    "http": 200,
+    "href": "/demo/commerce-platform?lang=zh-Hant",
+    "screenshot": {
+      "path": "/studio/work/commerce-platform.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "電商購物體驗整理",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/commerce-platform?lang=zh-Hant",
+    "http": 200,
+    "title": "讓日常\n循著植物\n慢下來",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/commercial-visual",
+    "http": 200,
+    "href": "/demo/commercial-visual?lang=zh-Hant",
+    "screenshot": {
+      "path": "/studio/work/commercial-visual.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "品牌廣告與社群視覺",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/commercial-visual?lang=zh-Hant",
+    "http": 200,
+    "title": "商業視覺設計",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/ai-audit",
+    "http": 200,
+    "href": "/demo/ai-audit?lang=zh-Hant",
+    "screenshot": {
+      "path": "/studio/work/ai-audit.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "網站健檢報告概念",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/ai-audit?lang=zh-Hant",
+    "http": 200,
+    "title": "網站健檢助手",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/api-automation",
+    "http": 200,
+    "href": "/demo/api-automation?lang=zh-Hant",
+    "screenshot": {
+      "path": "/studio/work/api-automation.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "訂單自動同步概念",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/api-automation?lang=zh-Hant",
+    "http": 200,
+    "title": "訂單自動同步",
+    "overflow": 0,
+    "errors": []
+  }
+]

@@ -1,0 +1,138 @@
+{
+  "runner": "pnpm.cmd exec turbo run <task> --continue --concurrency=3 --output-logs=errors-only",
+  "count": "Turbo tasks including upstream dependencies and cache hits",
+  "phases": [
+    {
+      "phase": "P0",
+      "tasks": [
+        {
+          "task": "lint",
+          "passed": 22,
+          "total": 22,
+          "cached": 19,
+          "time": "7.012s"
+        },
+        {
+          "task": "typecheck",
+          "passed": 23,
+          "total": 23,
+          "cached": 19,
+          "time": "9.78s"
+        },
+        {
+          "task": "test",
+          "passed": 21,
+          "total": 21,
+          "cached": 18,
+          "time": "2.699s"
+        },
+        {
+          "task": "build",
+          "passed": 19,
+          "total": 19,
+          "cached": 17,
+          "time": "7.989s"
+        }
+      ]
+    },
+    {
+      "phase": "P1",
+      "tasks": [
+        {
+          "task": "lint",
+          "passed": 22,
+          "total": 22,
+          "cached": 19,
+          "time": "6.843s"
+        },
+        {
+          "task": "typecheck",
+          "passed": 23,
+          "total": 23,
+          "cached": 19,
+          "time": "10.501s"
+        },
+        {
+          "task": "test",
+          "passed": 21,
+          "total": 21,
+          "cached": 18,
+          "time": "2.682s"
+        },
+        {
+          "task": "build",
+          "passed": 19,
+          "total": 19,
+          "cached": 17,
+          "time": "8.21s"
+        }
+      ]
+    },
+    {
+      "phase": "P2",
+      "tasks": [
+        {
+          "task": "lint",
+          "passed": 22,
+          "total": 22,
+          "cached": 20,
+          "time": "6.877s"
+        },
+        {
+          "task": "typecheck",
+          "passed": 23,
+          "total": 23,
+          "cached": 21,
+          "time": "2.436s"
+        },
+        {
+          "task": "test",
+          "passed": 22,
+          "total": 22,
+          "cached": 20,
+          "time": "2.233s"
+        },
+        {
+          "task": "build",
+          "passed": 19,
+          "total": 19,
+          "cached": 17,
+          "time": "15.058s"
+        }
+      ]
+    },
+    {
+      "phase": "Final verification",
+      "tasks": [
+        {
+          "task": "lint",
+          "passed": 22,
+          "total": 22,
+          "cached": 20,
+          "time": "6.714s"
+        },
+        {
+          "task": "typecheck",
+          "passed": 23,
+          "total": 23,
+          "cached": 21,
+          "time": "2.44s"
+        },
+        {
+          "task": "test",
+          "passed": 22,
+          "total": 22,
+          "cached": 20,
+          "time": "2.255s"
+        },
+        {
+          "task": "build",
+          "passed": 19,
+          "total": 19,
+          "cached": 17,
+          "time": "8.364s"
+        }
+      ]
+    }
+  ]
+}

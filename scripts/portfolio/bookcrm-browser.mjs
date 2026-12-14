@@ -1,11 +1,25 @@
 import assert from "node:assert/strict"
 import { randomUUID } from "node:crypto"
 import { writeFile } from "node:fs/promises"
+import { setTimeout as delay } from "node:timers/promises"
 import { chromium, request } from "playwright"
 
 const origin = "http://127.0.0.1:5173"
 const browser = await chromium.launch({ channel:process.env.BROWSER_CHANNEL || "chrome" })
 const results = []
+// A transient Windows sharing error on a report must not replay a reservation or debit.
+async function saveEvidence(path, data) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await writeFile(path, data)
+      return
+    } catch (error) {
+      if (process.platform !== "win32" || attempt >= 4 || error.syscall !== "open" ||
+          !["EBUSY", "EPERM", "UNKNOWN"].includes(error.code)) throw error
+      await delay(200 * 2 ** attempt)
+    }
+  }
+}
 const click = (root, name) => root.getByRole("button", {name,exact:true}).click()
 const role = (page,name) => page.getByRole("link", {name,exact:true}).click()
 const field = (page,label) => page.getByLabel(label)
@@ -86,7 +100,7 @@ async function run(width, height, suffix) {
       await verify("conflict")
       if (width < 500) {
         await page.getByRole("alert").filter({hasText:"剛被預約"}).scrollIntoViewIfNeeded()
-        await page.screenshot({path:"docs/bookcrm-conflict.png"})
+        await saveEvidence("docs/bookcrm-conflict.png", await page.screenshot())
       }
     } finally { await second.dispose() }
 
@@ -122,7 +136,7 @@ async function run(width, height, suffix) {
     await verify("manager")
     report.history=transitions
     await card.evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}))
-    await page.screenshot({path:"docs/bookcrm-"+suffix+".png"})
+    await saveEvidence("docs/bookcrm-"+suffix+".png", await page.screenshot())
     await role(page,"顧客")
     await page.getByRole("tab",{name:"套票"}).click()
     await page.reload()
@@ -142,5 +156,5 @@ async function run(width, height, suffix) {
 try {
   await run(1366,930,"desktop")
   await run(390,844,"mobile")
-  await writeFile("docs/bookcrm-browser.json",JSON.stringify({origin,capturedAt:new Date().toISOString(),results},null,2)+"\n")
+  await saveEvidence("docs/bookcrm-browser.json",JSON.stringify({origin,capturedAt:new Date().toISOString(),results},null,2)+"\n")
 } finally { await browser.close() }

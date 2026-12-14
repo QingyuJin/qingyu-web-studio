@@ -1,0 +1,540 @@
+[
+  {
+    "path": "/?lang=en",
+    "http": 200,
+    "title": "Brand website design\nBusiness software",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works?lang=en",
+    "http": 200,
+    "title": "Full-stack development and automation",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/showcase?lang=en",
+    "http": 200,
+    "title": "Six industries One clear page",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/onepage/beauty?lang=en",
+    "http": 200,
+    "title": "Understand the skin before choosing care",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/onepage/clinic?lang=en",
+    "http": 200,
+    "title": "Understand first then begin treatment with confidence",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/onepage/restaurant?lang=en",
+    "http": 200,
+    "title": "Fire season and craft at one table",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/onepage/construction?lang=en",
+    "http": 200,
+    "title": "Build the plan from survey to handover",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/onepage/manufacturing?lang=en",
+    "http": 200,
+    "title": "Every tolerance has a clear basis",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/onepage/saas?lang=en",
+    "http": 200,
+    "title": "Bring scattered work into one operating space",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/servicedesk?lang=en",
+    "http": 200,
+    "href": "/studio/work/servicedesk.webp",
+    "screenshot": {
+      "path": "/studio/work/servicedesk.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "Repair warranty and service history in one place",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/studio/work/servicedesk.webp",
+    "http": 200,
+    "title": "Existing screenshot",
+    "size": [
+      1200,
+      800
+    ],
+    "errors": []
+  },
+  {
+    "path": "/works/watchtower?lang=en",
+    "http": 200,
+    "href": "/studio/work/watchtower.webp",
+    "screenshot": {
+      "path": "/studio/work/watchtower.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "Get notified only when something changes",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/studio/work/watchtower.webp",
+    "http": 200,
+    "title": "Existing screenshot",
+    "size": [
+      1200,
+      800
+    ],
+    "errors": []
+  },
+  {
+    "path": "/works/docops?lang=en",
+    "http": 200,
+    "href": "/studio/work/docops.webp",
+    "screenshot": {
+      "path": "/studio/work/docops.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "Ask company files and verify the source",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/studio/work/docops.webp",
+    "http": 200,
+    "title": "Existing screenshot",
+    "size": [
+      1200,
+      800
+    ],
+    "errors": []
+  },
+  {
+    "path": "/works/flowdesk?lang=en",
+    "http": 200,
+    "href": "/studio/work/flowdesk.webp",
+    "screenshot": {
+      "path": "/studio/work/flowdesk.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "Prepare repeat work for review",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/studio/work/flowdesk.webp",
+    "http": 200,
+    "title": "Existing screenshot",
+    "size": [
+      1200,
+      800
+    ],
+    "errors": []
+  },
+  {
+    "path": "/works/fieldops?lang=en",
+    "http": 200,
+    "href": "/studio/work/fieldops.webp",
+    "screenshot": {
+      "path": "/studio/work/fieldops.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "Dispatch records and signoff in one flow",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/studio/work/fieldops.webp",
+    "http": 200,
+    "title": "Existing screenshot",
+    "size": [
+      1200,
+      800
+    ],
+    "errors": []
+  },
+  {
+    "path": "/works/bookcrm?lang=en",
+    "http": 200,
+    "href": "/works/bookcrm/app/customer?lang=en",
+    "screenshot": {
+      "path": "/studio/work/bookcrm-v2.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "One slot for one booking across three roles",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/bookcrm/app/customer?lang=en",
+    "http": 200,
+    "title": "把一次預約，\n好好接起來。",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/quoteflow?lang=en",
+    "http": 200,
+    "href": "/works/quoteflow/app/sales?lang=en",
+    "screenshot": {
+      "path": "/studio/work/quoteflow-v2.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "Confirm the current version of a revised quote",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/quoteflow/app/sales?lang=en",
+    "http": 200,
+    "title": "下一份報價，\n從這裡成交。",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/floworder?lang=en",
+    "http": 200,
+    "href": "/works/floworder/app/customer?lang=en",
+    "screenshot": {
+      "path": "/studio/work/floworder.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "Turn order messages into trackable work",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/floworder/app/customer?lang=en",
+    "http": 200,
+    "title": "照平常的方式，傳一句話就好",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/wholesale-ordering?lang=en",
+    "http": 200,
+    "href": "/demo/wholesale-ordering?lang=en",
+    "screenshot": {
+      "path": "/studio/work/wholesale-ordering.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "Ordering shipping and monthly billing in one flow",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/wholesale-ordering?lang=en",
+    "http": 200,
+    "title": "Wholesale Orders",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/buildflow?lang=en",
+    "http": 200,
+    "href": "/demo/buildflow?lang=en",
+    "screenshot": {
+      "path": "/studio/work/buildflow.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "Inquiries dispatch and field progress in one place",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/buildflow?lang=en",
+    "http": 200,
+    "title": "Project Tracking",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/rag-consultant?lang=en",
+    "http": 200,
+    "href": "/demo/rag-consultant?lang=en",
+    "screenshot": {
+      "path": "/studio/work/rag-consultant.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "Ask company files and see the source",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/rag-consultant?lang=en",
+    "http": 200,
+    "title": "Travel policy desk",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/line-bot?lang=en",
+    "http": 200,
+    "href": "/works/quoteflow/app/line?lang=en",
+    "screenshot": {
+      "path": "/studio/work/linebot.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "From a signed LINE event to one quote draft",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/quoteflow/app/line?lang=en",
+    "http": 200,
+    "title": "From inquiry to draft quote",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/restaurant-ordering?lang=en",
+    "http": 200,
+    "href": "/demo/restaurant-ordering?lang=en",
+    "screenshot": {
+      "path": "/studio/work/restaurant-ordering.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "Customer orders reach the kitchen at once",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/restaurant-ordering?lang=en",
+    "http": 200,
+    "title": "Restaurant Orders",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/analytics-dashboard?lang=en",
+    "http": 200,
+    "href": "/demo/analytics-dashboard?lang=en",
+    "screenshot": {
+      "path": "/studio/work/analytics-dashboard.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "See where traffic and inquiries come from",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/analytics-dashboard?lang=en",
+    "http": 200,
+    "title": "Ad Results",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/ai-tech-quest?lang=en",
+    "http": 200,
+    "href": "/demo/ai-customer-support?lang=en",
+    "screenshot": {
+      "path": "/studio/work/ai-tech-quest.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "Test evidence lookup and human review",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/ai-customer-support?lang=en",
+    "http": 200,
+    "title": "AI Support Lab",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/luluface?lang=en",
+    "http": 200,
+    "href": "/demo/luluface?lang=en",
+    "screenshot": {
+      "path": "/studio/work/luluface.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "Beauty website concept",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/luluface?lang=en",
+    "http": 200,
+    "title": "LULUFACE Skincare Website",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/morie?lang=en",
+    "http": 200,
+    "href": "/demo/morie?lang=en",
+    "screenshot": {
+      "path": "/studio/work/morie.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "Lifestyle curation and branded commerce",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/morie?lang=en",
+    "http": 200,
+    "title": "Slow down\nwith\nnature",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/xinjiang?lang=en",
+    "http": 200,
+    "href": "/demo/xinjiang?lang=en",
+    "screenshot": {
+      "path": "/studio/work/xinjiang-v2.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "Pingtung renovation work and online inquiry",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/xinjiang?lang=en",
+    "http": 200,
+    "title": "鑫匠",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/biomed-brand-site?lang=en",
+    "http": 200,
+    "href": "/demo/biomed-brand-site?lang=en",
+    "screenshot": {
+      "path": "/studio/work/biomed-brand-site.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "Professional content with a trusted brand image",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/biomed-brand-site?lang=en",
+    "http": 200,
+    "title": "Make medical expertise clear",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/ecommerce-platform-redesign?lang=en",
+    "http": 200,
+    "href": "/demo/commerce-platform?lang=en",
+    "screenshot": {
+      "path": "/studio/work/commerce-platform.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "Clear categories and a smoother mobile shopping flow",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/commerce-platform?lang=en",
+    "http": 200,
+    "title": "Slow down\nwith\nnature",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/commercial-visual?lang=en",
+    "http": 200,
+    "href": "/demo/commercial-visual?lang=en",
+    "screenshot": {
+      "path": "/studio/work/commercial-visual.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "Campaign and social visual direction",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/commercial-visual?lang=en",
+    "http": 200,
+    "title": "Commercial visuals",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/ai-audit?lang=en",
+    "http": 200,
+    "href": "/demo/ai-audit?lang=en",
+    "screenshot": {
+      "path": "/studio/work/ai-audit.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "Find the website changes worth doing first",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/ai-audit?lang=en",
+    "http": 200,
+    "title": "Website Check",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/works/api-automation?lang=en",
+    "http": 200,
+    "href": "/demo/api-automation?lang=en",
+    "screenshot": {
+      "path": "/studio/work/api-automation.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "title": "Create records and alerts after form submission",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "path": "/demo/api-automation?lang=en",
+    "http": 200,
+    "title": "Order Sync",
+    "overflow": 0,
+    "errors": []
+  }
+]

@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-14T12:39:09.697Z",
+  "capturedAt": "2026-12-14T12:59:27.582Z",
   "origin": "http://127.0.0.1:5173",
   "checks": [
     "Role credentials and the separate launcher are HttpOnly",
