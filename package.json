@@ -7,6 +7,8 @@
     "node": ">=22.14.0"
   },
   "scripts": {
+    "portfolio:demo": "node scripts/portfolio/local.mjs",
+    "portfolio:verify": "node scripts/portfolio/verify.mjs",
     "build": "turbo run build",
     "dev": "turbo run dev --parallel",
     "dev:web": "pnpm --filter @qingyu/web dev",

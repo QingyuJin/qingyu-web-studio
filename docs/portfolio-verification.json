@@ -1,0 +1,134 @@
+{
+  "started": "2026-12-14T13:15:57.084Z",
+  "flags": [
+    "--edge",
+    "--history"
+  ],
+  "origin": "http://127.0.0.1:5173",
+  "node": "v24.15.0",
+  "checks": [
+    {
+      "name": "lint",
+      "exitCode": 0,
+      "ms": 7308
+    },
+    {
+      "name": "typecheck",
+      "exitCode": 0,
+      "ms": 2676
+    },
+    {
+      "name": "test",
+      "exitCode": 0,
+      "ms": 2661
+    },
+    {
+      "name": "build",
+      "exitCode": 0,
+      "ms": 9769
+    },
+    {
+      "name": "database",
+      "exitCode": 0,
+      "ms": 3942
+    },
+    {
+      "name": "secondary-sql",
+      "exitCode": 0,
+      "ms": 3659
+    },
+    {
+      "name": "test_portfolio",
+      "exitCode": 0,
+      "ms": 1050
+    },
+    {
+      "name": "portfolio_eval",
+      "exitCode": 0,
+      "ms": 354
+    },
+    {
+      "name": "quoteflow-http",
+      "exitCode": 0,
+      "ms": 1224
+    },
+    {
+      "name": "bookcrm-http",
+      "exitCode": 0,
+      "ms": 823
+    },
+    {
+      "name": "line-http",
+      "exitCode": 0,
+      "ms": 1280
+    },
+    {
+      "name": "quoteflow-browser",
+      "exitCode": 0,
+      "ms": 9446
+    },
+    {
+      "name": "bookcrm-browser",
+      "exitCode": 0,
+      "ms": 7013
+    },
+    {
+      "name": "line-browser",
+      "exitCode": 0,
+      "ms": 9045
+    },
+    {
+      "name": "cases-browser",
+      "exitCode": 0,
+      "ms": 6545
+    },
+    {
+      "name": "rag-browser",
+      "exitCode": 0,
+      "ms": 11234
+    },
+    {
+      "name": "xinjiang-browser",
+      "exitCode": 0,
+      "ms": 8222
+    },
+    {
+      "name": "morie-browser",
+      "exitCode": 0,
+      "ms": 17477
+    },
+    {
+      "name": "showcase-browser",
+      "exitCode": 0,
+      "ms": 13224
+    },
+    {
+      "name": "secondary-browser",
+      "exitCode": 0,
+      "ms": 9945
+    },
+    {
+      "name": "metadata",
+      "exitCode": 0,
+      "ms": 18414
+    },
+    {
+      "name": "viewports",
+      "exitCode": 0,
+      "ms": 16723
+    },
+    {
+      "name": "inventory",
+      "exitCode": 0,
+      "ms": 21101
+    },
+    {
+      "name": "inventory-en",
+      "exitCode": 0,
+      "ms": 20306
+    }
+  ],
+  "finished": "2026-12-14T13:19:25.014Z",
+  "passed": true,
+  "failed": []
+}

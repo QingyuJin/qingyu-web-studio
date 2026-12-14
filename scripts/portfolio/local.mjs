@@ -65,6 +65,8 @@ const gateway = createServer(async (req,res)=>{
 })
 process.on('SIGINT',()=>stop())
 process.on('SIGTERM',()=>stop())
+// When started by verify.mjs, release the disposable database even if the parent exits.
+if (process.send) process.on('disconnect',()=>stop())
 try {
   const rest=process.env.POSTGREST_BIN || resolve('node_modules/.portfolio/postgrest.exe')
   if(!existsSync(rest)) throw Error('Install PostgREST first. See docs/portfolio-upgrade.md')
