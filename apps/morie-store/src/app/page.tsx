@@ -53,7 +53,7 @@ export default function HomePage() {
 
       <section className="brand-quote"><MotionReveal><blockquote>{t("「好的照料不是改變你，")}<br />{t("而是讓你更靠近原來的自己。」")}</blockquote><cite>{t("— MORIÉ FORMULATION NOTE 01")}</cite></MotionReveal></section>
 
-      <section className="services"><div className="service"><Truck size={20} strokeWidth={1.3} /><h3>{t("滿額免運")}</h3><p>{t("全台單筆消費滿 NT$2,200，享標準配送免運。")}</p></div><div className="service"><MessageCircleMore size={20} strokeWidth={1.3} /><h3>{t("配方諮詢")}</h3><p>{t("由門市夥伴依膚況、氣味偏好與生活節奏提供建議。")}</p></div><div className="service"><Gift size={20} strokeWidth={1.3} /><h3>{t("克制包裝")}</h3><p>{t("免費以再生棉紙包裝，亦可留下贈禮短箋。")}</p></div><div className="service"><Leaf size={20} strokeWidth={1.3} /><h3>{t("安心試用")}</h3><p>{t("每筆訂單可選擇兩款體驗包，找到更適合的日常。")}</p></div></section>
+      <section className="services"><div className="service"><Truck size={20} strokeWidth={1.3} /><h3>{t("滿額免運")} · {t("模擬優惠")}</h3><p>{t("全台單筆消費滿 NT$2,200，享標準配送免運。")}</p></div><div className="service"><MessageCircleMore size={20} strokeWidth={1.3} /><h3>{t("配方諮詢")}</h3><p>{t("由門市夥伴依膚況、氣味偏好與生活節奏提供建議。")}</p></div><div className="service"><Gift size={20} strokeWidth={1.3} /><h3>{t("克制包裝")}</h3><p>{t("免費以再生棉紙包裝，亦可留下贈禮短箋。")}</p></div><div className="service"><Leaf size={20} strokeWidth={1.3} /><h3>{t("安心試用")}</h3><p>{t("每筆訂單可選擇兩款體驗包，找到更適合的日常。")}</p></div></section>
     </>
   );
 }

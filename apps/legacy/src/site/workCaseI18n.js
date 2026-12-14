@@ -23,10 +23,10 @@ const workCases = {
     [["探索商品", "加入購物車", "完成模擬結帳"], ["Explore products", "Add to bag", "Try demo checkout"], ["商品を探す", "カートに追加", "模擬購入を試す"], ["상품 탐색", "장바구니 담기", "모의 결제 체험"]],
     [["品牌與商品頁", "搜尋 篩選與購物車", "模擬結帳與門市資訊"], ["Brand and product pages", "Search filters and bag", "Demo checkout and store details"], ["ブランドと商品ページ", "検索 絞り込み カート", "模擬購入と店舗情報"], ["브랜드와 상품 페이지", "검색 필터 장바구니", "모의 결제와 매장 안내"]],
     {
-      approach: "I kept product options and bag feedback next to the product photo so customers can inspect their choice before checkout.",
+        approach: "I kept options beside the product photo. The browser saves each product and option together, checks sample stock and recalculates the total. This lets a buyer recover from an error without a payment provider.",
       check: {
-        "zh-Hant": "核對選項、數量與小計。結帳為模擬，不會付款或下單。",
-        en: "Match the selected option, quantity and subtotal. Checkout is simulated and creates no charge or order.",
+          "zh-Hant": "選擇規格、修改數量，再重新整理核對金額。試著超過庫存，並從結帳失敗返回。促銷和結帳皆為模擬，不收卡號或下單。",
+          en: "Change the quantity and reload to check the subtotal. Try exceeding stock and returning from a checkout error. Offers and checkout are simulated. No card details or real orders are collected.",
       },
     },
   ),

@@ -4,6 +4,22 @@ import { contentMessages } from "./contentMessages"
 // Source copy remains the stable key so filters and stored carts never change with language.
 // Columns are English Japanese Korean and an optional concise Chinese override.
 const rows = `
+請先選擇容量。|Please choose a size|容量を選択してください|용량을 선택하세요
+請選擇一個規格|Choose a size|容量を選択|용량 선택
+已售完|Sold out|売り切れ|품절
+模擬庫存，還可加入 {0} 件|Demo stock · {0} more available|デモ在庫・あと{0}点追加できます|데모 재고 · {0}개 더 담을 수 있어요
+此規格庫存不足，已保留原數量。|Stock limit reached. Your quantity is unchanged.|在庫不足のため数量を変更できません|재고 부족으로 기존 수량을 유지했어요
+已依目前庫存更新購物袋。|Bag updated to match available stock|在庫に合わせてバッグを更新しました|현재 재고에 맞춰 쇼핑백을 수정했어요
+模擬優惠|Demo offer|特典デモ|모의 할인
+使用範例資料，不需輸入個資或付款資料。|Sample details only. No personal or payment information needed.|サンプルのため個人情報や決済情報は不要です|예시로 진행하며 개인정보와 결제 정보는 필요 없어요
+示範地址 · 台北市範例路 1 號|Sample address · 1 Example Road, Taipei|住所例・台北市サンプル路1号|예시 주소 · 타이베이시 예시로 1
+模擬一次付款失敗|Simulate one failed payment|決済失敗を一度試す|결제 실패 한 번 체험
+購物袋已變更，請重新核對金額。|Your bag changed. Please check the new total.|バッグが変更されました。合計をご確認ください|쇼핑백 금액을 다시 확인하세요
+模擬付款失敗。已保留購物袋，可返回修改或重試。|Simulated payment failed. Your bag is saved. Edit it or retry.|デモ決済に失敗しました。バッグに戻るか再試行してください|모의 결제 실패. 쇼핑백을 수정하거나 다시 시도하세요
+返回購物袋|Return to bag|バッグへ戻る|쇼핑백으로 돌아가기
+模擬處理中…|Processing demo…|デモ処理中…|데모 처리 중…
+重試模擬付款|Retry demo payment|デモ決済を再試行|모의 결제 재시도
+修改購物袋|Edit bag|バッグを編集|쇼핑백 수정
 選擇語言|Language|言語|언어
 我的帳戶|My account|マイアカウント|내 계정
 模擬結帳|Demo checkout|購入デモ|결제 데모
@@ -67,7 +83,7 @@ MORIÉ 植萃保養瓶器系列|MORIÉ botanical collection|MORIÉ 植物由来�
 而是讓你更靠近原來的自己。」|closer to yourself|寄り添うケア|일상 케어|讓你更靠近自己
 — MORIÉ FORMULATION NOTE 01|MORIÉ formula note 01|MORIÉ 処方ノート 01|MORIÉ 배합 노트 01|MORIÉ 配方筆記 01
 滿額免運|Free shipping|送料無料|무료 배송
-全台單筆消費滿 NT$2,200，享標準配送免運。|Free Taiwan shipping over NT$2,200|台湾内はNT$2,200以上で送料無料|대만 내 NT$2,200 이상 무료 배송|全台滿 NT$2,200 免運
+全台單筆消費滿 NT$2,200，享標準配送免運。|Free Taiwan shipping from NT$2,200|台湾内はNT$2,200以上で送料無料|대만 내 NT$2,200 이상 무료 배송|全台滿 NT$2,200 免運
 配方諮詢|Care advice|ケアの相談|제품 상담
 由門市夥伴依膚況、氣味偏好與生活節奏提供建議。|Advice for your skin and scent preferences|肌と香りの好みに合わせたご提案|피부와 향 취향에 맞춘 안내|依膚況與氣味偏好提供建議
 克制包裝|Simple wrapping|簡素な包装|간결한 포장
@@ -142,9 +158,6 @@ MORIÉ ACCOUNT|MORIÉ account|MORIÉ アカウント|MORIÉ 계정|MORIÉ 帳戶
 請選擇縣市|Choose a city|市を選択|도시를 선택하세요
 請填寫鄉鎮市區|Enter a district|地区を入力|구역을 입력하세요
 請填寫完整地址|Enter a complete address|住所を最後まで入力|전체 주소를 입력하세요
-請輸入 16 碼測試卡號|Enter 16 test digits|テスト用の16桁を入力|테스트용 숫자 16자리 입력
-格式為 MM/YY|Use MM/YY|MM/YY形式で入力|MM/YY 형식으로 입력
-請輸入 3 碼安全碼|Enter 3 test digits|テスト用の3桁を入力|테스트용 숫자 3자리 입력
 ORDER DEMONSTRATION COMPLETE|Demo complete|デモ完了|데모 완료|展示完成
 謝謝你，這段購物旅程已完成。|Your demo order is complete|注文デモが完了しました|주문 데모를 완료했어요|購物體驗已完成
 模擬訂單|Demo order|デモ注文|데모 주문
@@ -175,10 +188,6 @@ SECURE DEMO CHECKOUT|Demo checkout|購入デモ|결제 데모|結帳展示
 鄉鎮市區|District|地区|구역
 街道與門牌|Street address|番地までの住所|상세 주소
 模擬付款|Test payment|テスト決済|테스트 결제
-此處僅展示付款介面，不會傳送或儲存任何卡片資料。可輸入任意 16 碼完成測試。|Use test digits only no card data is sent or stored|テスト用の数字のみ入力 カード情報は送信も保存もされません|테스트 숫자만 입력하세요 카드 정보는 전송하거나 저장하지 않아요|請使用測試數字 不會傳送或儲存卡片資料
-卡片號碼|Test card number|テストカード番号|테스트 카드 번호
-有效期限|Expiry|有効期限|유효기간
-安全碼|Security code|セキュリティコード|보안 코드
 完成模擬訂單 ·|Complete demo order|デモ注文を完了|데모 주문 완료|完成模擬訂單
 點擊後僅建立前端完成畫面，不會產生實際交易。|Demo only no real transaction|デモのみで実際の取引はありません|데모이며 실제 거래는 발생하지 않아요|展示流程 不會產生實際交易
 訂單摘要|Order summary|注文内容|주문 요약
@@ -280,7 +289,7 @@ MORIÉ FORMULA|MORIÉ formula|MORIÉ の処方|MORIÉ 배합|MORIÉ 配方
 {0} 項結果|{0} results|{0}件|{0}개 결과
 沒有相符結果|No results|見つかりません|검색 결과가 없어요
 試試「草本」、「保濕」或「香氛」。|Try herbal hydration or fragrance|ハーブや保湿や香りで検索|허브나 보습 또는 향수로 검색|試試草本 保濕或香氛
-全台配送滿 NT$2,200 免運|Free Taiwan shipping over NT$2,200|台湾内はNT$2,200以上で送料無料|대만 내 NT$2,200 이상 무료 배송
+全台配送滿 NT$2,200 免運|Free Taiwan shipping from NT$2,200|台湾内はNT$2,200以上で送料無料|대만 내 NT$2,200 이상 무료 배송
 預約門市香氣諮詢|Explore our stores|店舗を見る|매장 둘러보기|查看門市諮詢
 開啟選單|Open menu|メニューを開く|메뉴 열기
 主要導覽|Main navigation|メインメニュー|주 메뉴
@@ -310,7 +319,7 @@ MORIÉ FORMULA|MORIÉ formula|MORIÉ の処方|MORIÉ 배합|MORIÉ 配方
 聯絡|Contact|連絡先|연락처
 台灣 · NT$ · 繁體中文|Taiwan NT$ English|台湾 NT$ 日本語|대만 NT$ 한국어
 僅供品牌設計提案與電商流程展示|Brand concept and shopping demo|ブランド提案と購入体験のデモ|브랜드 콘셉트 및 쇼핑 데모
-品牌概念展示 商店 門市 優惠與聯絡資料皆為示意|Concept demo with sample stores offers and contacts|店舗と特典と連絡先は展示用の架空情報です|매장과 혜택과 연락처는 데모용 가상 정보입니다|品牌概念展示 所有商店與聯絡資訊均為示意
+品牌概念展示 商店 門市 優惠與聯絡資料皆為示意|Concept demo with sample stores offers and contacts|店舗と特典と連絡先は展示用の架空情報です|매장과 혜택과 연락처는 데모용 가상 정보입니다|概念商店 · 門市、優惠與結帳皆為模擬
 台北|Taipei|台北|타이베이
 台中|Taichung|台中|타이중
 高雄|Kaohsiung|高雄|가오슝

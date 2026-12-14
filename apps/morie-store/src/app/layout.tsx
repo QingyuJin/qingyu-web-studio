@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: brand.description,
   keywords: ["MORIÉ", "植萃保養", "台灣保養品牌", "香氛", "植物配方"],
   robots: { index: false, follow: true },
-  alternates: { canonical: "https://www.qingyuweb.com/works/ecommerce-platform-redesign" },
+  alternates: { canonical: "/works/morie" },
   openGraph: {
     type: "website",
     locale: "zh_TW",

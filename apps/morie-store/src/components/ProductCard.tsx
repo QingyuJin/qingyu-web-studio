@@ -45,9 +45,9 @@ export function ProductCard({ product, priority = false }: { product: Product; p
         </div>
         <button
           type="button"
-          onClick={() => addItem(product, firstSize.label, firstSize.price)}
+          onClick={() => addItem(product, firstSize.label)}
           className="quick-add"
-          aria-label={t("快速加入{0}", [product.name])}
+          aria-label={t("快速加入{0}", [t(product.name) + " " + t(firstSize.label)])}
         >
           <Plus size={16} />
           <span>{t("加入")}</span>

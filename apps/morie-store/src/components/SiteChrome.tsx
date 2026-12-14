@@ -5,9 +5,10 @@ import Link from "@/components/LocaleLink";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, ChevronRight, MapPin, Menu, Minus, Plus, Search, ShoppingBag, UserRound, X } from "lucide-react";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { brand, navigation } from "@/data/brand";
 import { formatPrice, products } from "@/data/products";
+import { orderTotals } from "@/store/cart-rules";
 import { useCartStore } from "@/store/cart-store";
 import { Newsletter } from "./Newsletter";
 
@@ -19,29 +20,55 @@ const megaGroups = [
 
 function CartDrawer() {
   const t = useCopy();
-  const { items, isOpen, closeCart, updateQuantity, removeItem, hydrated } = useCartStore();
-  const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const { items, isOpen, closeCart, updateQuantity, removeItem, hydrated, notice } = useCartStore();
+  const drawer = useRef<HTMLElement>(null);
+  const { subtotal } = orderTotals(items, brand.shippingThreshold, "home");
   const remaining = Math.max(brand.shippingThreshold - subtotal, 0);
   const progress = Math.min((subtotal / brand.shippingThreshold) * 100, 100);
 
   useEffect(() => {
-    document.body.classList.toggle("lock-scroll", isOpen);
-    return () => document.body.classList.remove("lock-scroll");
-  }, [isOpen]);
+    if (!isOpen) return;
+    const previous = document.activeElement;
+    const panel = drawer.current;
+    document.body.classList.add("lock-scroll");
+    panel?.querySelector("button")?.focus({ preventScroll: true });
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeCart();
+        return;
+      }
+      if (event.key !== "Tab" || !panel) return;
+      const controls = panel.querySelectorAll<HTMLElement>("a[href],button:not(:disabled)");
+      const first = controls[0], last = controls[controls.length - 1];
+      const boundary = event.shiftKey ? first : last;
+      if (!panel.contains(document.activeElement) || document.activeElement === boundary) {
+        event.preventDefault();
+        (event.shiftKey ? last : first)?.focus();
+      }
+    }
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.classList.remove("lock-scroll");
+      document.removeEventListener("keydown", onKey);
+      if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
+    };
+  }, [isOpen, closeCart]);
 
   return (
     <AnimatePresence>
       {isOpen && (
         <>
-          <motion.button className="drawer-backdrop" aria-label={t("關閉購物袋")} onClick={closeCart} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
-          <motion.aside className="cart-drawer" role="dialog" aria-modal="true" aria-label={t("購物袋")} initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
+          <motion.button tabIndex={-1} aria-hidden="true" className="drawer-backdrop" onClick={closeCart} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
+          <motion.aside ref={drawer} className="cart-drawer" role="dialog" aria-modal="true" aria-label={t("購物袋")} initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
             <header className="drawer-header">
               <div><p className="eyebrow">{t("你的選擇")}</p><h2 className="font-display text-3xl">{t("購物袋")}</h2></div>
               <button type="button" onClick={closeCart} aria-label={t("關閉購物袋")}><X size={22} /></button>
             </header>
             <div className="shipping-meter">
-              <p>{remaining > 0 ? t("再添 {0} 即享免運", [formatPrice(remaining)]) : t("已達免運門檻")}</p>
+              <p aria-live="polite">{t("模擬優惠")} · {remaining > 0 ? t("再添 {0} 即享免運", [formatPrice(remaining)]) : t("已達免運門檻")}</p>
               <div><span style={{ width: `${progress}%` }} /></div>
+              {notice && <p role="alert" className="bag-warning">{t(notice)}</p>}
             </div>
             <div className="cart-items">
               {!hydrated ? <p className="empty-note">{t("正在整理你的選擇…")}</p> : items.length === 0 ? (
@@ -59,7 +86,7 @@ function CartDrawer() {
                 </div>
               ))}
             </div>
-            {items.length > 0 && <footer className="cart-footer"><div className="flex justify-between font-medium"><span>{t("小計")}</span><span>{t(formatPrice(subtotal))}</span></div><p className="mt-2 text-xs text-ink/55">{t("運費將於下一步依配送方式計算。")}</p><Link href="/checkout" onClick={closeCart} className="button-solid mt-5">{t("前往模擬結帳")}<ChevronRight size={16} /></Link></footer>}
+            {items.length > 0 && <footer className="cart-footer"><div className="flex justify-between font-medium"><span>{t("小計")}</span><span aria-live="polite">{formatPrice(subtotal)}</span></div><p className="mt-2 text-xs text-ink/55">{t("運費將於下一步依配送方式計算。")}</p><Link href="/checkout" onClick={closeCart} className="button-solid mt-5">{t("前往模擬結帳")}<ChevronRight size={16} /></Link></footer>}
           </motion.aside>
         </>
       )}
@@ -109,7 +136,7 @@ function Header() {
   }, []);
   return (
     <>
-      <div className="announcement"><span>{t("全台配送滿 NT$2,200 免運")}</span><Link href="/stores">{t("預約門市香氣諮詢")}</Link></div>
+      <div className="announcement"><span>{t("模擬優惠")} · {t("全台配送滿 NT$2,200 免運")}</span><Link href="/stores">{t("預約門市香氣諮詢")}</Link></div>
       <header className={`site-header ${scrolled ? "site-header-scrolled" : ""}`}>
         <div className="header-main">
           <button type="button" className="mobile-only" onClick={() => setMobileOpen(true)} aria-label={t("開啟選單")}><Menu size={22} /></button>

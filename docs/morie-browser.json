@@ -1,0 +1,61 @@
+{
+  "origin": "http://127.0.0.1:5173",
+  "capturedAt": "2026-12-14T12:57:59.948Z",
+  "results": [
+    {
+      "width": 1366,
+      "height": 930,
+      "locale": "en",
+      "interaction": "keyboard",
+      "states": [
+        "empty bag, no checkout",
+        "Tab and Shift+Tab wrap inside bag, Escape returns focus",
+        "size required, 200 mL × 2 = NT$3,560, third unit blocked",
+        "reload retains bag, delivery NT$1,880, pickup NT$1,780, no personal/payment inputs",
+        "pending submit disabled, simulated failure, back to bag, retry, receipt, reload empty",
+        "empty checkout leads to catalog, 200 mL toner disabled"
+      ],
+      "overflow": {
+        "case": 0,
+        "shop": 0,
+        "missingSize": 0,
+        "stockLimit": 0,
+        "checkout": 0,
+        "failure": 0,
+        "success": 0,
+        "emptyCheckout": 0,
+        "soldOut": 0
+      },
+      "errors": [],
+      "writes": [],
+      "demoCanonical": "https://www.qingyuweb.com/works/morie"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "locale": "zh-Hant",
+      "interaction": "touch",
+      "states": [
+        "empty bag, no checkout",
+        "size required, 200 mL × 2 = NT$3,560, third unit blocked",
+        "reload retains bag, delivery NT$1,880, pickup NT$1,780, no personal/payment inputs",
+        "pending submit disabled, simulated failure, back to bag, retry, receipt, reload empty",
+        "empty checkout leads to catalog, 200 mL toner disabled"
+      ],
+      "overflow": {
+        "case": 0,
+        "shop": 0,
+        "missingSize": 0,
+        "stockLimit": 0,
+        "checkout": 0,
+        "failure": 0,
+        "success": 0,
+        "emptyCheckout": 0,
+        "soldOut": 0
+      },
+      "errors": [],
+      "writes": [],
+      "demoCanonical": "https://www.qingyuweb.com/works/morie"
+    }
+  ]
+}

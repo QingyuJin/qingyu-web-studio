@@ -6,7 +6,7 @@ export type Product = {
   aroma: "草本" | "木質" | "柑橘" | "花香" | "無香";
   skinType: "全膚質" | "乾性" | "混合性" | "敏感性" | "不適用";
   price: number;
-  sizes: { label: string; price: number }[];
+  sizes: { label: string; price: number; stock: number }[];
   summary: string;
   description: string;
   texture: string;
@@ -31,7 +31,7 @@ export const products: Product[] = [
     aroma: "草本",
     skinType: "全膚質",
     price: 1180,
-    sizes: [{ label: "100 mL", price: 1180 }, { label: "200 mL", price: 1780 }],
+    sizes: [{ label: "100 mL", price: 1180, stock: 3 }, { label: "200 mL", price: 1780, stock: 2 }],
     summary: "低泡沫、清爽而不帶走肌膚原有水分。",
     description: "以山胡椒葉、茶籽與胺基酸潔淨因子調和，洗去一日塵囂，留下微微濕潤的乾淨觸感。",
     texture: "透明凝露，細緻低泡",
@@ -51,7 +51,7 @@ export const products: Product[] = [
     aroma: "柑橘",
     skinType: "混合性",
     price: 1380,
-    sizes: [{ label: "100 mL", price: 1380 }, { label: "200 mL", price: 1980 }],
+    sizes: [{ label: "100 mL", price: 1380, stock: 3 }, { label: "200 mL", price: 1980, stock: 0 }],
     summary: "為洗後肌膚補回水分，平衡表層觸感。",
     description: "橙花水與白柳樹皮共同帶來清新收斂感，適合潮濕氣候下的早晚調理。",
     texture: "水感，迅速吸收",
@@ -70,7 +70,7 @@ export const products: Product[] = [
     aroma: "無香",
     skinType: "敏感性",
     price: 2380,
-    sizes: [{ label: "30 mL", price: 2380 }, { label: "60 mL", price: 3980 }],
+    sizes: [{ label: "30 mL", price: 2380, stock: 3 }, { label: "60 mL", price: 3980, stock: 2 }],
     summary: "在夜色裡，讓乾燥與疲倦慢慢退去。",
     description: "以神經醯胺、角鯊烷與台灣紅藜萃取構成輕盈修護網，陪伴肌膚度過安靜夜晚。",
     texture: "輕柔乳狀精華",
@@ -90,7 +90,7 @@ export const products: Product[] = [
     aroma: "花香",
     skinType: "乾性",
     price: 1980,
-    sizes: [{ label: "50 mL", price: 1980 }],
+    sizes: [{ label: "50 mL", price: 1980, stock: 5 }],
     summary: "豐潤卻不厚重，為乾燥肌膚覆上一層柔軟。",
     description: "山茶籽油與燕麥脂質帶來綿長滋潤，尾韻是一絲野薑花與潮濕木質。",
     texture: "豐潤霜體，柔滑收尾",
@@ -109,7 +109,7 @@ export const products: Product[] = [
     aroma: "木質",
     skinType: "全膚質",
     price: 780,
-    sizes: [{ label: "50 mL", price: 780 }, { label: "100 mL", price: 1180 }],
+    sizes: [{ label: "50 mL", price: 780, stock: 6 }, { label: "100 mL", price: 1180, stock: 3 }],
     summary: "滋養雙手，留下檜木與香根草的安定氣息。",
     description: "為頻繁清潔後的雙手而作，揉合米糠油與植物蠟，吸收後不留黏膩。",
     texture: "柔潤膏霜，乾爽收尾",
@@ -129,7 +129,7 @@ export const products: Product[] = [
     aroma: "草本",
     skinType: "全膚質",
     price: 1280,
-    sizes: [{ label: "250 mL", price: 1280 }, { label: "500 mL", price: 1880 }],
+    sizes: [{ label: "250 mL", price: 1280, stock: 4 }, { label: "500 mL", price: 1880, stock: 2 }],
     summary: "以溫和泡沫清潔，喚醒潮濕山徑般的氣息。",
     description: "紫蘇、馬告與雪松構成清朗草本調，適合晨間淋浴或漫長一日之後。",
     texture: "流動凝露，柔細泡沫",
@@ -148,7 +148,7 @@ export const products: Product[] = [
     aroma: "木質",
     skinType: "不適用",
     price: 3680,
-    sizes: [{ label: "50 mL", price: 3680 }],
+    sizes: [{ label: "50 mL", price: 3680, stock: 1 }],
     summary: "檜木、岩蘭草與焚香，在皮膚上留下緩慢回聲。",
     description: "不是一座具體的森林，而是記憶中雨停後的深色木門與溫熱石階。",
     texture: "淡香精噴霧",
@@ -168,7 +168,7 @@ export const products: Product[] = [
     aroma: "柑橘",
     skinType: "不適用",
     price: 1480,
-    sizes: [{ label: "100 mL", price: 1480 }],
+    sizes: [{ label: "100 mL", price: 1480, stock: 4 }],
     summary: "青柚、月桂與舊木，為空間留下一段清醒停頓。",
     description: "適合工作桌、玄關或入夜前的房間，三至四次按壓即可轉換空氣的章節。",
     texture: "細緻霧化噴霧",
@@ -187,7 +187,7 @@ export const products: Product[] = [
     aroma: "草本",
     skinType: "全膚質",
     price: 2180,
-    sizes: [{ label: "四件組", price: 2180 }],
+    sizes: [{ label: "四件組", price: 2180, stock: 3 }],
     summary: "把熟悉的潔淨、調理與滋養，收進旅途。",
     description: "內含潔顏露、調理液、夜間精華與護手霜旅行容量，裝入可重複使用的棉麻袋。",
     texture: "旅行容量組合",
@@ -206,7 +206,7 @@ export const products: Product[] = [
     aroma: "木質",
     skinType: "全膚質",
     price: 2880,
-    sizes: [{ label: "三件組", price: 2880 }],
+    sizes: [{ label: "三件組", price: 2880, stock: 2 }],
     summary: "以冬至為題，獻給願意與時間和解的人。",
     description: "集合護手霜、室內芳香噴霧與限定香氛油，使用再生棉紙與植物染布包裝。",
     texture: "季節限定組合",
