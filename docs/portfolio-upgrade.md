@@ -4,6 +4,20 @@
 
 [繁中入口](http://127.0.0.1:5173/works?lang=zh-Hant) · [English portfolio](http://127.0.0.1:5173/works?lang=en) · [展示空間](http://127.0.0.1:5173/showcase?lang=zh-Hant)
 
+## 快速驗收
+
+依下方重跑步驟安裝相依套件與 PostgREST 後，在工作樹根目錄執行以下命令。完整驗收需要空的本機連接埠。它會建置、開臨時服務、跑測試並關閉自己啟動的服務，不呼叫公開網址。
+
+```powershell
+pnpm.cmd portfolio:verify
+pnpm.cmd portfolio:demo
+```
+
+第一條會寫 [整合驗收結果](portfolio-verification.json)，第二條啟動可操作的本機展示。已有展示服務時，在另一個終端機使用 `pnpm.cmd portfolio:verify --running`，沿用既有本機展示，略過建置，寫到 `docs/portfolio-running.json`。驗收指令會更新報告及部分截圖。
+
+- `00109f4` 新增一鍵驗收。這次實際執行 `pnpm.cmd portfolio:verify --edge --history`，24 個步驟全數通過，臨時服務在驗收後自動關閉。上述兩個額外選項需要 Microsoft Edge 和指定的舊 Git 物件。自動化流程見 scripts/portfolio/verify.mjs。除了明列的舊版 SQL 外，測試都針對此分支。
+- `1cd59bd` 新增 `node scripts/portfolio/review.mjs`，用本機測試結果產生可離線開啟的英文單檔 `dist/Qingyu-Web-Portfolio.html`。它包含五個自主或模擬作品、可展開的 HTTP 或檢索案例、錄影與英文字幕。離線以 1360 和 390 px 檢查章節導覽、圖片、播放、字幕與版面，未請求外部資源。這是供閱覽的附件，操作及寫入測試仍使用本機服務。沒有加入客戶照片、真實聯絡資料、專案原始碼或測試帳號。產物在忽略的 dist 目錄，程式可重新產生。
+
 ## 乾淨基線
 
 1. `git status --short --branch` 確認工作樹乾淨。Vite + React Router 的 apps/legacy 負責網域與案例，Vercel rewrite 導向另建置的 Next apps/web 及 Nest apps/api，Supabase PostgreSQL 負責交易。MORIÉ 由 Next 靜態輸出。沒有另建網站。
@@ -44,7 +58,8 @@ node scripts/portfolio/line-http.mjs
 node scripts/portfolio/line-browser.mjs
 node scripts/portfolio/cases-browser.mjs
 python3.12.exe -B apps/legacy/rag-engine/qingyu-rag/test_portfolio.py -v
-python3.12.exe -B apps/legacy/rag-engine/qingyu-rag/portfolio_eval.py
+python3.12.exe -B apps/legacy/rag-engine/qingyu-rag/portfolio_eval.py --original --strict
+python3.12.exe -B apps/legacy/rag-engine/qingyu-rag/portfolio_eval.py --strict
 node scripts/portfolio/rag-browser.mjs
 node scripts/portfolio/xinjiang-browser.mjs
 node scripts/portfolio/morie-browser.mjs
@@ -72,8 +87,15 @@ node --use-system-ca scripts/portfolio/metadata.mjs --public
 | P1 | 22/22 | 23/23 | 21/21 | 19/19 |
 | P2 含錄影播放器 | 22/22 | 23/23 | 22/22 | 19/19 |
 | 交付前複驗 | 22/22 | 23/23 | 22/22 | 19/19 |
+| WebKit 本機相容性修正 | 22/22 | 23/23 | 22/22 | 19/19 |
 
-`1b45acd` 補上 scripts/portfolio/database.mjs 和 inventory.mjs 的明細輸出。[目前 180 項 SQL 斷言](sql-current.json) 在 PGlite 重跑。38 組 HTTP 情境使用本機 PostgreSQL 17.12 及 PostgREST 16.8，包含並行請求。桌機與手機寬度使用 Chrome 的獨立瀏覽器情境，未用實機。檢視各批完整檔案清單用 `git show --stat <commit>`。
+`1b45acd` 補上 scripts/portfolio/database.mjs 和 inventory.mjs 的明細輸出。[目前 180 項 SQL 斷言](sql-current.json) 在 PGlite 重跑。41 組業務 HTTP 情境使用本機 PostgreSQL 17.12 及 PostgREST 16.8，包含並行請求。桌機與手機寬度使用 Chrome 的獨立瀏覽器情境，未用實機。檢視各批完整檔案清單用 `git show --stat <commit>`。
+
+### 跨瀏覽器複驗
+
+`e1daf72` · apps/legacy/vite.config.js、scripts/portfolio/{preview-http,viewports}.mjs。WebKit 首次開啟本機 QuoteFlow 時持續等待，原因是 HTTP 預覽資源被升級為 HTTPS。本機代理只在 127.0.0.1:5173 的 HTTP 模式處理這個差異。執行 `node scripts/portfolio/preview-http.mjs` 驗證 Next 本身仍回傳原設定，QuoteFlow、BookCRM 和 LINE 相關頁面其餘指令均未變更。[三頁比較](preview-http.json)
+
+[Edge](viewports.json) 和 [Playwright WebKit](viewports-webkit.json) 各跑英文桌機及繁中手機寬度，從索引開啟六個主要案例和 Demo，逐卡進入六個一頁式的主要連結，另走 MORIÉ 結帳失敗及重試。共 108 處無水平溢出。Edge 桌機以 Tab 巡覽，Windows WebKit 的桌機連結由測試先聚焦後按 Enter。這些結果不代表實機 Safari、讀屏器或所有業務 API 已在 WebKit 完整驗收。[操作、安裝與限制](viewports.md)
 
 ## P0 · 可驗收流程
 
@@ -107,7 +129,7 @@ stateDiagram-v2
 
 ### 03 [LINE 接待](http://127.0.0.1:5173/works/line-bot?lang=en)
 
-`a921bde` · **事件回放，尚未實機串接**。apps/api/src/quoteflow/line-replay*、apps/web/app/works/quoteflow/app/line、apps/legacy/api/line-webhook.js、SQL 及自動化腳本。Nest 原始位元組驗簽、202612140003 案件佇列、Next 的 app/line 與既有對話樣板分開。不同事件同文仍各自排隊，重送去重。人員補全並核准才執行 QuoteFlow 建稿。失敗回滾部分資料並留待重試。驗簽 5 項、SQL 17 項、[HTTP 12 組](line-http.json)、[桌機與手機](line-browser.json) 通過。無頻道憑證、真人帳號、推播及自動寄件。[操作與交接](line-replay.md)
+`a921bde`、`06d9aca` · **事件回放，尚未實機串接**。apps/api/src/quoteflow/line-replay*、apps/web/app/works/quoteflow/app/line、apps/legacy/api/line-webhook.js、SQL 及自動化腳本。Nest 原始位元組驗簽、202612140003 案件佇列、Next 的 app/line 與既有對話樣板分開。不同事件同文仍各自排隊，重送去重。人員補全並核准才執行 QuoteFlow 建稿。失敗回滾部分資料並留待重試。驗簽 5 項、SQL 17 項、[HTTP 15 組](line-http.json)、[桌機與手機](line-browser.json) 通過。同一分頁重設後佇列清空，舊簽章回 401。相同事件 ID 在新工作區重新簽署、人工核准後有獨立草稿。無頻道憑證、真人帳號、推播及自動寄件。[操作與交接](line-replay.md)
 
 ### 索引與案例
 
@@ -117,12 +139,13 @@ stateDiagram-v2
 
 ### 04 [文件問答](http://127.0.0.1:5173/works/rag-consultant?lang=en)
 
-`5643b56`、`6eaa3cb` · apps/legacy/rag-engine/qingyu-rag/portfolio*、src/site/DocumentSearch*、DemoExperience、scripts/portfolio/rag-browser.mjs 及本機代理。
+`5643b56`、`6eaa3cb`、`dcfade4` · apps/legacy/rag-engine/qingyu-rag/portfolio*、src/site/DocumentSearch*、DemoExperience、scripts/portfolio/rag-browser.mjs 及本機代理。
 
 為了辨識同名文件版本與無依據回答，沿用庫內分段器和 SQLite 文件版本庫。未在可核對的程式找到獨立 Qingyu LLM Platform，未重建平台。啟動匯入六份自製中英文文本共十二段，查詢先選版本，再檢索及摘錄原文，引用可點回段落。只有本機動態查詢，保留[固定問答示範](http://127.0.0.1:5173/demo/rag-consultant?sample=1&lang=en)。不接付費模型，未評估生成模型、向量檢索及大量文件。
 
-- Python 6/6。中英文兩寬共八次瀏覽器提問，查核版本、多來源、拒答、等待和 503 後重試。[重跑](rag-local.md) · [瀏覽器](rag-browser.json)
-- [逐題評測](rag-evaluation.json) 24/26，答對 15、正確拒答 9、誤拒 2。兩題分別把住宿上限改問「住一宿可以拿回多少錢」及用英文詢問報銷所需證明。未能匹配同義詞，沒有回傳引用。每題含預期段落、實際引用與程序內延遲。預設回歸組 24 題全過，探索題也列入總分。`--strict` 對全 26 題設門檻，目前會失敗。
+- Python 9/9。中英文兩寬共十次瀏覽器提問，包含以輸入框送出原先誤拒的兩題，查核版本、多來源、拒答、等待和 503 後重試。[重跑](rag-local.md) · [瀏覽器](rag-browser.json)
+- [修正前](rag-evaluation-before.json) 24/26，兩題分別把住宿上限改問「住一宿可以拿回多少錢」及用英文詢問報銷所需證明。修正詞組正規化後，[原 26 題](rag-evaluation-original.json) 全數通過，題目、文件與標籤未放寬。瀏覽器實際輸入原先誤拒的兩個問題，答案均逐字對應指定段落。
+- [擴充嚴格評測](rag-evaluation.json) 46/46。27 題正確引用、19 題正確拒答。每題含預期段落、實際引用、結果與程序內延遲。對未知文件或任意口語的準確率仍未知。
 
 ### 05 [鑫匠工程](http://127.0.0.1:5173/works/xinjiang?lang=en)
 
@@ -142,7 +165,9 @@ stateDiagram-v2
 
 `2129754` · apps/legacy/src/onepage 的共用模板、導覽與焦點、onepageData、scripts/portfolio/showcase-browser.mjs。美容、牙醫、餐飲、室內工程、製造、軟體共用驗證。11 項模板單測，兩語系 × 兩尺寸 × 六卡共 24 組通過。35 張圖片均可解碼，CTA 鍵盤可達，指向正確案例或保留來源的空白表單，未發出非 GET 請求。[對應表](showcase-checks.md) · [瀏覽器](showcase-verification.json)
 
-`95ca8b4` · workCatalog、scripts/portfolio/secondary-browser.mjs。FlowOrder 保留人工核單扣庫的獨特路徑，把舊標籤修為規則解析。桌機及手機核對庫存 47 → 44 箱、稽核事件及顧客重新整理後同筆訂單。FlowDesk、DocOps、ServiceDesk、FieldOps、Watchtower 僅驗證既有截圖可載入及放大，未實測其後端。未上架或重疊功能保留在原處。[用途及重疊](secondary-works.md) · [結果](secondary-browser.json)
+`95ca8b4` · workCatalog、scripts/portfolio/secondary-browser.mjs。FlowOrder 保留人工核單扣庫的獨特路徑，把舊標籤修為規則解析。桌機及手機核對庫存 47 → 44 箱、稽核事件及顧客重新整理後同筆訂單。FlowDesk、DocOps、ServiceDesk、FieldOps、Watchtower 僅驗證既有截圖可載入及放大，未啟動其原服務。未上架或重疊功能保留在原處。[用途及重疊](secondary-works.md) · [結果](secondary-browser.json)
+
+`599fe23` 以 scripts/portfolio/secondary-sql.mjs 離線讀取固定舊版的虛構沙盒。FieldOps 62/62、ServiceDesk 85/85 項 pgTAP 通過，見[額外 SQL 結果](secondary-sql.json)。這 147 項另計，沒有啟動舊網站或對外服務。
 
 [繁中](portfolio-inventory.json) 及 [英文](portfolio-inventory-en.json) 各 55 個入口。手機寬度 390 px 逐案比對按鈕目標、截圖路徑、解碼尺寸與協作說明，兩語系共 110 次檢查。每組含 23 個案例、18 個操作或示範入口、5 個截圖入口、六套一頁式與三個索引。除本機 FlowOrder 啟動所需的建立展示工作區請求，只允許本站 GET。入口載入不等同逐項業務驗收。
 
@@ -151,4 +176,4 @@ stateDiagram-v2
 `2129754` · apps/legacy/index.html、src/site/Seo、studioContent、OnePageHub、scripts/prerender-meta.mjs、vite.config.js、public/og、scripts/portfolio/{metadata,social-card}.mjs。Vite 預覽優先讀取各路由的預渲染 HTML，建置排除兩份既有客戶原始檔，與 .vercelignore 一致。已確認來源資料夾仍在且 dist/beauty-preview/client-originals 不存在。
 
 - [正式站 GET 紀錄](metadata-public.json) 只查 [首頁](https://www.qingyuweb.com/)、[作品](https://www.qingyuweb.com/works) 和 [指定展示網址](https://www.qingyuweb.com/showcase?lang=zh-Hant)。前兩頁共用 12 月版 1200 × 630 PNG。本分支沿用原工作區與線上 SHA-256 完全一致的公開圖。展示空間的 canonical 為不帶預設語系的 /showcase，og:image 和 twitter:image 皆指美容圖，宣告 1200 × 630，實際為 1672 × 941。
-- [本機 26/26](metadata-local.json) 包含上述三頁及 23 個案例。查原始 HTML、React 渲染、canonical、OG 與 Twitter 圖片網址，實際解碼圖片核對尺寸及雜湊。展示空間改用[六套模板合圖](../apps/legacy/public/og/showcase-six.png)，1200 × 630。沒有查 Threads 快取或發文預覽。沒有變更正式站，沒有外部預覽網址。
+- [本機 26/26](metadata-local.json) 包含上述三頁及 23 個案例。查原始 HTML、React 渲染、canonical、OG 與 Twitter 圖片網址，實際解碼圖片核對尺寸及雜湊。展示空間改用[六套模板合圖](../apps/legacy/public/og/showcase-six.png)，1200 × 630。沒有查 Threads 快取或發文預覽。未修改正式站。唯讀查詢 Vercel 時，這個分支的既有 preview 筆數為 0，交付連結限本機。

@@ -133,6 +133,39 @@
           "time": "8.364s"
         }
       ]
+    },
+    {
+      "phase": "WebKit preview compatibility",
+      "tasks": [
+        {
+          "task": "lint",
+          "passed": 22,
+          "total": 22,
+          "cached": 21,
+          "time": "9.298s"
+        },
+        {
+          "task": "typecheck",
+          "passed": 23,
+          "total": 23,
+          "cached": 22,
+          "time": "2.973s"
+        },
+        {
+          "task": "test",
+          "passed": 22,
+          "total": 22,
+          "cached": 21,
+          "time": "2.297s"
+        },
+        {
+          "task": "build",
+          "passed": 19,
+          "total": 19,
+          "cached": 18,
+          "time": "1.938s"
+        }
+      ]
     }
   ]
 }
