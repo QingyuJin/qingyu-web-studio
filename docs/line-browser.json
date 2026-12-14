@@ -1,0 +1,37 @@
+{
+  "origin": "http://127.0.0.1:5173",
+  "results": [
+    {
+      "width": 1366,
+      "lang": "zh-Hant",
+      "overflow": {
+        "case": 0,
+        "empty": 0,
+        "inbox": 0,
+        "failure": 0,
+        "drafts": 0,
+        "quote": 0
+      },
+      "rowsAfterRedelivery": 1,
+      "failedReviewRetained": true,
+      "distinctDrafts": 2,
+      "total": 9450
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "overflow": {
+        "case": 0,
+        "empty": 0,
+        "inbox": 0,
+        "failure": 0,
+        "drafts": 0,
+        "quote": 0
+      },
+      "rowsAfterRedelivery": 1,
+      "failedReviewRetained": true,
+      "distinctDrafts": 2,
+      "total": 9450
+    }
+  ]
+}

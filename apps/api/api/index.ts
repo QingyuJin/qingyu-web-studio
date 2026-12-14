@@ -1,4 +1,5 @@
 import "reflect-metadata";
+import { useLineRawBody } from "../dist/quoteflow/line-replay.js";
 import { NestFactory } from "@nestjs/core";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import type { ApiEnvironment } from "@qingyu/config/api";
@@ -14,6 +15,7 @@ let serverPromise: Promise<ExpressApplication> | undefined;
 
 async function createServer(): Promise<ExpressApplication> {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, { bufferLogs: true });
+  useLineRawBody(app);
   app.useBodyParser("json", { limit: "3mb" });
   const logger = app.get(StructuredLogger);
   const environment = app.get<ApiEnvironment>(API_ENVIRONMENT);

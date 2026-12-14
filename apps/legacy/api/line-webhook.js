@@ -1,5 +1,8 @@
 import crypto from "node:crypto"
 
+// Legacy endpoint only. Portfolio replay uses the isolated QuoteFlow sandbox.
+export const config = { api: { bodyParser: false } }
+
 const MOCK_REPLY =
   "可以，我可以先幫你判斷適合網站、LINE Bot 還是小系統。你可以提供：產業、需要的功能、預算區間、希望上線時間。"
 
@@ -12,20 +15,19 @@ function safeModeStatus() {
 }
 
 async function readRawBody(req) {
-  if (typeof req.body === "string") return req.body
-  if (Buffer.isBuffer(req.body)) return req.body.toString("utf8")
-  if (req.body && typeof req.body === "object") return JSON.stringify(req.body)
+  if (Buffer.isBuffer(req.body)) return req.body
+  if (req.body !== undefined) return null
 
   const chunks = []
   for await (const chunk of req) {
     chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk))
   }
-  return Buffer.concat(chunks).toString("utf8")
+  return Buffer.concat(chunks)
 }
 
 function verifyLineSignature(rawBody, signature) {
   const secret = process.env.LINE_CHANNEL_SECRET
-  if (!secret || !signature) return false
+  if (!secret || !rawBody || typeof signature !== "string") return false
 
   const digest = crypto.createHmac("sha256", secret).update(rawBody).digest("base64")
   const signatureBuffer = Buffer.from(String(signature))
@@ -36,7 +38,7 @@ function verifyLineSignature(rawBody, signature) {
 
 function parseEvents(rawBody) {
   try {
-    const body = JSON.parse(rawBody)
+    const body = JSON.parse(rawBody.toString("utf8"))
     return Array.isArray(body.events) ? body.events : []
   } catch {
     return []

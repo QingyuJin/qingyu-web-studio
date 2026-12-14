@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
+import { useLocale } from "../i18n/LocaleContext"
 import { demoContactPath, getDemo } from "./demoRegistry"
 
 const DemoMissionContext = createContext(null)
@@ -120,13 +121,20 @@ export function useDemoMission() {
 }
 
 export function DemoRoleSelector() {
-  const { definition, chooseRole } = useDemoMission()
+  const { definition, chooseRole, slug } = useDemoMission()
+  const { locale } = useLocale()
   return (
     <main className="grid min-h-[calc(100svh-3rem)] place-items-center px-4 py-8 sm:px-6">
       <section className="w-full max-w-3xl rounded-[1.5rem] border border-[#d8d4ca] bg-[#fbfaf7] p-5 shadow-[0_28px_80px_rgba(16,28,28,.12)] sm:p-8">
         <p className="text-[11px] font-bold tracking-[.15em] text-[#48766c]">30 秒任務體驗</p>
         <h1 className="mt-3 font-['Noto_Serif_TC',serif] text-[clamp(1.8rem,5vw,2.65rem)] font-semibold tracking-[-.04em] text-[#13201f]">{definition.title}</h1>
         <p className="mt-4 max-w-xl text-[15px] font-medium leading-7 text-[#56635f] sm:text-base">{definition.problem}</p>
+        {slug === "linebot" && (
+          <a href={`/works/quoteflow/app/line?lang=${locale}`} className="mt-6 block rounded-2xl bg-[#173c37] p-5 text-white sm:p-6">
+            <span className="block text-sm font-bold text-[#c6e6d9]">{locale === "en" ? "Event replay · No live LINE connection" : "事件回放，尚未實機串接"}</span>
+            <span className="mt-2 block text-lg font-semibold">{locale === "en" ? "Review an inquiry and create a QuoteFlow draft →" : "回放詢價並核准建立 QuoteFlow 草稿 →"}</span>
+          </a>
+        )}
         <div className={`mt-7 grid gap-3 ${definition.roles.length > 1 ? "sm:grid-cols-2" : ""}`}>
           {definition.roles.map((role) => (
             <button key={role.id} type="button" onClick={() => chooseRole(role.id)} className="group min-h-28 rounded-2xl border border-[#d8d4ca] bg-white p-5 text-left transition hover:border-[#6a958a] hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-[#8cb8ad]/25">

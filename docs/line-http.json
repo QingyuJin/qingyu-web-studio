@@ -1,0 +1,17 @@
+{
+  "origin": "http://127.0.0.1:5173",
+  "checks": [
+    "Bad, absent and reserialized signatures leave an empty queue",
+    "Wrong role and wrong workspace rejected",
+    "Concurrent delivery and redelivery insert once",
+    "Identical text with distinct event IDs produces two inquiries",
+    "Incomplete review and premature retry create no drafts",
+    "Failure retained with approved data",
+    "Concurrent retries return one draft",
+    "Two concurrent approvals create one distinct draft for B",
+    "Redelivery after approval preserves attempts and both links",
+    "QuoteFlow draft A has reviewed data, one version and no sends",
+    "QuoteFlow draft B has reviewed data, one version and no sends",
+    "Exactly two LINE draft quotes in this workspace"
+  ]
+}

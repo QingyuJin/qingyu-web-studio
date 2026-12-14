@@ -1,4 +1,5 @@
 import "reflect-metadata";
+import { useLineRawBody } from "./quoteflow/line-replay.js";
 import { NestFactory } from "@nestjs/core";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
@@ -10,6 +11,7 @@ import { API_ENVIRONMENT } from "./environment.js";
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, { bufferLogs: true });
+  useLineRawBody(app);
   app.useBodyParser("json", { limit: "3mb" });
   const logger = app.get(StructuredLogger);
   const environment = app.get<ApiEnvironment>(API_ENVIRONMENT);
@@ -26,7 +28,7 @@ async function bootstrap(): Promise<void> {
     .build();
   SwaggerModule.setup("docs", app, SwaggerModule.createDocument(app, swaggerConfig));
 
-  await app.listen(environment.PORT, "0.0.0.0");
+  await app.listen(environment.PORT, process.env.PORTFOLIO_LOCAL === "1" ? "127.0.0.1" : "0.0.0.0");
   logger.log({ event: "api_started", port: environment.PORT }, "bootstrap");
 }
 

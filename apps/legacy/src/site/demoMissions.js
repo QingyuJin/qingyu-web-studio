@@ -33,11 +33,11 @@ export const demoMissions = {
   },
   linebot: {
     title: "LINE 詢價助手",
-    problem: "客戶不用等回覆 老闆也不會漏掉詢價",
+    problem: "可選擇回放簽章事件 或在下方體驗不寫入資料的對話樣板",
     duration: "約 40 秒",
     roles: [{
       id: "customer",
-      label: "你是來詢價的客戶",
+      label: "對話樣板 顧客視角 模擬",
       goal: "點一個問題開始詢問",
       steps: [
         { id: "choose-message", action: "choose-message", instruction: "點一個你想問的問題" },

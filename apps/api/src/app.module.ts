@@ -23,12 +23,13 @@ import { BookCrmService } from "./bookcrm/bookcrm.service.js";
 import { BookCrmJobsController, BookCrmNotifications } from "./bookcrm/bookcrm-notifications.js";
 
 import { QuoteFlowAccessGuard } from "./quoteflow/quoteflow-access.guard.js";
+import { LineReplayController } from "./quoteflow/line-replay.controller.js";
 import { QuoteFlowRepository } from "./quoteflow/quoteflow.repository.js";
 import { QuoteFlowService } from "./quoteflow/quoteflow.service.js";
 import { QuoteFlowController, QuoteFlowDemoController, QuoteFlowPublicController, QuoteFlowSessionController } from "./quoteflow/quoteflow.controller.js";
 
 @Module({
-  controllers: [QuoteFlowController, QuoteFlowDemoController, QuoteFlowPublicController, QuoteFlowSessionController, HealthController, InvitationsController, FlowOrderDemoController, FlowOrderSessionController, FlowOrderController, BookCrmDemoController, BookCrmSessionController, BookCrmController, BookCrmJobsController],
+  controllers: [LineReplayController, QuoteFlowController, QuoteFlowDemoController, QuoteFlowPublicController, QuoteFlowSessionController, HealthController, InvitationsController, FlowOrderDemoController, FlowOrderSessionController, FlowOrderController, BookCrmDemoController, BookCrmSessionController, BookCrmController, BookCrmJobsController],
   providers: [
     apiEnvironmentProvider,
     StructuredLogger,
