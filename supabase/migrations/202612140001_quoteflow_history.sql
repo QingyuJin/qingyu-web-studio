@@ -63,6 +63,9 @@ begin
     raise exception using errcode='PT409',message='QUOTEFLOW_VERSION_CONFLICT';
   end if;
   result:=private.quoteflow_public_action(token_digest,operation,payload);
+  if operation='accepted' then
+    select accepted_at into q.accepted_at from public.quoteflow_quotes where id=s.quote_id;
+  end if;
   return result || jsonb_build_object('accepted_at',q.accepted_at);
 end $$;
 revoke all on function public.quoteflow_public_action(text,text,jsonb) from public,anon,authenticated;
