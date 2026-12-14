@@ -1,0 +1,129 @@
+{
+  "origin": "http://127.0.0.1:5173",
+  "results": [
+    {
+      "width": 1366,
+      "lang": "en",
+      "screens": [
+        {
+          "slug": "flowdesk",
+          "image": "/studio/work/flowdesk.webp",
+          "dimensions": [
+            1200,
+            800
+          ],
+          "status": 200
+        },
+        {
+          "slug": "docops",
+          "image": "/studio/work/docops.webp",
+          "dimensions": [
+            1200,
+            800
+          ],
+          "status": 200
+        },
+        {
+          "slug": "servicedesk",
+          "image": "/studio/work/servicedesk.webp",
+          "dimensions": [
+            1200,
+            800
+          ],
+          "status": 200
+        },
+        {
+          "slug": "fieldops",
+          "image": "/studio/work/fieldops.webp",
+          "dimensions": [
+            1200,
+            800
+          ],
+          "status": 200
+        },
+        {
+          "slug": "watchtower",
+          "image": "/studio/work/watchtower.webp",
+          "dimensions": [
+            1200,
+            800
+          ],
+          "status": 200
+        }
+      ],
+      "floworder": {
+        "parsed": "CHKN-001 · 國產去骨雞腿排 · 10 kg／箱",
+        "units": 3,
+        "before": 47,
+        "after": 44,
+        "ordersBefore": 1,
+        "ordersAfter": 2,
+        "humanReviewRequired": true,
+        "auditEntry": true
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "lang": "zh-Hant",
+      "screens": [
+        {
+          "slug": "flowdesk",
+          "image": "/studio/work/flowdesk.webp",
+          "dimensions": [
+            1200,
+            800
+          ],
+          "status": 200
+        },
+        {
+          "slug": "docops",
+          "image": "/studio/work/docops.webp",
+          "dimensions": [
+            1200,
+            800
+          ],
+          "status": 200
+        },
+        {
+          "slug": "servicedesk",
+          "image": "/studio/work/servicedesk.webp",
+          "dimensions": [
+            1200,
+            800
+          ],
+          "status": 200
+        },
+        {
+          "slug": "fieldops",
+          "image": "/studio/work/fieldops.webp",
+          "dimensions": [
+            1200,
+            800
+          ],
+          "status": 200
+        },
+        {
+          "slug": "watchtower",
+          "image": "/studio/work/watchtower.webp",
+          "dimensions": [
+            1200,
+            800
+          ],
+          "status": 200
+        }
+      ],
+      "floworder": {
+        "parsed": "CHKN-001 · 國產去骨雞腿排 · 10 kg／箱",
+        "units": 3,
+        "before": 47,
+        "after": 44,
+        "ordersBefore": 1,
+        "ordersAfter": 2,
+        "humanReviewRequired": true,
+        "auditEntry": true
+      },
+      "errors": []
+    }
+  ]
+}
