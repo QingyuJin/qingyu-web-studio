@@ -1,4 +1,4 @@
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import ffmpeg from '@ffmpeg-installer/ffmpeg'
@@ -49,6 +49,8 @@ export async function record(page) {
       writeFileSync('docs/quoteflow.en.srt',subs.join('\n'))
       const r=spawnSync(ffmpeg.path,['-loglevel','error','-y','-f','concat','-i','clip.txt','-vf','fps=25','-c:v','libx264','-crf','19','-pix_fmt','yuv420p','-movflags','+faststart','-t','60',resolve('docs/quoteflow.mp4')],{cwd:dir,windowsHide:true,stdio:'inherit'})
       if(r.status!==0) throw Error('Video encoding failed')
+      copyFileSync('docs/quoteflow.mp4','apps/legacy/public/studio/work/quoteflow.mp4')
+      writeFileSync('apps/legacy/public/studio/work/quoteflow.en.vtt','WEBVTT\n\n'+subs.join('\n').replaceAll(',000','.000'))
     }
   }
 }

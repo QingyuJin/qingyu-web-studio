@@ -48,7 +48,23 @@ async function verifyIndex(locale, width) {
     assert.ok(image.width > 0 && image.height > 0)
     await page.keyboard.press("Escape")
     await page.locator("dialog[open]").waitFor({ state: "hidden" })
-    results.push({ locale, width, path: new URL(page.url()).pathname, href, image, overflow })
+    let playback
+    if (slug === "quoteflow") {
+      await page.locator(".qy-watch").click()
+      const player = page.locator("dialog[open] video")
+      await page.waitForFunction(() => {
+        const video = document.querySelector("dialog[open] video")
+        return video?.currentTime > 0 && video.textTracks[0]?.activeCues?.length > 0
+      }, null, { timeout: 8000 })
+      playback = await player.evaluate(v => ({
+        seconds: v.duration, language: v.textTracks[0].language, captions: v.textTracks[0].cues.length,
+        overflow: v.closest("dialog").scrollWidth - v.closest("dialog").clientWidth,
+      }))
+      assert.deepEqual(playback, { seconds: 60, language: "en", captions: 10, overflow: 0 })
+      await page.keyboard.press("Escape")
+      await page.waitForFunction(() => document.querySelector("video").paused)
+    }
+    results.push({ locale, width, path: new URL(page.url()).pathname, href, image, overflow, playback })
     await page.locator(".qy-case-hero>a").click()
     await page.locator(".qy-works-results").waitFor()
   }

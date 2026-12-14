@@ -928,6 +928,20 @@ body:has(.qy-studio) {
   color: #fff;
   border: 0;
 }
+.qy-case-aside .qy-watch {
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: start;
+  min-height: 44px;
+  cursor: pointer;
+}
+.qy-screenshot-dialog video {
+  display: block;
+  width: 100%;
+  max-height: calc(94dvh - 92px);
+  background: #141815;
+}
 .qy-screenshot-dialog img {
   width: 100%;
   min-width: 900px;

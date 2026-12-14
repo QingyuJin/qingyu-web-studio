@@ -17,12 +17,17 @@ export default function WorkCasePage({ slug: fixedSlug }) {
   const { locale } = useLocale()
   const source = studioWorks.find((item) => item.slug === (fixedSlug ?? params.slug))
   const dialog = useRef(null)
+  const player = useRef(null)
+  const clip = useRef(null)
   useEffect(() => {
     if (source) trackEvent("work_view", { work_slug: source.slug, evidence_type: source.evidence })
   }, [source])
   if (!source) return <NotFoundPage />
   const c = studioWords[locale] ?? studioWords["zh-Hant"]
   const zh = locale === "zh-Hant"
+  const watch = source.slug === "quoteflow" && (zh || locale === "en")
+    ? zh ? "觀看 60 秒操作錄影 · 英文字幕" : "Watch the 60-second demo · English captions"
+    : null
   const item = getLocalizedWork(source, locale)
   const content = getWorkCaseContent(item, locale, getWorkGroupText(source.group, locale))
   const access = getCaseAccess(source, locale, c)
@@ -82,6 +87,15 @@ export default function WorkCasePage({ slug: fixedSlug }) {
                 {access.action}
                 <span aria-hidden="true">↗</span>
               </a>
+              {watch && (
+                <p style={{ marginTop: 20 }}>
+                  <button type="button" className="qy-text-link qy-watch" onClick={() => {
+                    player.current.showModal()
+                    clip.current.currentTime = 0
+                    clip.current.play().catch(() => {}) // Native controls remain available if playback is blocked.
+                  }}>{watch}</button>
+                </p>
+              )}
               {access.sample && (
                 <p style={{ marginTop: 20 }}>
                   <a className="qy-text-link" href={`${source.demoPath}?lang=${locale}`}>{access.sample} ↗</a>
@@ -200,6 +214,16 @@ export default function WorkCasePage({ slug: fixedSlug }) {
           </section>
         </div>
         <StudioCta caseSlug={source.slug} />
+        {watch && (
+          <dialog ref={player} className="qy-screenshot-dialog" aria-label={watch} onClose={() => clip.current?.pause()}>
+            <form method="dialog">
+              <button>{c.close} ×</button>
+            </form>
+            <video ref={clip} controls playsInline muted preload="none" aria-label={watch} src="/studio/work/quoteflow.mp4">
+              <track kind="captions" label="English" srcLang="en" src="/studio/work/quoteflow.en.vtt" default />
+            </video>
+          </dialog>
+        )}
         <dialog ref={dialog} className="qy-screenshot-dialog" aria-label={c.inspect}>
           <form method="dialog">
             <button>{c.close} ×</button>

@@ -20,7 +20,13 @@
         "width": 1200,
         "height": 800
       },
-      "overflow": 0
+      "overflow": 0,
+      "playback": {
+        "seconds": 60,
+        "language": "en",
+        "captions": 10,
+        "overflow": 0
+      }
     },
     {
       "locale": "zh-Hant",
@@ -92,7 +98,13 @@
         "width": 1200,
         "height": 800
       },
-      "overflow": 0
+      "overflow": 0,
+      "playback": {
+        "seconds": 60,
+        "language": "en",
+        "captions": 10,
+        "overflow": 0
+      }
     },
     {
       "locale": "zh-Hant",
@@ -164,7 +176,13 @@
         "width": 1200,
         "height": 800
       },
-      "overflow": 0
+      "overflow": 0,
+      "playback": {
+        "seconds": 60,
+        "language": "en",
+        "captions": 10,
+        "overflow": 0
+      }
     },
     {
       "locale": "en",
@@ -236,7 +254,13 @@
         "width": 1200,
         "height": 800
       },
-      "overflow": 0
+      "overflow": 0,
+      "playback": {
+        "seconds": 60,
+        "language": "en",
+        "captions": 10,
+        "overflow": 0
+      }
     },
     {
       "locale": "en",
