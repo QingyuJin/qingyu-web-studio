@@ -174,7 +174,6 @@ function CancelForm({ appointment, organizationId, role, live, runAction, pendin
   }).then((success) => { if (success) setOpen(false); }); }} style={{ width:"100%" }}><label className="bc-field">取消這次預約？<input maxLength={500} onChange={(event) => setReason(event.target.value)} placeholder="取消原因" required value={reason} /></label><div className="bc-actions"><Button className="bc-button" disabled={pending} type="submit">確認取消</Button><button className="bc-link" onClick={() => setOpen(false)} type="button">返回</button></div></form>;
 }
 
- 
 export function CustomerAccount({ customer, snapshot, showPackages = true }: { customer: Customer; snapshot: Snapshot; showPackages?: boolean }) {
   const summary = snapshot.customerStats.find((item) => item.customer_id === customer.id);
   const membership = snapshot.memberships.find((item) => item.customer_id === customer.id && item.status === "active");

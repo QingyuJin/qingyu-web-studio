@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 const read = name => readFileSync(name, 'utf8')
 export async function migrate(exec, baseline = false) {
@@ -16,6 +16,7 @@ if (process.argv[1].endsWith('database.mjs')) {
   const { btree_gist } = await import('@electric-sql/pglite/contrib/btree_gist')
   const { pgtap } = await import('@electric-sql/pglite-pgtap')
   const db = await PGlite.create({extensions:{pgcrypto,btree_gist,pgtap}})
+  const suites = []
   try {
     await migrate(sql=>db.exec(sql), process.argv.includes('--baseline'))
     for(const name of ['quoteflow','bookcrm', ...(!process.argv.includes('--baseline') ? ['bookcrm_staff','line'] : [])]) {
@@ -25,8 +26,13 @@ if (process.argv[1].endsWith('database.mjs')) {
       const fail = rows.filter(v=>v.startsWith('not ok'))
       const plan = Number(rows.find(v=>/^1\.\./.test(v))?.slice(3))
       const passed = rows.filter(v=>v.startsWith('ok ')).length
+      suites.push({ path, plan, passed, assertions: rows.filter(v=>/^(not )?ok /.test(v)) })
       console.log(name,passed,'/',plan,fail)
       if(!plan || passed!==plan || fail.length) process.exitCode=1
+    }
+    if(process.argv.includes('--report')) {
+      const baseline=process.argv.includes('--baseline')
+      writeFileSync('docs/sql-'+(baseline?'baseline':'current')+'.json',JSON.stringify({baseline,suites},null,2)+'\n')
     }
   } catch(error) {
     console.error(error.message, error.where, error.detail)

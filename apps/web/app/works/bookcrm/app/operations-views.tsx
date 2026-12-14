@@ -127,7 +127,6 @@ function ServicesView(props: WorkspaceProps) {
   return <section className="bc-section"><h2>服務</h2>{props.role!=="staff"?<ServiceEditor {...props}/>:null}{props.snapshot.services.map((service) => <details className="bc-row" key={service.id}><summary className="bc-between" style={{ cursor:"pointer" }}><strong>{service.name}</strong><span className="bc-muted">{service.duration_minutes} 分鐘 · {currency(service.price)}</span></summary>{props.role === "staff" ? <p className="bc-muted">{service.description}<br />前置 {service.buffer_before_minutes} 分鐘・後置 {service.buffer_after_minutes} 分鐘</p> : <ServiceEditor {...props} service={service} />}</details>)}</section>;
 }
 
- 
 function NoteDetails(props:WorkspaceProps & {noteId:string}) {
   const note=props.snapshot.customerNotes.find((item)=>item.id===props.noteId);
   if(!note) return null;
