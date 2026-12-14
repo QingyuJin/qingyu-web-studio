@@ -10,12 +10,14 @@
         "inbox": 0,
         "failure": 0,
         "drafts": 0,
-        "quote": 0
+        "quote": 0,
+        "reset": 0
       },
       "rowsAfterRedelivery": 1,
       "failedReviewRetained": true,
       "distinctDrafts": 2,
-      "total": 9450
+      "total": 9450,
+      "resetWithIndependentDraft": true
     },
     {
       "width": 390,
@@ -26,12 +28,14 @@
         "inbox": 0,
         "failure": 0,
         "drafts": 0,
-        "quote": 0
+        "quote": 0,
+        "reset": 0
       },
       "rowsAfterRedelivery": 1,
       "failedReviewRetained": true,
       "distinctDrafts": 2,
-      "total": 9450
+      "total": 9450,
+      "resetWithIndependentDraft": true
     }
   ]
 }

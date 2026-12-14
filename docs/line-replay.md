@@ -11,7 +11,7 @@
 3. 按「回放事件 A」再按「重送 A」。仍只有一筆。按「回放同文事件 B」後有兩筆，均待審。
 4. 在 A 填入 Maple Demo、5 坪，勾選「模擬建立失敗」再核准。重新整理可看到保留的資料。按「重試建立草稿」，確認顯示兩次嘗試。
 5. 在 B 填入 Pine Demo、6 坪，直接核准。兩筆各有自己的報價號碼。開啟 A 的 QuoteFlow 草稿，核對 Maple Demo、5 坪、含稅 NT$9,450。價格沿用展示目錄的防水工項，每坪 NT$1,800，稅率 5%。
-6. 重送 A 不會新增案件、客戶或報價。只想再試一次可在新的瀏覽器工作階段開啟獨立工作區。
+6. 重送 A 不會新增案件、客戶或報價。在同一頁面展開「重設體驗」，按「建立新工作區」後應看到空佇列。重放 A，再核准 Cedar Demo，核對草稿與前一個工作區不同。
 
 ## Handoff and verification
 
@@ -23,7 +23,7 @@ The demo keeps an inquiry pending until a sales reviewer supplies a customer nam
 - A nested transaction rolls back the new customer, draft and their audit entries if creation fails. The outer transaction preserves the review, actor, timestamp, attempt count and a bounded error code. The failure switch deliberately raises an error after customer creation. A total database outage still requires resending the request. A lost HTTP response after commit is safe to retry.
 - The old `apps/legacy/api/line-webhook.js` is separate and is never called by the replay. It now fails closed if raw bytes are unavailable. Its pre-existing optional reply integrations were neither connected nor exercised. Do not register either demo endpoint with a real channel.
 
-Run these commands from the repository root after installing the documented dependencies. The last two require the local stack. Together they use three fresh QuoteFlow sandboxes. QuoteFlow normally allows five new sandboxes per IP per hour. Only the disposable database started by `scripts/portfolio/local.mjs` raises this to 60 for repeated local tests.
+Run these commands from the repository root after installing the documented dependencies. The last two require the local stack. Together they use six fresh QuoteFlow sandboxes when testing resets. QuoteFlow normally allows five new sandboxes per IP per hour. Only the disposable database started by `scripts/portfolio/local.mjs` raises this to 60 for repeated local tests.
 
 ```sh
 pnpm --filter @qingyu/api test src/quoteflow/line-replay.test.ts
@@ -33,7 +33,7 @@ node scripts/portfolio/line-http.mjs
 node scripts/portfolio/line-browser.mjs
 ```
 
-Local results include 4 Nest signature tests, 1 legacy raw-body regression, 17 pgTAP assertions and [12 HTTP checks](line-http.json) including concurrent redeliveries, retries and approvals on PostgreSQL. [Browser results](line-browser.json) cover the Chinese desktop and English mobile case links through the linked QuoteFlow draft. The signed message and downstream QuoteFlow workspace use Traditional Chinese. See [desktop](line-desktop.png) and [mobile](line-mobile.png).
+Local results include 4 Nest signature tests, 1 legacy raw-body regression, 17 pgTAP assertions and [15 HTTP checks](line-http.json) including concurrent redeliveries, retries and approvals on PostgreSQL. After a reset, the old signature returns 401 without writing a row. The same event signed for the new workspace creates an independent draft on approval. [Browser results](line-browser.json) cover the Chinese desktop and English mobile case links through the linked QuoteFlow draft. The signed message and downstream QuoteFlow workspace use Traditional Chinese. See [desktop](line-desktop.png) and [mobile](line-mobile.png).
 
 The sandbox supports text messages and one priced service. Real integration still requires an authorized test channel, a server-held channel secret, trusted channel-to-workspace routing independent of browser cookies, consent and retention rules, handling unsent messages, HTTPS webhook verification and delivery testing. The synthetic signature endpoint must remain isolated from live signing keys. No real-device test or production preview is claimed.
 

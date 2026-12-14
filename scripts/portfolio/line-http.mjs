@@ -72,6 +72,23 @@ try {
   }
   const snapshot = await call(base + "snapshot?search=LINE&status=draft")
   check(snapshot.total === 2, "Exactly two LINE draft quotes in this workspace")
+  const fresh = await call("quoteflow/demo/sandboxes", {})
+  const newBase = `organizations/${fresh.organization_id}/quoteflow/`
+  const next = newBase + "line/"
+  check(fresh.organization_id !== session.organization_id && !(await call(next + "cases")).length,
+    "Starting a new workspace leaves the inbox empty")
+  await call(next + "webhook", a.raw, 401, { "x-line-signature": a.signature })
+  check(!(await call(next + "cases")).length, "The old workspace signature is rejected before intake")
+  const signed = await call(next + "sample", { sample: "A" })
+  const saved = await call(next + "webhook", signed.raw, 200, { "x-line-signature": signed.signature })
+  const [newRow] = await call(next + "cases")
+  const newDraft = await call(next + "approve", {
+    eventId: newRow.event_id, review: { customer: "Cedar Demo", quantity: 3 },
+  })
+  check(signed.raw === a.raw && saved.inserted === 1 && newRow.state === "pending" &&
+    newDraft.quote_id && after.every(row => row.quote_id !== newDraft.quote_id) &&
+    (await call(newBase + "snapshot?search=LINE&status=draft")).total === 1,
+    "The same event ID signed in the new workspace creates its own draft after approval")
   await writeFile("docs/line-http.json", JSON.stringify({origin, checks}, null, 2) + "\n")
 } finally {
   await api.dispose()

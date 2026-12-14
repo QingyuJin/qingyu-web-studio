@@ -12,6 +12,9 @@
     "Redelivery after approval preserves attempts and both links",
     "QuoteFlow draft A has reviewed data, one version and no sends",
     "QuoteFlow draft B has reviewed data, one version and no sends",
-    "Exactly two LINE draft quotes in this workspace"
+    "Exactly two LINE draft quotes in this workspace",
+    "Starting a new workspace leaves the inbox empty",
+    "The old workspace signature is rejected before intake",
+    "The same event ID signed in the new workspace creates its own draft after approval"
   ]
 }
