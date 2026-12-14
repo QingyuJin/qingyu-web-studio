@@ -7,7 +7,7 @@ import { type FormEvent, useState } from "react";
 import { safeRelativeRedirect } from "@/lib/redirects";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 
-export function LoginForm() {
+export function LoginForm({callbackPath="/auth/callback"}:{callbackPath?:string}={}) {
   const searchParams = useSearchParams();
   const [message, setMessage] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -17,16 +17,17 @@ export function LoginForm() {
     setPending(true);
     setMessage(null);
 
-    const form = new FormData(event.currentTarget);
+    const formElement=event.currentTarget;
+    const form = new FormData(formElement);
     const email = String(form.get("email") ?? "").trim().toLowerCase();
     const next = safeRelativeRedirect(searchParams.get("next"));
-    const callback = new URL("/auth/callback", window.location.origin);
+    const callback = new URL(callbackPath, window.location.origin);
     callback.searchParams.set("next", next);
 
     try {
       await sendMagicLink(createBrowserSupabaseClient(), email, callback.toString());
       setMessage("登入連結已寄出。請回到這個瀏覽器完成登入。");
-      event.currentTarget.reset();
+      formElement.reset();
     } catch {
       setMessage("目前無法寄送登入連結。請確認 Email 已受邀，或稍後再試。");
     } finally {

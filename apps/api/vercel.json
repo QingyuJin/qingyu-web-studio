@@ -6,6 +6,7 @@
   "outputDirectory": "public",
   "functions": {
     "api/index.ts": {
+      "includeFiles": "assets/**",
       "maxDuration": 60
     }
   },

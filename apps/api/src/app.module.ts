@@ -16,15 +16,32 @@ import { FlowOrderService } from "./floworder/floworder.service.js";
 import { RuleBasedOrderParser } from "./floworder/rule-order-parser.js";
 import { ORDER_PARSER } from "./floworder/order-parser.js";
 import { SupabaseService } from "./supabase/supabase.service.js";
+import { BookCrmAccessGuard } from "./bookcrm/bookcrm-access.guard.js";
+import { BookCrmController, BookCrmDemoController, BookCrmSessionController } from "./bookcrm/bookcrm.controller.js";
+import { BookCrmRepository } from "./bookcrm/bookcrm.repository.js";
+import { BookCrmService } from "./bookcrm/bookcrm.service.js";
+import { BookCrmJobsController, BookCrmNotifications } from "./bookcrm/bookcrm-notifications.js";
+
+import { QuoteFlowAccessGuard } from "./quoteflow/quoteflow-access.guard.js";
+import { QuoteFlowRepository } from "./quoteflow/quoteflow.repository.js";
+import { QuoteFlowService } from "./quoteflow/quoteflow.service.js";
+import { QuoteFlowController, QuoteFlowDemoController, QuoteFlowPublicController, QuoteFlowSessionController } from "./quoteflow/quoteflow.controller.js";
 
 @Module({
-  controllers: [HealthController, InvitationsController, FlowOrderDemoController, FlowOrderSessionController, FlowOrderController],
+  controllers: [QuoteFlowController, QuoteFlowDemoController, QuoteFlowPublicController, QuoteFlowSessionController, HealthController, InvitationsController, FlowOrderDemoController, FlowOrderSessionController, FlowOrderController, BookCrmDemoController, BookCrmSessionController, BookCrmController, BookCrmJobsController],
   providers: [
     apiEnvironmentProvider,
     StructuredLogger,
     RequestIdMiddleware,
     SupabaseService,
     SupabaseAuthGuard,
+    BookCrmRepository,
+    BookCrmAccessGuard,
+    BookCrmService,
+    BookCrmNotifications,
+    QuoteFlowRepository,
+    QuoteFlowAccessGuard,
+    QuoteFlowService,
     HealthService,
     InvitationsService,
     FlowOrderRepository,

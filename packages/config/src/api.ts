@@ -14,6 +14,14 @@ export const apiEnvironmentSchema = z.object({
   ),
   OPENAI_MODEL: z.string().min(1).default("gpt-5.4-mini"),
   FLOWORDER_DEMO_TTL_MINUTES: z.coerce.number().int().min(15).max(1_440).default(240),
+  BOOKCRM_DEMO_TTL_MINUTES: z.coerce.number().int().min(15).max(1_440).default(1440),
+  BOOKCRM_PROXY_SECRET:z.preprocess((value)=>value===""?undefined:value,z.string().min(32).optional()),
+  CRON_SECRET:z.preprocess((value)=>value===""?undefined:value,z.string().min(32).optional()),
+  BOOKCRM_CRON_SECRET: z.preprocess((value) => value === "" ? undefined : value, z.string().min(32).optional()),
+  QUOTEFLOW_PROXY_SECRET: z.preprocess((value) => value === "" ? undefined : value, z.string().min(32).optional()),
+  RESEND_API_KEY: z.preprocess((value) => value === "" ? undefined : value, z.string().min(10).optional()),
+  EMAIL_FROM: z.preprocess((value) => value === "" ? undefined : value, z.string().min(3).optional()),
+  LINE_CHANNEL_ACCESS_TOKEN: z.preprocess((value) => value === "" ? undefined : value, z.string().min(20).optional()),
 });
 
 export type ApiEnvironment = z.infer<typeof apiEnvironmentSchema>;

@@ -12,7 +12,8 @@ describe("OpenAiOrderParser", () => {
       SUPABASE_SERVICE_ROLE_KEY: "service-role-key-at-least-twenty-characters",
       WEB_ORIGIN: "http://localhost:3000",
       OPENAI_MODEL: "gpt-5.4-mini",
-      FLOWORDER_DEMO_TTL_MINUTES: 240,
+  FLOWORDER_DEMO_TTL_MINUTES: 240,
+  BOOKCRM_DEMO_TTL_MINUTES: 1440,
     });
 
     await expect(parser.parse({
@@ -29,4 +30,3 @@ describe("OpenAiOrderParser", () => {
     });
   });
 });
-

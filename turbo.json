@@ -1,5 +1,6 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  "globalPassThroughEnv": ["BOOKCRM_*", "QUOTEFLOW_PROXY_SECRET", "FLOWORDER_PUBLIC_ORIGIN"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],

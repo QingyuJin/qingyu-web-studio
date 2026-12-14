@@ -1,5 +1,6 @@
 import "reflect-metadata";
 import { NestFactory } from "@nestjs/core";
+import type { NestExpressApplication } from "@nestjs/platform-express";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import type { ApiEnvironment } from "@qingyu/config/api";
 import { AppModule } from "./app.module.js";
@@ -8,7 +9,8 @@ import { StructuredLogger } from "./common/structured-logger.service.js";
 import { API_ENVIRONMENT } from "./environment.js";
 
 async function bootstrap(): Promise<void> {
-  const app = await NestFactory.create(AppModule, { bufferLogs: true });
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, { bufferLogs: true });
+  app.useBodyParser("json", { limit: "3mb" });
   const logger = app.get(StructuredLogger);
   const environment = app.get<ApiEnvironment>(API_ENVIRONMENT);
   app.useLogger(logger);

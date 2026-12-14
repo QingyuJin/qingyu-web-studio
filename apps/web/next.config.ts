@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  distDir: process.env.QINGYU_NEXT_DIST_DIR ?? ".next",
   poweredByHeader: false,
   reactStrictMode: true,
   transpilePackages: ["@qingyu/auth", "@qingyu/config", "@qingyu/ui"],
@@ -28,6 +29,12 @@ const nextConfig: NextConfig = {
         { key: "X-Content-Type-Options", value: "nosniff" },
         { key: "X-Frame-Options", value: "DENY" },
       ],
+    }, {
+      source: "/works/bookcrm/login",
+      headers: [{ key: "Content-Security-Policy", value: contentSecurityPolicy.replace("connect-src 'self'", "connect-src 'self' https://*.supabase.co") }],
+    }, {
+      source: "/works/quoteflow/app/login",
+      headers: [{ key: "Content-Security-Policy", value: contentSecurityPolicy.replace("connect-src 'self'", "connect-src 'self' https://*.supabase.co") }],
     }];
   },
 };

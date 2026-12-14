@@ -7,6 +7,8 @@ export default tseslint.config(
     ignores: [
       "**/dist/**",
       "**/.next/**",
+      "**/.vercel/**",
+      "**/.next-quoteflow/**",
       "**/node_modules/**",
       "apps/legacy/**",
       "coverage/**",
