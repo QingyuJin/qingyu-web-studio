@@ -1,4 +1,13 @@
 const localScreens = new Set(["servicedesk", "fieldops", "docops", "flowdesk", "watchtower"])
+// The studio preview inherits rewrites to the live application. Keep its
+// portfolio links on evidence until a separate preview database is connected.
+const studioPreview = /^qingyu-web-studio-[a-z0-9-]+\.vercel\.app$/i.test(globalThis.location?.hostname ?? "")
+const previewLabels = {
+  "zh-Hant": "預覽版提供操作畫面，完整流程可在本機重跑",
+  en: "Preview evidence only. Run the full workflow locally.",
+  ja: "プレビューは画面のみ。操作はローカル環境で確認できます。",
+  ko: "미리보기는 화면만 제공하며 로컬에서 실행할 수 있습니다.",
+}
 
 const copy = {
   "zh-Hant": {
@@ -52,22 +61,25 @@ export function workLink(path, locale) {
   return path + (path.includes("?") ? "&" : "?") + "lang=" + locale
 }
 
-export function getCaseAccess(item, locale, labels, local = import.meta.env?.VITE_PORTFOLIO_LOCAL === "1" || globalThis.location?.hostname === "127.0.0.1") {
+export function getCaseAccess(item, locale, labels, local = import.meta.env?.VITE_PORTFOLIO_LOCAL === "1" || globalThis.location?.hostname === "127.0.0.1", preview = studioPreview) {
   const words = copy[locale] ?? copy["zh-Hant"]
-  const screenOnly = local && localScreens.has(item.slug)
+  const previewOnly = preview && /^\/works\/[^/]+\/app(?:\/|$)/.test(item.entryPath)
+  const screenOnly = previewOnly || (local && localScreens.has(item.slug))
   const replay = item.slug === "linebot"
+  const previewStatus = (replay ? words.replay + " · " : "") + (previewLabels[locale] ?? previewLabels.en)
+  const capture = previewOnly && replay ? "/studio/work/line-replay.png" : item.screenshot
   const search = item.slug === "rag-consultant" && local && ["en", "zh-Hant"].includes(locale)
   const upgraded = replay || item.slug === "quoteflow" || item.slug === "bookcrm"
-  const href = screenOnly ? item.screenshot : item.entryPath + (item.entryPath.includes("?") ? "&" : "?") + "lang=" + locale
+  const href = screenOnly ? capture : item.entryPath + (item.entryPath.includes("?") ? "&" : "?") + "lang=" + locale
   const normalStatus = item.nature === "product" ? labels.working : item.nature === "client" ? labels.liveSite : words.simulation
   return {
     href,
     screenOnly,
     clientSite: item.clientSite && words.clientSite,
     deliverables: item.clientSite && words.deliverables,
-    status: search ? (locale === "en" ? "Local retrieval · Sample files" : "本機檢索 · 自製文件") : screenOnly ? words.screen : replay ? words.replay : normalStatus,
+    status: previewOnly ? previewStatus : search ? (locale === "en" ? "Local retrieval · Sample files" : "本機檢索 · 自製文件") : screenOnly ? words.screen : replay ? words.replay : normalStatus,
     action: screenOnly ? labels.inspect : replay ? words.replayAction : labels.open,
-    caption: replay ? words.sampleCaption : item.nature === "client" ? labels.screenshotClient : labels.screenshotNote,
+    caption: previewOnly ? previewStatus : replay ? words.sampleCaption : item.nature === "client" ? labels.screenshotClient : labels.screenshotNote,
     sample: replay ? words.sample : null,
     credit: upgraded ? words.credits : words.editorial,
   }

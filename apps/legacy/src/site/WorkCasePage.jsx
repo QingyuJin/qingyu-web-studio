@@ -31,6 +31,7 @@ export default function WorkCasePage({ slug: fixedSlug }) {
   const item = getLocalizedWork(source, locale)
   const content = getWorkCaseContent(item, locale, getWorkGroupText(source.group, locale))
   const access = getCaseAccess(source, locale, c)
+  const screenshot = access.screenOnly ? access.href : source.screenshot
   const headline = zh ? source.headline : item.summary
   const nature = c.natures[source.nature === "client" ? 0 : source.nature === "product" ? 1 : 2]
   const technical = [...new Set(source.integrations)]
@@ -155,7 +156,7 @@ export default function WorkCasePage({ slug: fixedSlug }) {
                 onClick={() => dialog.current?.showModal()}
               >
                 <img
-                  src={source.screenshot}
+                  src={screenshot}
                   alt={`${headline} ${c.screen}`}
                   width="1200"
                   height="800"
@@ -228,7 +229,7 @@ export default function WorkCasePage({ slug: fixedSlug }) {
           <form method="dialog">
             <button>{c.close} ×</button>
           </form>
-          <img src={source.screenshot} alt={`${headline} ${c.screen}`} width="1200" height="800" />
+          <img src={screenshot} alt={`${headline} ${c.screen}`} width="1200" height="800" />
         </dialog>
       </main>
     </SiteLayout>

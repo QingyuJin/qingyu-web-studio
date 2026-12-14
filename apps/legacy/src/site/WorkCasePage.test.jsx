@@ -92,6 +92,22 @@ describe("work case pages", () => {
     }
   })
 
+  it("keeps preview links away from production workspace rewrites", () => {
+    for (const language of ["en", "zh-Hant"]) {
+      for (const item of studioWorks) {
+        const preview = getCaseAccess(item, language, studioWords[language], false, true)
+        expect(preview.href).not.toMatch(/^\/works\/[^/]+\/app/)
+        const workspace = item.nature === "product"
+        expect(preview.screenOnly, item.slug).toBe(workspace)
+        if (item.slug === "linebot") {
+          expect(preview.href).toBe("/studio/work/line-replay.png")
+          expect(preview.status).toMatch(/事件回放，尚未實機串接|No live LINE connection/)
+        }
+        if (workspace) expect(preview.status).toMatch(/本機|locally/)
+      }
+    }
+  })
+
   it("keeps the original product links while offering screenshots locally", () => {
     const screens = studioWorks.filter(item => getCaseAccess(item, "en", studioWords.en, true).screenOnly)
     expect(screens.map(item => item.slug).sort()).toEqual(["docops", "fieldops", "flowdesk", "servicedesk", "watchtower"])

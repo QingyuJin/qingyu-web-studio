@@ -1,6 +1,6 @@
 # Qingyu Web 作品集驗收紀錄
 
-2026-12-14 · `codex/portfolio-upgrade-20261214` · 本機實測 · 未合併、未推送、未部署。工作樹以 `45fe247` 的多語官網為底，`ebffd6d` 取用 `4ebed78` 已提交的 API、Web 與資料庫流程。原本 `codex/site-revamp-v2-20261018` 分支的 166 筆修改、37 筆刪除、367 個未追蹤項目均留在原處。未帶入環境檔、帳號、金鑰或其他專案的工作目錄。
+2026-12-14 · `codex/portfolio-upgrade-20261214` · 本機實測 · 已推送 GitHub 分支，未合併或部署正式站。工作樹以 `45fe247` 的多語官網為底，`ebffd6d` 取用 `4ebed78` 已提交的 API、Web 與資料庫流程。原本 `codex/site-revamp-v2-20261018` 分支的 166 筆修改、37 筆刪除、367 個未追蹤項目均留在原處。未帶入環境檔、帳號、金鑰或其他專案的工作目錄。
 
 [繁中入口](http://127.0.0.1:5173/works?lang=zh-Hant) · [English portfolio](http://127.0.0.1:5173/works?lang=en) · [展示空間](http://127.0.0.1:5173/showcase?lang=zh-Hant)
 
@@ -27,7 +27,7 @@ pnpm.cmd portfolio:demo
 
 ## 重跑
 
-在新的乾淨工作樹根目錄執行。驗證平台為 Windows x64、Node 24、pnpm 11、Python 3.12 與 Chrome。請勿複製正式 .env。工具套件只裝在 scripts/portfolio。首次安裝及下載 PostgREST 需網路，安裝腳本固定版本並驗證 SHA-256。其他平台可用 `POSTGREST_BIN` 指向相容的本機二進位檔，尚未跨平台驗證。Windows 預設使用 `python3.12.exe`，可用 `PORTFOLIO_PYTHON` 指定直譯器。只看 P0 可在啟動指令末加 `--no-rag`，此時文件檢索不可用。
+在新的乾淨工作樹根目錄執行。驗證平台為 Windows x64、Node 24、pnpm 11.25.0、Python 3.12 與 Chrome。請勿複製正式 .env。工具套件只裝在 scripts/portfolio。首次安裝及下載 PostgREST 需網路，安裝腳本固定版本並驗證 SHA-256。其他平台可用 `POSTGREST_BIN` 指向相容的本機二進位檔，尚未跨平台驗證。Windows 預設使用 `python3.12.exe`，可用 `PORTFOLIO_PYTHON` 指定直譯器。只看 P0 可在啟動指令末加 `--no-rag`，此時文件檢索不可用。
 
 ```powershell
 pnpm.cmd install --frozen-lockfile
@@ -176,4 +176,10 @@ stateDiagram-v2
 `2129754` · apps/legacy/index.html、src/site/Seo、studioContent、OnePageHub、scripts/prerender-meta.mjs、vite.config.js、public/og、scripts/portfolio/{metadata,social-card}.mjs。Vite 預覽優先讀取各路由的預渲染 HTML，建置排除兩份既有客戶原始檔，與 .vercelignore 一致。已確認來源資料夾仍在且 dist/beauty-preview/client-originals 不存在。
 
 - [正式站 GET 紀錄](metadata-public.json) 只查 [首頁](https://www.qingyuweb.com/)、[作品](https://www.qingyuweb.com/works) 和 [指定展示網址](https://www.qingyuweb.com/showcase?lang=zh-Hant)。前兩頁共用 12 月版 1200 × 630 PNG。本分支沿用原工作區與線上 SHA-256 完全一致的公開圖。展示空間的 canonical 為不帶預設語系的 /showcase，og:image 和 twitter:image 皆指美容圖，宣告 1200 × 630，實際為 1672 × 941。
-- [本機 26/26](metadata-local.json) 包含上述三頁及 23 個案例。查原始 HTML、React 渲染、canonical、OG 與 Twitter 圖片網址，實際解碼圖片核對尺寸及雜湊。展示空間改用[六套模板合圖](../apps/legacy/public/og/showcase-six.png)，1200 × 630。沒有查 Threads 快取或發文預覽。未修改正式站。唯讀查詢 Vercel 時，這個分支的既有 preview 筆數為 0，交付連結限本機。
+- [本機 26/26](metadata-local.json) 包含上述三頁及 23 個案例。查原始 HTML、React 渲染、canonical、OG 與 Twitter 圖片網址，實際解碼圖片核對尺寸及雜湊。展示空間改用[六套模板合圖](../apps/legacy/public/og/showcase-six.png)，1200 × 630。沒有查 Threads 快取或發文預覽。未修改正式站。推送前沒有既有預覽。推送後 GitHub 自動觸發 Vercel Preview，最新狀態須以該次提交的建置結果為準。
+
+### GitHub 分支及預覽
+
+[分支程式碼](https://github.com/QingyuJin/qingyu-web-studio/tree/codex/portfolio-upgrade-20261214) · [提交記錄及各版本檢查](https://github.com/QingyuJin/qingyu-web-studio/commits/codex/portfolio-upgrade-20261214)。第一次推送 `81b62fd` 後，三個預覽的安裝器均拒絕原本指定的 pnpm 11.12.0。`0507ebb` 在 package.json 和 pnpm-lock.yaml 固定本機驗收的 11.25.0，apps/web、apps/api 的 vercel.json 改為沿用 frozen lockfile。已重新執行凍結安裝、lint 22/22、typecheck 23/23、test 22/22、build 19/19。
+
+官網原有的遠端 rewrite 指向正式工作區，沒有替這個分支配置獨立雲端資料庫。apps/legacy/src/site/{caseAccess,WorkCasePage} 在工作室 Vercel 分支預覽網址下改用截圖及操作影片，LINE 顯示本機事件回放紀錄。操作完整流程請使用本機入口。既有正式網域及本機按鈕維持原路徑。執行 `node scripts/portfolio/preview-links.mjs` 以建置檔離線模擬預覽主機名，九個系統各兩種語系共 [18 個按鈕與圖片](preview-links.json) 均通過，未發出工作區或 API 請求。這份離線報告不代表已接上雲端資料庫。
